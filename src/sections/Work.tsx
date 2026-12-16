@@ -1,20 +1,22 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, FolderGit2, Info, Terminal, Lock } from 'lucide-react'
+import { ArrowUpRight, FolderGit2, Info, Terminal, Lock, Star, GitCommitHorizontal } from 'lucide-react'
 import { projectsData, type ProjectItem } from '@data/projects'
 import { Reveal, SectionLabel } from '@components/ui'
 import { ProjectDetailOverlay } from '@components/ProjectDetailOverlay'
 import { ProjectVisualArtwork } from '@components/ProjectVisualArtworks'
 import { useProjectRouting } from '@hooks/useProjectRouting'
+import { useGitHubStats, getRepoNameFromUrl, formatShortDate, type GitHubRepoMeta } from '@hooks/useGitHubStats'
 import { fadeUp, EASE_OUT_EXPO } from '@utils/animations'
 
 interface ProjectCardProps {
   project: ProjectItem
   idx: number
   openProject: (slug: string) => void
+  repoMeta?: GitHubRepoMeta | undefined
 }
 
-function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
+function ProjectCard({ project, idx, openProject, repoMeta }: ProjectCardProps) {
   const isEven = idx % 2 === 0
   const cardRef = useRef<HTMLDivElement>(null)
 
@@ -55,7 +57,7 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
         >
           <div>
             {/* Project Number & Category Header */}
-            <div className="flex items-center gap-3 mb-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
               <span className="font-mono text-sm font-bold text-[var(--accent)] tracking-wider">
                 // {project.index}
               </span>
@@ -68,9 +70,21 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
               >
                 {project.category}
               </span>
-              <span className="font-mono text-xs text-[var(--text-tertiary)] ml-auto">
-                {project.year}
-              </span>
+
+              {repoMeta && (
+                <span className="ml-auto inline-flex items-center gap-2 font-mono text-[11px] text-[var(--text-tertiary)]">
+                  {repoMeta.stars > 0 && (
+                    <span className="inline-flex items-center gap-1 text-amber-500 font-semibold">
+                      <Star size={11} className="fill-current" />
+                      {repoMeta.stars}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1">
+                    <GitCommitHorizontal size={12} className="text-[var(--accent)]" />
+                    {formatShortDate(repoMeta.pushedAt)}
+                  </span>
+                </span>
+              )}
             </div>
 
             {/* Project Title */}
@@ -138,6 +152,7 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
 
 export function Work() {
   const { activeProject, openProject, closeProject } = useProjectRouting()
+  const { repoMap, publicCount } = useGitHubStats()
 
   const flagshipProjects = projectsData.filter((p) => !p.isPrivateRepo)
   const privateProjects = projectsData.filter((p) => p.isPrivateRepo)
@@ -161,81 +176,106 @@ export function Work() {
               </motion.h2>
             </div>
 
-            <motion.div variants={fadeUp} className="flex items-center gap-2.5 text-xs font-mono text-[var(--text-tertiary)] pb-1">
-              <Terminal size={14} className="text-[var(--accent)]" />
-              <span>{flagshipProjects.length} OPEN-SOURCE SYSTEMS</span>
-            </motion.div>
+            <motion.a
+              variants={fadeUp}
+              href="https://github.com/thefayid"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-[var(--border)] hover:border-[var(--accent-border)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors self-start md:self-auto"
+              style={{ background: 'var(--bg-card)' }}
+            >
+              <Terminal size={13} className="text-[var(--accent)]" />
+              <span>{publicCount} Public GitHub Repos</span>
+              <ArrowUpRight size={12} className="text-[var(--accent)]" />
+            </motion.a>
           </Reveal>
 
           {/* ── Core Flagship Project Showcase ── */}
           <div className="projects-showcase-list">
-            {flagshipProjects.map((project, idx) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                idx={idx}
-                openProject={openProject}
-              />
-            ))}
+            {flagshipProjects.map((project, idx) => {
+              const repoName = getRepoNameFromUrl(project.githubUrl)
+              const meta = repoName ? repoMap[repoName] : undefined
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  idx={idx}
+                  openProject={openProject}
+                  repoMeta={meta}
+                />
+              )
+            })}
           </div>
 
           {/* ── Compact Row for Private-Source Production Software (PantherPOS) ── */}
           {privateProjects.length > 0 && (
             <div className="mt-10 space-y-4">
-              {privateProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true }}
-                  className="p-5 sm:p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-5"
-                  style={{ background: 'var(--bg-card)' }}
-                >
-                  <div className="space-y-1.5 max-w-2xl">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold text-[var(--accent)]">
-                        // {project.index}
-                      </span>
-                      <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                        {project.name}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border border-[var(--border)] text-[var(--text-tertiary)]" style={{ background: 'var(--bg-elevated)' }}>
-                        <Lock size={10} />
-                        <span>Private Source</span>
-                      </span>
+              {privateProjects.map((project) => {
+                const relName = getRepoNameFromUrl(project.releaseUrl)
+                const relMeta = relName ? repoMap[relName] : undefined
+                return (
+                  <motion.div
+                    key={project.id}
+                    variants={fadeUp}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                    className="p-5 sm:p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                    style={{ background: 'var(--bg-card)' }}
+                  >
+                    <div className="space-y-1.5 max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                          // {project.index}
+                        </span>
+                        <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                          {project.name}
+                        </h3>
+                        <span
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border border-[var(--border)] text-[var(--text-tertiary)]"
+                          style={{ background: 'var(--bg-elevated)' }}
+                        >
+                          <Lock size={10} />
+                          <span>Private Source</span>
+                        </span>
+                        {relMeta && (
+                          <span className="font-mono text-[10px] text-[var(--text-tertiary)]">
+                            · Release pushed {formatShortDate(relMeta.pushedAt)}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {project.shortDescription}
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                      {project.shortDescription}
-                    </p>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => openProject(project.slug)}
-                      className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-mono text-xs cursor-pointer"
-                    >
-                      <Info size={13} />
-                      <span>Dossier</span>
-                    </button>
-
-                    {project.releaseUrl && (
-                      <a
-                        href={project.releaseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm inline-flex items-center gap-1.5 font-mono text-xs"
-                        style={{ background: 'var(--accent)', color: '#ffffff' }}
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => openProject(project.slug)}
+                        className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-mono text-xs cursor-pointer"
                       >
-                        <FolderGit2 size={13} />
-                        <span>Public Releases</span>
-                        <ArrowUpRight size={12} />
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+                        <Info size={13} />
+                        <span>Dossier</span>
+                      </button>
+
+                      {project.releaseUrl && (
+                        <a
+                          href={project.releaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary btn-sm inline-flex items-center gap-1.5 font-mono text-xs"
+                          style={{ background: 'var(--accent)', color: '#ffffff' }}
+                        >
+                          <FolderGit2 size={13} />
+                          <span>Public Releases</span>
+                          <ArrowUpRight size={12} />
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                )
+              })}
             </div>
           )}
 

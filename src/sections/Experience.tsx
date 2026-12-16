@@ -138,26 +138,46 @@ export function Experience() {
                 <ShieldCheck size={15} className="text-[var(--accent)]" />
                 <span>Certifications &amp; Coursework</span>
               </div>
-              <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
-                {certifications.length} Completed
-              </span>
+              <a
+                href="https://www.linkedin.com/in/rahmanfayid/details/certifications/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] hover:underline"
+              >
+                <span>Verify on LinkedIn</span>
+                <ExternalLink size={10} />
+              </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {certifications.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="p-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] flex flex-col justify-between gap-1"
-                  style={{ background: 'var(--bg-elevated)' }}
-                >
-                  <span className="font-display font-bold text-xs sm:text-sm text-[var(--text-primary)] leading-snug">
-                    {cert.title}
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--accent)]">
-                    {cert.issuer}
-                  </span>
-                </div>
-              ))}
+              {certifications.map((cert) => {
+                const Tag = cert.verificationUrl ? 'a' : 'div'
+                const linkProps = cert.verificationUrl
+                  ? { href: cert.verificationUrl, target: '_blank', rel: 'noopener noreferrer' }
+                  : {}
+                return (
+                  <Tag
+                    key={cert.id}
+                    {...linkProps}
+                    className={`p-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] flex flex-col justify-between gap-1 ${
+                      cert.verificationUrl ? 'hover:border-[var(--accent-border)] transition-colors group/cert' : ''
+                    }`}
+                    style={{ background: 'var(--bg-elevated)' }}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-display font-bold text-xs sm:text-sm text-[var(--text-primary)] leading-snug group-hover/cert:text-[var(--accent)] transition-colors">
+                        {cert.title}
+                      </span>
+                      {cert.verificationUrl && (
+                        <ExternalLink size={11} className="text-[var(--text-tertiary)] group-hover/cert:text-[var(--accent)] shrink-0 mt-0.5" />
+                      )}
+                    </div>
+                    <span className="font-mono text-[11px] text-[var(--accent)]">
+                      {cert.issuer}
+                    </span>
+                  </Tag>
+                )
+              })}
             </div>
           </div>
 

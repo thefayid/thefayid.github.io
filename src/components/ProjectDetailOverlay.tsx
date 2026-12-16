@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { type ProjectItem, getAdjacentProjects, getAllProjects } from '@data/projects'
 import { ProjectVisualArtwork } from '@components/ProjectVisualArtworks'
+import { useGitHubStats, getRepoNameFromUrl, formatShortDate } from '@hooks/useGitHubStats'
 import { EASE_OUT_EXPO } from '@utils/animations'
 
 interface ProjectDetailOverlayProps {
@@ -58,10 +59,14 @@ export function ProjectDetailOverlay({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [project, onClose, onNavigate])
 
+  const { repoMap } = useGitHubStats()
+
   if (!project) return null
 
   const { prev, next } = getAdjacentProjects(project.slug)
   const totalProjects = String(getAllProjects().length).padStart(2, '0')
+  const repoName = getRepoNameFromUrl(project.githubUrl || project.releaseUrl)
+  const repoMeta = repoName ? repoMap[repoName] : undefined
 
   return (
     <AnimatePresence>
@@ -182,8 +187,13 @@ export function ProjectDetailOverlay({
                 {project.category}
               </span>
               <span className="font-mono text-xs text-[var(--text-tertiary)]">
-                {project.year}
+                {repoMeta ? `Updated ${formatShortDate(repoMeta.pushedAt)}` : project.year}
               </span>
+              {repoMeta && repoMeta.language && (
+                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-border)]">
+                  {repoMeta.language}
+                </span>
+              )}
             </div>
 
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-[var(--text-primary)] tracking-tight leading-[1.05]">
