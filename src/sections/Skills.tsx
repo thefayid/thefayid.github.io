@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Shield, Network, Terminal, Code2, Wrench } from 'lucide-react'
+import { Shield, Network, Terminal, Code2, Wrench, ArrowUpRight } from 'lucide-react'
 import { skillCategories } from '@data/skills'
 import { SectionLabel } from '@components/ui'
 import { fadeUp, staggerContainer } from '@utils/animations'
@@ -10,6 +10,14 @@ const categoryIcons = {
   systems: Terminal,
   development: Code2,
   tools: Wrench,
+}
+
+const proofMap: Record<string, { label: string; href: string }> = {
+  security: { label: 'Elevance SOC · Kerala Police', href: '#experience' },
+  networking: { label: 'AeroGuard WIDS · Packet Tracer', href: '#projects' },
+  systems: { label: 'PhoenixSec · NetDeceive', href: '#projects' },
+  development: { label: 'AeroGuard · PhoenixSec · NEO', href: '#projects' },
+  tools: { label: 'ELK / Security Onion · Labs', href: '#labs' },
 }
 
 export function Skills() {
@@ -39,7 +47,7 @@ export function Skills() {
           </motion.div>
         </div>
 
-        {/* ── Clean Scannable 5-Group Grid ── */}
+        {/* ── Clean Scannable 5-Group Grid with Proof Links ── */}
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           variants={staggerContainer(0.06)}
@@ -49,12 +57,13 @@ export function Skills() {
         >
           {skillCategories.map((cat) => {
             const IconComp = categoryIcons[cat.id]
+            const proof = proofMap[cat.id]
 
             return (
               <motion.div
                 key={cat.id}
                 variants={fadeUp}
-                className="p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col justify-between transition-colors duration-300 hover:border-[var(--border-strong)]"
+                className="p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col justify-between transition-all duration-300 hover:border-[var(--accent-border)] hover:-translate-y-0.5"
                 style={{
                   background: 'var(--bg-card)',
                   boxShadow: 'var(--shadow-sm)',
@@ -86,15 +95,28 @@ export function Skills() {
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
                     {cat.tagline}
                   </p>
+
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {cat.skills.map((skill) => (
+                      <span key={skill.id} className="tech-badge">
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((skill) => (
-                    <span key={skill.id} className="tech-badge">
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
+                {proof && (
+                  <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-[var(--text-tertiary)]">Applied in:</span>
+                    <a
+                      href={proof.href}
+                      className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline font-medium"
+                    >
+                      <span>{proof.label}</span>
+                      <ArrowUpRight size={11} />
+                    </a>
+                  </div>
+                )}
               </motion.div>
             )
           })}

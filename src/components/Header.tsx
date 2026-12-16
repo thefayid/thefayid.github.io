@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Sun, Moon, FileText, ArrowUpRight } from 'lucide-react'
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import { Menu, X, Sun, Moon, FileText, ArrowUpRight, Terminal } from 'lucide-react'
 import { navLinks, siteConfig } from '@data/portfolio'
 import { useScrolled } from '@hooks/useScrolled'
 import { useActiveSection } from '@hooks/useActiveSection'
@@ -17,6 +17,12 @@ export function Header() {
   })
 
   const mobileNavRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 28, restDelta: 0.001 })
+
+  const openTerminal = () => {
+    window.dispatchEvent(new CustomEvent('toggle-portfolio-terminal'))
+  }
 
   // Lock body scroll when mobile menu is active
   useEffect(() => {
@@ -132,8 +138,23 @@ export function Header() {
             })}
           </nav>
 
-          {/* ── Right Side Cluster: Theme Switcher & Resume Button ── */}
-          <div className="flex items-center gap-3">
+          {/* ── Right Side Cluster: Command Shortcut, Theme Switcher & Resume Button ── */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Command Terminal Shortcut */}
+            <button
+              type="button"
+              onClick={openTerminal}
+              aria-label="Open interactive command terminal (Ctrl+K)"
+              title="Open Command Shell (Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[var(--border)] text-[11px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              style={{
+                background: scrolled ? 'var(--bg-elevated)' : 'color-mix(in srgb, var(--bg-card) 60%, transparent)',
+              }}
+            >
+              <Terminal size={12} className="text-[var(--accent)]" />
+              <span>⌘K</span>
+            </button>
+
             {/* Theme Toggle Button */}
             <motion.button
               type="button"
@@ -215,6 +236,17 @@ export function Header() {
             </button>
           </div>
         </div>
+
+        {/* ── Subtle Reading Progress Hairline ── */}
+        <motion.div
+          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left pointer-events-none"
+          style={{
+            scaleX,
+            background: 'var(--accent)',
+            opacity: scrolled ? 0.85 : 0,
+            transition: 'opacity 200ms',
+          }}
+        />
       </motion.header>
 
       {/* ── Mobile Navigation Drawer & Backdrop ── */}
