@@ -118,20 +118,36 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
               <span>Inspect Dossier</span>
             </motion.button>
 
-            {/* Direct GitHub Link */}
-            <motion.a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline btn-md inline-flex items-center gap-2 cursor-pointer text-xs"
-              aria-label={`Open ${project.name} repository on GitHub`}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <FolderGit2 size={14} />
-              <span>GitHub</span>
-              <ArrowUpRight size={13} className="opacity-75" />
-            </motion.a>
+            {/* Direct GitHub Link / Public Release Link */}
+            {project.isPrivateRepo && project.releaseUrl ? (
+              <motion.a
+                href={project.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline btn-md inline-flex items-center gap-2 cursor-pointer text-xs"
+                aria-label={`Open ${project.name} public releases on GitHub`}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FolderGit2 size={14} />
+                <span>Public Releases</span>
+                <ArrowUpRight size={13} className="opacity-75" />
+              </motion.a>
+            ) : project.githubUrl ? (
+              <motion.a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline btn-md inline-flex items-center gap-2 cursor-pointer text-xs"
+                aria-label={`Open ${project.name} repository on GitHub`}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FolderGit2 size={14} />
+                <span>GitHub</span>
+                <ArrowUpRight size={13} className="opacity-75" />
+              </motion.a>
+            ) : null}
           </div>
         </div>
       </div>

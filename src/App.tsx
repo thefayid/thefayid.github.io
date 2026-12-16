@@ -19,7 +19,7 @@ export default function App() {
   // Fail-safe: Guarantee intro curtain never blocks page content or causes a blank screen
   useEffect(() => {
     if (done) return
-    const timer = setTimeout(() => setDone(true), 2200)
+    const timer = setTimeout(() => setDone(true), 1200)
     return () => clearTimeout(timer)
   }, [done])
 

@@ -228,8 +228,8 @@ export function PortfolioTerminal() {
 
       case 'about': {
         rawText = `${siteConfig.name} (${siteConfig.alias})
-Final-year BCA student specializing in Cyber Security. Passionate about technology, cybersecurity, networking, and Python programming.
-Actively developing practical skills through Hack The Box and TryHackMe. Worked on wireless intrusion detection (AeroGuard), DevSecOps frameworks (PhoenixSec), AI assistants (NEO), and offline systems.`
+BCA Cyber Security student (2024–2027) at Jain Deemed-To-Be University, Kochi.
+Focused on SOC operations, 802.11 wireless defense, DevSecOps pipelines, and network security. Built AeroGuard (WIDS/WIPS), PhoenixSec, and NetDeceive.`
 
         outputNode = (
           <div className="space-y-2 font-mono text-xs text-[var(--text-secondary)]">
@@ -237,13 +237,13 @@ Actively developing practical skills through Hack The Box and TryHackMe. Worked 
               {siteConfig.name} <span className="text-[var(--accent)]">({siteConfig.alias})</span>
             </div>
             <div className="text-emerald-400">
-              Final-Year BCA (Cyber Security Specialization) · Systems &amp; Security
+              BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi
             </div>
             <p className="leading-relaxed">
-              Passionate about technology, cybersecurity, networking, and Python programming. Actively developing practical skills through platforms like Hack The Box and TryHackMe, exploring hands-on security challenges and vulnerability mechanics.
+              Focused on SOC operations, network defense, and defensive security tooling in Python and TypeScript. Completed a Blue Team / SOC internship at Elevance Skills (ELK / Security Onion SIEM) and a Kerala Police Cyber Crime Station internship.
             </p>
             <p className="leading-relaxed">
-              Core interests span defensive tooling, wireless security, DevSecOps principles, SIEM telemetry, and applied AI. Currently focused on expanding technical knowledge and building impactful solutions.
+              Projects span wireless intrusion prevention (AeroGuard), DevSecOps taint &amp; LSP scanning (PhoenixSec), and MITRE ATT&amp;CK adaptive honeypots (NetDeceive).
             </p>
           </div>
         )
@@ -254,50 +254,55 @@ Actively developing practical skills through Hack The Box and TryHackMe. Worked 
         rawText = projectsData
           .map(
             (p) =>
-              `[${p.index}] ${p.name} (${p.category})\n    ${p.shortDescription}\n    Stack: ${p.technologies.join(', ')}\n    URL: ${p.githubUrl}`
+              `[${p.index}] ${p.name} (${p.category})\n    ${p.shortDescription}\n    Stack: ${p.technologies.join(', ')}\n    URL: ${p.githubUrl || p.releaseUrl || 'Private Source'}`
           )
           .join('\n\n')
 
         outputNode = (
           <div className="space-y-4 font-mono text-xs">
             <div className="text-[var(--accent)] font-semibold">
-              // Verified Projects ({projectsData.length})
+              // Featured Projects ({projectsData.length})
             </div>
             <div className="space-y-3">
-              {projectsData.map((p) => (
-                <div
-                  key={p.slug}
-                  className="p-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] space-y-1.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-[var(--text-primary)] flex items-center gap-2">
-                      <span className="text-[var(--accent)]">[{p.index}]</span>
-                      <span>{p.name}</span>
+              {projectsData.map((p) => {
+                const targetUrl = p.githubUrl || p.releaseUrl
+                return (
+                  <div
+                    key={p.slug}
+                    className="p-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] space-y-1.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="font-bold text-[var(--text-primary)] flex items-center gap-2">
+                        <span className="text-[var(--accent)]">[{p.index}]</span>
+                        <span>{p.name}</span>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--text-tertiary)] uppercase">
+                        {p.category}
+                      </span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded border border-[var(--border)] text-[var(--text-tertiary)] uppercase">
-                      {p.category}
-                    </span>
-                  </div>
 
-                  <p className="text-[var(--text-secondary)] text-[11px] leading-relaxed">
-                    {p.shortDescription}
-                  </p>
+                    <p className="text-[var(--text-secondary)] text-[11px] leading-relaxed">
+                      {p.shortDescription}
+                    </p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div className="text-[10px] text-[var(--text-tertiary)]">
-                      Stack: {p.technologies.join(', ')}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="text-[10px] text-[var(--text-tertiary)]">
+                        Stack: {p.technologies.join(', ')}
+                      </div>
+                      {targetUrl && (
+                        <a
+                          href={targetUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[var(--accent)] hover:underline inline-flex items-center gap-1 text-[11px]"
+                        >
+                          <span>{p.isPrivateRepo ? 'releases ↗' : 'repo ↗'}</span>
+                        </a>
+                      )}
                     </div>
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--accent)] hover:underline inline-flex items-center gap-1 text-[11px]"
-                    >
-                      <span>repo ↗</span>
-                    </a>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         )
@@ -342,16 +347,16 @@ Actively developing practical skills through Hack The Box and TryHackMe. Worked 
       }
 
       case 'experience': {
-        rawText = `FIELD INTERNSHIPS:
-1. Cyber Crime Intern — Cyber Crime Police Station, Kasaragod (22 July – 4 August 2026)
-   Exposure: Investigation procedures, digital evidence analysis, case file study, activity tracing.
-2. Cybersecurity Intern — Elevance Skill (2024)
-   Exposure: SIEM ELK Stack, security monitoring, threat detection, log analysis, Python utilities.
+        rawText = `INTERNSHIPS:
+1. Cybersecurity Intern — Blue Team / SOC | Elevance Skills (Summer 2026)
+   Designed ELK / Security Onion SIEM dashboards & correlation rules; simulated/responded to multi-stage APT attack.
+2. Cybersecurity Intern — Cyber Crime Police Station | Kerala Police (22 July – 4 August 2026)
+   Case review, digital evidence analysis, documentation & OSINT tracing under police supervision.
 
 ACTIVITIES:
-- Smart India Hackathon: Internal college hackathon participant
-- cOcOn: International Cybersecurity Conference attendee
-- Summit of the Future: Volunteer (2024 & 2025)`
+- cOcOn International Cybersecurity Conference (2024)
+- College-Level Capture The Flag (CTF) Competition (2025)
+- Summit of the Future — Volunteer (2024 & 2025)`
 
         outputNode = (
           <div className="space-y-3 font-mono text-xs">
@@ -441,33 +446,25 @@ ${activeLabs
         const certs = credentialsData.filter((c) => c.type === 'certification')
         const other = credentialsData.filter((c) => c.type !== 'certification')
         rawText = `CREDENTIALS & MILESTONES:
-Formal Certifications: ${certs.length > 0
-            ? certs.map((c) => c.title).join(', ')
-            : 'Pending verification (view src/data/credentials.ts)'
-          }
+Certifications & Courses (${certs.length}):
+${certs.map((c) => `• ${c.title} — ${c.issuer}`).join('\n')}
+
 Documented Engagements:
 ${other.map((o) => `• [${o.type.toUpperCase()}] ${o.title} (${o.issueDate}) - ${o.issuer}`).join('\n')}`
 
         outputNode = (
           <div className="space-y-3 font-mono text-xs">
             <div className="text-[var(--accent)] font-semibold">
-              // Accreditations &amp; Milestones
+              // Accreditations &amp; Milestones ({credentialsData.length})
             </div>
-            {certs.length === 0 ? (
-              <div className="p-2.5 rounded border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-tertiary)] text-[11px] leading-relaxed">
-                Formal professional certifications: <span className="text-amber-400 font-bold">Pending Verification</span>.
-                Easily editable in <code className="text-emerald-400">src/data/credentials.ts</code>.
-              </div>
-            ) : (
-              <div className="space-y-1">
-                {certs.map((c) => (
-                  <div key={c.id} className="text-emerald-400 font-bold">
-                    ✓ {c.title} ({c.issuer} · {c.issueDate})
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="space-y-1.5 pt-1">
+            <div className="space-y-1">
+              {certs.map((c) => (
+                <div key={c.id} className="text-emerald-400 font-semibold text-[11px]">
+                  ✓ {c.title} <span className="text-[var(--text-tertiary)] font-normal">({c.issuer})</span>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-1.5 pt-1 border-t border-[var(--border-subtle)]">
               <span className="text-[var(--text-primary)] font-bold">// Documented Engagements:</span>
               {other.map((o) => (
                 <div key={o.id} className="text-[var(--text-secondary)] text-[11px]">
@@ -605,23 +602,23 @@ Status:    ${siteConfig.availability}`
 
       case 'whoami': {
         rawText =
-          'fayid@portfolio:uid=1000(fayid) gid=1000(infosec) groups=1000(infosec),27(sudo),4(adm)\nRole: Cybersecurity & Systems Explorer | Final-Year BCA\nFocus: Systems · Security · Networks · Applied AI'
+          'fayid@portfolio:uid=1000(fayid) gid=1000(infosec)\nRole: BCA Cyber Security (2024–2027) | Jain University, Kochi\nFocus: SOC Operations · Wireless Defense · AppSec · Python/TypeScript'
         outputNode = (
           <div className="font-mono text-xs space-y-1 text-[var(--text-secondary)]">
             <div className="text-emerald-400">
-              fayid@portfolio:uid=1000(fayid) gid=1000(infosec) groups=1000(infosec),27(sudo)
+              fayid@portfolio — Ernakulam, Kerala
             </div>
             <div>
               <span className="text-[var(--text-tertiary)]">Identity: </span>
               <span className="text-[var(--text-primary)] font-bold">Rahman Fayid PM</span> (Fayid)
             </div>
             <div>
-              <span className="text-[var(--text-tertiary)]">Degree: </span>
-              <span>Final-Year BCA (Cyber Security Specialization)</span>
+              <span className="text-[var(--text-tertiary)]">Education: </span>
+              <span>BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi</span>
             </div>
             <div>
-              <span className="text-[var(--text-tertiary)]">Core Focus: </span>
-              <span className="text-[var(--accent)]">Systems · Security · Networks · Applied AI</span>
+              <span className="text-[var(--text-tertiary)]">Focus: </span>
+              <span className="text-[var(--accent)]">SOC · Network Defense · DevSecOps · Applied AI</span>
             </div>
           </div>
         )

@@ -191,11 +191,11 @@ export function Footer() {
             <span className="hidden sm:inline">All rights reserved.</span>
           </div>
 
-          {/* Real-time Environment / System Telemetry */}
+          {/* Environment Metadata */}
           <div className="flex items-center gap-4 text-[11px]">
-            <div className="flex items-center gap-1.5 text-emerald-400">
+            <div className="flex items-center gap-1.5 text-emerald-500 dark:text-emerald-400">
               <ShieldCheck size={12} />
-              <span>TLS 1.3 SECURED</span>
+              <span>ERNAKULAM, KERALA</span>
             </div>
             <span>·</span>
             <div className="flex items-center gap-1.5 text-[var(--accent)]">

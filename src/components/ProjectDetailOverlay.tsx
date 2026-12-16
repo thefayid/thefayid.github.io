@@ -11,7 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
-import { type ProjectItem, getAdjacentProjects } from '@data/projects'
+import { type ProjectItem, getAdjacentProjects, getAllProjects } from '@data/projects'
 import { ProjectVisualArtwork } from '@components/ProjectVisualArtworks'
 import { EASE_OUT_EXPO } from '@utils/animations'
 
@@ -61,6 +61,7 @@ export function ProjectDetailOverlay({
   if (!project) return null
 
   const { prev, next } = getAdjacentProjects(project.slug)
+  const totalProjects = String(getAllProjects().length).padStart(2, '0')
 
   return (
     <AnimatePresence>
@@ -103,7 +104,7 @@ export function ProjectDetailOverlay({
             {/* Pagination & Deep-Link Index */}
             <div className="flex items-center gap-2 sm:gap-4 font-mono text-xs text-[var(--text-tertiary)]">
               <span className="text-[var(--accent)] font-semibold hidden md:inline">
-                // {project.index} OF 04
+                // {project.index} OF {totalProjects}
               </span>
 
               {/* Prev / Next Mini Navigation */}
@@ -129,21 +130,38 @@ export function ProjectDetailOverlay({
                 </button>
               </div>
 
-              {/* Direct GitHub Link */}
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-sm inline-flex items-center gap-1.5 text-xs"
-                style={{
-                  background: 'var(--accent)',
-                  color: '#ffffff',
-                }}
-              >
-                <FolderGit2 size={13} />
-                <span className="hidden sm:inline">GitHub</span>
-                <ArrowUpRight size={12} />
-              </a>
+              {/* Direct GitHub or Public Release Link */}
+              {project.isPrivateRepo && project.releaseUrl ? (
+                <a
+                  href={project.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm inline-flex items-center gap-1.5 text-xs"
+                  style={{
+                    background: 'var(--accent)',
+                    color: '#ffffff',
+                  }}
+                >
+                  <FolderGit2 size={13} />
+                  <span className="hidden sm:inline">Releases</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              ) : project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm inline-flex items-center gap-1.5 text-xs"
+                  style={{
+                    background: 'var(--accent)',
+                    color: '#ffffff',
+                  }}
+                >
+                  <FolderGit2 size={13} />
+                  <span className="hidden sm:inline">GitHub</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              ) : null}
             </div>
           </div>
         </header>

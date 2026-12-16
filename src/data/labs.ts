@@ -35,15 +35,15 @@ export const platformMetadata: Record<LabPlatform, PlatformMetadata> = {
     shortCode: 'HTB',
     description: 'Practical penetration testing labs, machine enumeration, and vulnerability dissection in virtual environments.',
     focus: 'Machine Exploitation & Privilege Escalation',
-    accentColor: '#10B981', // Emerald / Terminal Green
+    accentColor: '#10B981',
   },
   'TryHackMe': {
     id: 'TryHackMe',
     name: 'TryHackMe',
     shortCode: 'THM',
     description: 'Guided cybersecurity rooms, defensive SOC challenges, network security paths, and Web OWASP labs.',
-    focus: 'Defensive Security & Network Analysis',
-    accentColor: '#EF4444', // Red
+    focus: 'SOC Defense & Network Analysis',
+    accentColor: '#EF4444',
   },
   'CYLAB Academy': {
     id: 'CYLAB Academy',
@@ -51,15 +51,13 @@ export const platformMetadata: Record<LabPlatform, PlatformMetadata> = {
     shortCode: 'CYLAB',
     description: 'Academic cybersecurity drills, structured protocol analysis, digital forensics, and systems hardening exercises.',
     focus: 'Forensics & Systems Hardening',
-    accentColor: '#06B6D4', // Cyan
+    accentColor: '#06B6D4',
   },
 }
 
-/**
- * Structured Labs & CTF entries.
- * Note: Add your newly completed rooms or CTF challenges by copying an entry below.
- * No arbitrary points or rankings are invented.
- */
+const WRITEUPS_REPO = 'https://github.com/thefayid/Fayid-Writeups-'
+const THM_WRITEUPS = 'https://github.com/thefayid/Fayid-Writeups-/tree/main/writeups/TryHackMe'
+
 export const securityLabsData: SecurityLabItem[] = [
   {
     id: 'lab-htb-linux-privesc',
@@ -69,7 +67,7 @@ export const securityLabsData: SecurityLabItem[] = [
     difficulty: 'Easy',
     status: 'Completed',
     description:
-      'Hands-on lab exploring Linux file permissions, SUID binaries, cron job misconfigurations, and privilege escalation vectors.',
+      'Hands-on lab auditing Linux file permissions, SUID binaries, cron job misconfigurations, and privilege escalation vectors.',
     skillsLearned: [
       'SUID binary auditing',
       'Linux capability enumeration',
@@ -77,7 +75,8 @@ export const securityLabsData: SecurityLabItem[] = [
       'Cron job inspection',
     ],
     technologies: ['Linux', 'Bash', 'LinPEAS', 'GTFOBins'],
-    date: '2024',
+    writeupUrl: WRITEUPS_REPO,
+    date: '2025',
     isPlaceholder: false,
   },
   {
@@ -88,15 +87,16 @@ export const securityLabsData: SecurityLabItem[] = [
     difficulty: 'Fundamental',
     status: 'Completed',
     description:
-      'Capturing and dissecting malicious traffic streams, protocol anomalies, handshake analysis, and DNS tunneling traces.',
+      'Capturing and dissecting suspicious traffic streams, protocol anomalies, TCP handshake flows, and DNS tunnelling traces.',
     skillsLearned: [
       'Packet stream reconstruction',
       'Wireshark display filters',
-      'DNS query inspection',
+      'DNS tunnelling inspection',
       'TCP handshake verification',
     ],
     technologies: ['Wireshark', 'TCP/IP', 'TShark', 'NetworkMiner'],
-    date: '2024',
+    writeupUrl: THM_WRITEUPS,
+    date: '2025',
     isPlaceholder: false,
   },
   {
@@ -107,15 +107,16 @@ export const securityLabsData: SecurityLabItem[] = [
     difficulty: 'Easy',
     status: 'Completed',
     description:
-      'Laboratory exploration of core web vulnerabilities including SQL injection, cross-site scripting (XSS), and insecure direct object references (IDOR).',
+      'Controlled exploitation and defense analysis covering SQL injection, cross-site scripting (XSS), and IDOR vulnerabilities.',
     skillsLearned: [
       'OWASP Top 10 methodology',
-      'Burp Suite request tampering',
-      'SQL injection detection',
+      'Burp Suite request interception',
+      'SQL injection verification',
       'Session token analysis',
     ],
-    technologies: ['Burp Suite', 'SQLMap', 'Firefox DevTools', 'Python'],
-    date: '2024',
+    technologies: ['Burp Suite', 'SQLMap', 'Kali Linux', 'Python'],
+    writeupUrl: THM_WRITEUPS,
+    date: '2025',
     isPlaceholder: false,
   },
   {
@@ -126,15 +127,15 @@ export const securityLabsData: SecurityLabItem[] = [
     difficulty: 'Medium',
     status: 'Completed',
     description:
-      'Structured academic laboratory analyzing disk images, file system metadata, chain of custody procedures, and timeline reconstruction.',
+      'Structured laboratory analyzing disk images, file system metadata, chain of custody procedures, and timeline reconstruction.',
     skillsLearned: [
       'Forensic disk imaging',
-      'File system timeline reconstruction',
+      'Timeline reconstruction',
       'Evidence integrity hashing',
       'Investigative reporting',
     ],
-    technologies: ['Autopsy', 'FTK Imager', 'Sleuth Kit', 'SHA-256 Verification'],
-    date: '2024',
+    technologies: ['Autopsy', 'FTK Imager', 'Sleuth Kit', 'SHA-256'],
+    date: '2025',
     isPlaceholder: false,
   },
   {
@@ -145,74 +146,57 @@ export const securityLabsData: SecurityLabItem[] = [
     difficulty: 'Fundamental',
     status: 'Completed',
     description:
-      'Active network scanning, open port enumeration, service version detection, and NSE script vulnerability probing in controlled subnets.',
+      'Network discovery, open port enumeration, service banner verification, and NSE script scanning in isolated subnets.',
     skillsLearned: [
       'Nmap scan tuning & timing',
-      'Banner grabbing techniques',
+      'Service banner inspection',
       'NSE script automation',
       'Attack surface mapping',
     ],
-    technologies: ['Nmap', 'Netcat', 'Linux', 'Bash'],
-    date: '2024',
+    technologies: ['Nmap', 'Netcat', 'Kali Linux', 'Bash'],
+    writeupUrl: WRITEUPS_REPO,
+    date: '2025',
     isPlaceholder: false,
   },
   {
     id: 'lab-thm-siem-elk',
-    title: 'SOC & SIEM Telemetry with ELK Stack',
+    title: 'SOC & SIEM Telemetry with ELK & Security Onion',
     platform: 'TryHackMe',
     category: 'SOC & Telemetry',
     difficulty: 'Medium',
-    status: 'In Progress',
+    status: 'Completed',
     description:
-      'Setting up Filebeat log ingestion, configuring Elasticsearch index patterns, and constructing Kibana security monitoring dashboards.',
+      'Building SIEM correlation rules to surface brute-force bursts, credential stuffing, and DNS tunnelling across ingested logs.',
     skillsLearned: [
-      'SIEM event ingestion',
+      'SIEM correlation rule authoring',
       'KQL (Kibana Query Language)',
-      'Security alert thresholds',
-      'Log normalization',
+      'Sigma & YARA rule matching',
+      'Alert triage & escalation',
     ],
-    technologies: ['ELK Stack', 'Elasticsearch', 'Kibana', 'Filebeat'],
-    date: '2024',
+    technologies: ['ELK Stack', 'Security Onion', 'Wazuh', 'Sigma'],
+    writeupUrl: THM_WRITEUPS,
+    date: '2026',
     isPlaceholder: false,
   },
   {
     id: 'lab-cylab-wireless-defense',
-    title: '802.11 Wireless Protocol Inspection',
+    title: '802.11 Wireless Protocol & Evil Twin Defense',
     platform: 'CYLAB Academy',
     category: 'Wireless Defense',
     difficulty: 'Medium',
     status: 'Active Lab',
     description:
-      'Laboratory evaluation of wireless 802.11 management frames, detecting rogue access points, deauthentication attacks, and WPA handshakes.',
+      'Laboratory analysis of 802.11 management frames, detecting spoofed access points via RSSI anomalies and neutralizing deauth storms.',
     skillsLearned: [
       '802.11 frame inspection',
-      'Monitor mode packet capture',
-      'Rogue AP identification',
-      'Deauthentication anomaly detection',
+      'Monitor mode capture',
+      'RSSI anomaly profiling',
+      'Deauthentication detection',
     ],
-    technologies: ['Aircrack-ng', 'Scapy', 'Wireshark', 'Python'],
-    date: '2024',
+    technologies: ['Scapy', 'Aircrack-ng', 'Wireshark', 'Scikit-Learn'],
+    writeupUrl: 'https://github.com/thefayid/AeroGuard-WIDS',
+    date: '2026',
     isPlaceholder: false,
-  },
-  // Template Placeholder Entry (Clearly marked so Fayid can easily add his next lab)
-  {
-    id: 'lab-template-next-ctf',
-    title: '[Placeholder Template] Upcoming CTF Challenge',
-    platform: 'Hack The Box',
-    category: 'CTF Challenge',
-    difficulty: 'Medium',
-    status: 'Practice',
-    description:
-      'Template entry for upcoming capture-the-flag challenge write-up and key methodology notes.',
-    skillsLearned: [
-      'Replace with challenge skill 1',
-      'Replace with challenge skill 2',
-      'Replace with challenge skill 3',
-    ],
-    technologies: ['Tooling Placeholder'],
-    writeupUrl: '#',
-    date: 'Upcoming',
-    isPlaceholder: true,
   },
 ]
 
@@ -228,7 +212,9 @@ export function getLabsByPlatform(platform: LabPlatform | 'all'): SecurityLabIte
 export function getPlatformStats() {
   const total = securityLabsData.filter((l) => !l.isPlaceholder).length
   const completed = securityLabsData.filter((l) => l.status === 'Completed' && !l.isPlaceholder).length
-  const inProgress = securityLabsData.filter((l) => (l.status === 'In Progress' || l.status === 'Active Lab') && !l.isPlaceholder).length
+  const inProgress = securityLabsData.filter(
+    (l) => (l.status === 'In Progress' || l.status === 'Active Lab') && !l.isPlaceholder
+  ).length
 
   return {
     totalActiveEntries: total,

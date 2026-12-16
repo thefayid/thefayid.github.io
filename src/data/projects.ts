@@ -9,6 +9,8 @@ export interface ProjectItem {
   category: string
   technologies: string[]
   githubUrl: string
+  releaseUrl?: string
+  isPrivateRepo?: boolean
   featured: boolean
   displayOrder: number
   thumbnail: string
@@ -24,108 +26,162 @@ export const projectsData: ProjectItem[] = [
     id: 'aeroguard',
     name: 'AeroGuard',
     slug: 'aeroguard-wids',
-    shortDescription: 'Enterprise-grade Wireless Intrusion Detection and Prevention System for 802.11 networks.',
-    fullDescription: 'AeroGuard is an enterprise-grade Wireless Intrusion Detection and Prevention System. It passively monitors 802.11 wireless networks to detect potential threats such as Evil Twin activity and deauthentication-related attacks. It provides a wireless security monitoring and defense framework.',
-    problemAddressed: '802.11 wireless local area networks are inherently broadcast-based and susceptible to stealthy radio-layer threats. Attackers can deploy Evil Twin rogue access points to mimic authorized SSIDs or inject deauthentication frame floods to disconnect clients without triggering standard wired firewall alarms.',
-    approach: 'Engineered a modular, containerized monitoring framework using Python and Shell scripts. The system operates network interfaces in passive monitor mode, analyzes 802.11 management frames in real time, computes deauthentication anomaly frequencies, and raises defensive alerts when suspicious AP fingerprints are detected.',
+    shortDescription:
+      'Python-based Wireless Intrusion Detection & Prevention System (WIDS/WIPS) combining Scapy 802.11 inspection with Scikit-Learn RSSI spatial anomaly profiling.',
+    fullDescription:
+      'AeroGuard is a Wireless Intrusion Detection and Prevention System built with Python, Scapy, and Scikit-Learn. It monitors 802.11 wireless networks passively, identifies Evil Twin APs via Isolation Forest RSSI anomaly profiling, neutralizes deauthentication floods with targeted countermeasures, and streams live telemetry and forensic PCAP captures to a hardware-accelerated web dashboard.',
+    problemAddressed:
+      '802.11 wireless networks are broadcast-based and vulnerable to radio-layer spoofing and denial-of-service attacks. Attackers can stand up Evil Twin access points mimicking trusted SSIDs or flood targeted clients with forged deauthentication frames while bypassing traditional wired firewalls.',
+    approach:
+      'Built a Scapy-driven 802.11 frame engine operating in monitor mode alongside a Scikit-Learn Isolation Forest model trained on RSSI spatial patterns to spot spoofed Access Points. Added targeted client countermeasures, containerized Docker deployment, automated forensic PCAP captures, and a real-time web dashboard for threat telemetry.',
     category: 'Wireless Security',
-    technologies: ['Python', 'JavaScript', 'HTML', 'CSS', 'Shell', 'Docker'],
+    technologies: ['Python', 'Scapy', 'Scikit-Learn', 'Docker', 'JavaScript', 'Shell'],
     githubUrl: 'https://github.com/thefayid/AeroGuard-WIDS',
     featured: true,
     displayOrder: 1,
     thumbnail: '/projects/aeroguard.png',
     keyFeatures: [
-      'Passive 802.11 wireless network monitoring',
-      'Evil Twin activity detection and alert triggers',
-      'Deauthentication attack pattern recognition',
-      'Wireless security monitoring and defense framework',
-      'Containerized deployment pipeline using Docker',
+      'Scapy 802.11 management frame monitoring & deauth flood countermeasures',
+      'Scikit-Learn Isolation Forests for RSSI spatial anomaly profiling of Evil Twin APs',
+      'Real-time hardware-accelerated web dashboard for live wireless threat telemetry',
+      'Automated forensic PCAP capture triggered on anomalous frame detection',
+      'Containerized Docker pipeline for portable sensor deployment',
     ],
-    challenges: 'Accurately isolating malicious deauthentication frame bursts from legitimate network re-associations while maintaining high-throughput passive monitoring without packet drops.',
-    whatILearned: 'Deep packet inspection using raw 802.11 radio headers, Linux wireless extension configuration, containerizing hardware-level network tools in Docker, and crafting resilient Python backend monitoring daemons.',
-    year: '2024',
+    challenges:
+      'Separating legitimate client roaming and signal attenuation from adversarial RSSI shifts and forged deauth bursts without introducing high latency on the capture thread.',
+    whatILearned:
+      'Raw 802.11 radiotap header dissection in Scapy, training Isolation Forest anomaly detectors on RF signal features, Linux monitor-mode interface tuning, and streaming telemetry with automated PCAP rotation.',
+    year: '2026',
     index: '01',
   },
   {
     id: 'phoenixsec',
     name: 'PhoenixSec',
     slug: 'phoenixsec',
-    shortDescription: 'Open-source DevSecOps methodology framework and reference implementation.',
-    fullDescription: 'PhoenixSec is an open-source DevSecOps methodology framework and reference implementation. It demonstrates secure software development lifecycle patterns, security pipelines, and security guardrails. It includes a CLI reference implementation and experimental security automation capabilities.',
-    problemAddressed: 'Modern software development cycles prioritize deployment velocity, which frequently causes security reviews to be deferred until late in release testing. Without integrated guardrails, code repositories accumulate misconfigurations, exposed secrets, and unvalidated dependencies.',
-    approach: 'Designed a standardized DevSecOps methodology and CLI reference implementation. PhoenixSec demonstrates how to weave continuous security validation directly into software pipelines through automated policy evaluations, security guardrails, and reproducible CLI commands across multiple development runtimes.',
-    category: 'DevSecOps & Automation',
-    technologies: ['Python', 'TypeScript', 'JavaScript', 'PowerShell'],
+    shortDescription:
+      'Autonomous DevSecOps security pipeline combining inter-procedural taint analysis, LSP scanning, sandboxed exploit validation, and self-healing GitHub PR patches.',
+    fullDescription:
+      'PhoenixSec is an autonomous DevSecOps security pipeline designed to eliminate vulnerability backlog before merge. It integrates static analysis, inter-procedural taint propagation, and real-time LSP scanning directly during development, verifies true positives with sandboxed agentic exploits, and runs an AI self-healing loop that compiles, verifies, and opens patches via GitHub Pull Requests.',
+    problemAddressed:
+      'Traditional SAST scanners flood engineering teams with false positives late in the release cycle, stalling deployment velocity and letting reachable taint paths slip into production.',
+    approach:
+      'Architected an end-to-end DevSecOps workflow combining static analysis, inter-procedural taint tracking, and real-time Language Server Protocol (LSP) diagnostics. Findings are routed through sandboxed exploit validation to prune false positives before triggering an automated patch-compile-verify loop that proposes fixes as GitHub PRs.',
+    category: 'DevSecOps & AppSec',
+    technologies: ['Python', 'TypeScript', 'LSP', 'GitHub Actions', 'PowerShell'],
     githubUrl: 'https://github.com/thefayid/PhoenixSec',
     featured: true,
     displayOrder: 2,
     thumbnail: '/projects/phoenixsec.png',
     keyFeatures: [
-      'Secure Software Development Lifecycle (SSDLC) patterns',
-      'Automated security pipelines and continuous guardrails',
-      'CLI reference implementation for developer environments',
-      'Experimental security automation capabilities',
+      'Static analysis paired with inter-procedural taint propagation across source files',
+      'Real-time LSP security feedback directly inside developer editor workflows',
+      'Sandboxed agentic exploit verification to filter out non-exploitable false positives',
+      'Automated self-healing remediation loop generating verified GitHub Pull Requests',
     ],
-    challenges: 'Balancing stringent policy enforcement against developer velocity, ensuring that automated guardrails provide actionable remediations rather than noisy false positives.',
-    whatILearned: 'Designing extensible DevSecOps policies, building multi-runtime CLI tooling across Python, TypeScript, and PowerShell, and embedding static security checks directly into automated CI/CD workflows.',
-    year: '2024',
+    challenges:
+      'Ensuring automated vulnerability patches pass build compilation and regression tests reliably without breaking application behavior or introducing side effects.',
+    whatILearned:
+      'Building inter-procedural taint analyzers, wiring LSP security diagnostics, isolating exploit verification in sandboxes, and automating GitHub PR patch workflows.',
+    year: '2026',
     index: '02',
   },
   {
+    id: 'netdeceive',
+    name: 'NetDeceive',
+    slug: 'net-deceive',
+    shortDescription:
+      'Modular adaptive honeypot network with reactive scanner tarpitting, MITRE ATT&CK log standardization, and LLM-driven threat intelligence reporting.',
+    fullDescription:
+      'NetDeceive is an adaptive honeypot platform built with Python, Flask, Next.js, Docker, and LLMs. It features an autonomous reactive engine that detects port scanners and applies dynamic tarpitting, maps attacker activity directly against the MITRE ATT&CK framework, emulates realistic interactive environments via LLMs, and auto-generates weekly threat intelligence reports.',
+    problemAddressed:
+      'Static low-interaction honeypots are quickly fingerprinted by automated scanners and yield shallow telemetry, making it difficult to capture sustained attacker TTPs or actionable threat intelligence.',
+    approach:
+      'Engineered a containerized honeypot network combining Flask microservices and a Next.js telemetry console. Incoming reconnaissance triggers an adaptive reactive tarpitting engine, while an LLM emulation layer sustains attacker interaction and normalizes captured events into MITRE ATT&CK techniques for weekly reporting.',
+    category: 'Deception & Threat Intel',
+    technologies: ['Python', 'Flask', 'Next.js', 'Docker', 'MITRE ATT&CK', 'LLMs'],
+    githubUrl: 'https://github.com/thefayid/Net-Deceive',
+    featured: true,
+    displayOrder: 3,
+    thumbnail: '/projects/netdeceive.png',
+    keyFeatures: [
+      'Autonomous reactive engine for real-time scanner fingerprinting and tarpitting',
+      'Standardized attacker event logging mapped directly to MITRE ATT&CK tactics',
+      'LLM-powered realistic service emulation to capture deeper adversary commands',
+      'Automated weekly threat intelligence report generation with Docker isolation',
+    ],
+    challenges:
+      'Containing deceptive LLM responses safely inside isolated Docker boundaries while preserving sub-second interaction realism so attackers do not detect emulation.',
+    whatILearned:
+      'Network deception architecture, tarpitting mechanics, normalizing raw attacker logs to MITRE ATT&CK schemas, and isolating interactive honeypots in Docker.',
+    year: '2026',
+    index: '03',
+  },
+  {
     id: 'neo',
-    name: 'NEO — Autonomous Computer Operator & Voice AI',
+    name: 'NEO — Autonomous Voice-Operated Computer Agent',
     slug: 'neo-autonomous-computer-operator',
-    shortDescription: 'Autonomous computer operator and real-time voice AI assistant powered by multimodal AI.',
-    fullDescription: 'An autonomous computer operator and real-time voice AI assistant powered by multimodal AI. It can understand visual screen context, interact with applications, and support voice-based operation. It includes an optional local AI pipeline.',
-    problemAddressed: 'Traditional voice assistants are confined to canned skills and cannot interpret what is currently displayed on a user screen. Operating desktop software hands-free or orchestrating multi-application workflows requires visual grounding that standard voice APIs cannot provide.',
-    approach: 'Combined multimodal vision reasoning with real-time speech processing. The agent captures desktop screen context to ground interface elements, translates natural voice instructions into precise UI interactions, and provides an optional local offline model pipeline for private, offline-first execution.',
+    shortDescription:
+      'Autonomous multimodal desktop agent featuring background OS automation ("Ghost Hands™") without cursor hijacking and a dual-verified execution engine.',
+    fullDescription:
+      'NEO is an autonomous voice-operated computer operator powered by multimodal AI. It introduces zero-cursor-hijacking background automation ("Ghost Hands™") paired with a deterministic, dual-verified execution engine across OS and browser workflows, with optional local privacy-first speech and LLM execution.',
+    problemAddressed:
+      'Conventional GUI agents hijack the user cursor and execute brittle single-shot coordinate clicks that fail whenever window state shifts unexpectedly.',
+    approach:
+      'Combined multimodal visual grounding with Whisper/Piper voice pipelines and background automation hooks ("Ghost Hands™") that operate without stealing foreground cursor focus, backed by dual-step verification before and after critical actions.',
     category: 'Multimodal AI & Automation',
     technologies: ['Python', 'Gemini API', 'Whisper', 'Ollama', 'Piper'],
     githubUrl: 'https://github.com/thefayid/NEO-Autonomous-Computer-Operator-Voice-AI',
     featured: true,
-    displayOrder: 3,
+    displayOrder: 4,
     thumbnail: '/projects/neo.png',
     keyFeatures: [
-      'Visual screen context understanding and coordinate mapping',
-      'Autonomous system navigation and desktop application interaction',
-      'Real-time low-latency voice-based operator control',
-      'Multimodal intelligence powered by the Gemini API',
-      'Optional local, privacy-first AI pipeline (Whisper, Ollama, Piper)',
+      'Zero-cursor-hijacking background automation ("Ghost Hands™")',
+      'Deterministic, dual-verified execution engine across desktop and browser flows',
+      'Real-time speech pipeline using Whisper STT and Piper voice synthesis',
+      'Optional offline, privacy-first inference path powered by local Ollama models',
     ],
-    challenges: 'Minimizing end-to-end voice latency from speech input to model reasoning and execution, while providing a seamless transition to offline-only local LLM pipelines.',
-    whatILearned: 'Orchestrating multimodal vision prompts for GUI automation, managing real-time audio streams with Whisper and Piper, and integrating local model runners via Ollama.',
-    year: '2024',
-    index: '03',
+    challenges:
+      'Executing background window and browser tasks deterministically while verifying post-action UI state changes without interfering with active user input.',
+    whatILearned:
+      'Multimodal UI grounding, background OS/browser automation APIs, low-latency streaming audio pipelines, and hybrid cloud/local LLM orchestration.',
+    year: '2026',
+    index: '04',
   },
   {
     id: 'pantherpos',
     name: 'PantherPOS',
     slug: 'pantherpos',
-    shortDescription: 'Offline-first Point of Sale system with inventory, barcode handling, and AI-powered insights.',
-    fullDescription: 'An offline-first Point of Sale system designed to simplify retail operations through billing, inventory management, barcode handling, analytics, and AI-powered insights.',
-    problemAddressed: 'Retail checkout counters cannot tolerate point-of-sale downtime caused by internet outages, cloud server disruptions, or network latency spikes. Many existing retail systems are either cloud-dependent or lack modern analytical features.',
-    approach: 'Developed an offline-first architecture running on Vite, packaged for desktop via Electron and mobile devices via Capacitor. The application maintains all billing, barcode lookups, and inventory changes in a local database while providing automated analytical insights directly on the device.',
+    shortDescription:
+      'Offline-first AI-integrated billing and inventory POS platform built with TypeScript, Electron, and Capacitor. (Private source; public OTA releases available).',
+    fullDescription:
+      'PantherPOS is an offline-first Point of Sale system engineered with TypeScript, Vite, Electron, and Capacitor. It simplifies retail billing, real-time inventory tracking, barcode scanner workflows, and AI-powered business intelligence reporting completely independent of internet uptime.',
+    problemAddressed:
+      'Retail checkout counters cannot afford outages caused by unreliable internet connectivity or cloud API downtime during peak billing hours.',
+    approach:
+      'Built an offline-first local database core packaged cross-platform via Electron and Capacitor, maintaining zero-latency billing and inventory updates locally alongside AI-assisted sales analytics and OTA release distribution.',
     category: 'Offline-First Systems & AI',
-    technologies: ['JavaScript', 'Vite', 'Electron', 'Capacitor', 'AI integration'],
-    githubUrl: 'https://github.com/thefayid/PantherPOS',
+    technologies: ['TypeScript', 'Vite', 'Electron', 'Capacitor', 'AI Analytics'],
+    githubUrl: '',
+    releaseUrl: 'https://github.com/thefayid/PantherPOS-Releases',
+    isPrivateRepo: true,
     featured: true,
-    displayOrder: 4,
+    displayOrder: 5,
     thumbnail: '/projects/pantherpos.png',
     keyFeatures: [
-      'Offline-first retail transaction processing and receipt generation',
-      'Comprehensive product catalog and real-time inventory management',
-      'Hardware barcode scanner input handling and rapid item lookup',
-      'Sales analytics reporting with AI-powered trend insights',
-      'Cross-platform desktop & mobile packaging (Electron & Capacitor)',
+      'Offline-first transaction billing, barcode lookup, and receipt printing',
+      'Real-time inventory control and AI-powered business intelligence reporting',
+      'Cross-platform packaging for desktop (Electron) and mobile (Capacitor)',
+      'Automated over-the-air (OTA) build distribution via PantherPOS-Releases',
     ],
-    challenges: 'Designing a zero-latency local database architecture that guarantees transaction consistency and fast barcode lookups completely detached from the internet.',
-    whatILearned: 'Building offline-first client databases, wrapping modern Vite applications into desktop (Electron) and mobile (Capacitor) runtimes, and designing resilient local-first workflows.',
-    year: '2024',
-    index: '04',
+    challenges:
+      'Guaranteeing transactional integrity and sub-10ms barcode SKU search completely offline across desktop and mobile targets.',
+    whatILearned:
+      'Local-first database engineering, multi-target Electron + Capacitor packaging, and shipping signed OTA release pipelines.',
+    year: '2026',
+    index: '05',
   },
 ]
 
-// Helper functions for retrieval and filtering
 export function getAllProjects(): ProjectItem[] {
   return [...projectsData].sort((a, b) => a.displayOrder - b.displayOrder)
 }

@@ -55,9 +55,9 @@ export function Experience() {
     restDelta: 0.001,
   })
 
-  // Track expanded state for detailed exposure dossiers
-  // Default first internship (Cyber Crime Police Station) open for immediate depth
+  // Default first internship (Elevance Skills Blue Team / SOC) open for immediate depth
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
+    'exp-elevance': true,
     'exp-cyber-police': true,
   })
 
@@ -197,12 +197,12 @@ export function Experience() {
             >
               <div className="flex items-center gap-1.5 text-[var(--accent)] font-semibold">
                 <Shield size={14} />
-                <span>2 Field Internships</span>
+                <span>{experiences.length} Internships</span>
               </div>
               <span className="text-[var(--border-strong)]">|</span>
               <div className="flex items-center gap-1.5 text-[var(--text-tertiary)]">
                 <Award size={14} />
-                <span>3 Key Engagements</span>
+                <span>{activities.length} Engagements</span>
               </div>
             </motion.div>
           </div>
@@ -231,14 +231,14 @@ export function Experience() {
               onClick={() => setSelectedCategory('internships')}
               className={`filter-pill ${selectedCategory === 'internships' ? 'filter-pill-active' : ''}`}
             >
-              Internships (2)
+              Internships ({experiences.length})
             </button>
             <button
               type="button"
               onClick={() => setSelectedCategory('activities')}
               className={`filter-pill ${selectedCategory === 'activities' ? 'filter-pill-active' : ''}`}
             >
-              Activities &amp; Summits (3)
+              Activities &amp; Summits ({activities.length})
             </button>
           </div>
 

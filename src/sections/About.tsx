@@ -53,11 +53,11 @@ export function About() {
               viewport={{ once: true }}
             >
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-[var(--text-primary)] leading-[1.2]">
-                Curious by nature.{' '}
-                <span className="text-[var(--accent)]">Analytical by design.</span>
+                Signal over noise.{' '}
+                <span className="text-[var(--accent)]">Defense from the packet up.</span>
               </h2>
               <p className="font-display font-medium text-lg sm:text-xl text-[var(--text-secondary)] mt-3 leading-relaxed">
-                Engineering security from the packet level up.
+                BCA Cyber Security candidate focused on SOC detection, 802.11 security, and AppSec automation.
               </p>
             </motion.div>
 
@@ -120,7 +120,7 @@ export function About() {
                   </p>
                   <div className="flex items-center gap-1 text-[11px] font-mono text-[var(--text-tertiary)] mt-1">
                     <MapPin size={12} className="shrink-0" />
-                    <span className="truncate">Kasaragod, Kerala, India</span>
+                    <span className="truncate">{siteConfig.location}</span>
                   </div>
                 </div>
               </div>
@@ -135,14 +135,14 @@ export function About() {
                     <Terminal size={12} className="text-[var(--accent)]" />
                     <span>PRIMARY FOCUS:</span>
                   </span>
-                  <span className="text-[var(--text-primary)] font-semibold">Defensive · Packet Analysis</span>
+                  <span className="text-[var(--text-primary)] font-semibold">SOC · WIDS · AppSec</span>
                 </div>
                 <div className="flex items-center justify-between text-[var(--text-secondary)]">
                   <span className="flex items-center gap-1.5">
                     <Cpu size={12} className="text-[var(--accent)]" />
-                    <span>ENGINEERING:</span>
+                    <span>STACK:</span>
                   </span>
-                  <span className="text-blue-600 dark:text-blue-400 font-semibold">Python · Linux · WIDS</span>
+                  <span className="text-blue-600 dark:text-blue-400 font-semibold">Python · TS · ELK · Linux</span>
                 </div>
               </div>
             </motion.div>
@@ -187,11 +187,11 @@ export function About() {
                   <span className="text-[10px] uppercase text-[var(--text-tertiary)] tracking-wider block">
                     // University &amp; Status
                   </span>
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between text-xs gap-2">
                     <span className="text-[var(--text-secondary)] font-medium">{aboutBio.university}</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5 shrink-0">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Final-Year Student
+                      2024 – 2027
                     </span>
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export function About() {
 
           {/* ── Right Column (7 Cols): Narrative Chapters & Discipline Chips ── */}
           <div className="lg:col-span-7 flex flex-col gap-6 sm:gap-7">
-            {/* Act 1 */}
+              {/* Act 1 */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -236,10 +236,10 @@ export function About() {
               viewport={{ once: true }}
             >
               <span className="text-[var(--accent)] uppercase font-mono tracking-wider text-[11px] font-bold block mb-2">
-                01 // The Foundation
+                01 // Background
               </span>
               <p className="type-body text-base sm:text-lg text-[var(--text-primary)] leading-[1.7]">
-                Hi, I'm <strong className="text-[var(--accent)] font-bold">Fayid</strong>, a final-year BCA student specializing in Cyber Security. I'm passionate about systems technology, defensive cybersecurity, network packet analysis, and Python engineering.
+                I&apos;m <strong className="text-[var(--accent)] font-bold">Rahman Fayid PM</strong>, a BCA Cyber Security student (2024–2027) at Jain Deemed-To-Be University, Kochi, focused on SOC operations, network defense, and security tooling in Python and TypeScript.
               </p>
             </motion.div>
 
@@ -251,10 +251,10 @@ export function About() {
               viewport={{ once: true }}
             >
               <span className="text-[var(--text-tertiary)] uppercase font-mono tracking-wider text-[11px] font-bold block mb-2">
-                02 // Hands-on Practical Exploits
+                02 // Field Experience
               </span>
               <p className="type-body text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7]">
-                I've been actively developing practical security skills through platforms like <strong className="text-[var(--text-primary)] font-semibold">Hack The Box</strong> and <strong className="text-[var(--text-primary)] font-semibold">TryHackMe</strong>, exploring real-world vulnerability patterns and learning how attacks unfold in live environments.
+                Completed a <strong className="text-[var(--text-primary)] font-semibold">Blue Team / SOC internship</strong> at Elevance Skills designing ELK / Security Onion correlation rules for multi-stage APT detection, alongside a <strong className="text-[var(--text-primary)] font-semibold">Kerala Police Cyber Crime Station</strong> internship supporting case review and OSINT evidence analysis.
               </p>
             </motion.div>
 
@@ -266,10 +266,10 @@ export function About() {
               viewport={{ once: true }}
             >
               <span className="text-[var(--text-tertiary)] uppercase font-mono tracking-wider text-[11px] font-bold block mb-2">
-                03 // Systems &amp; Engineering Scope
+                03 // Engineering Scope
               </span>
               <p className="type-body text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7]">
-                I've worked on <span className="text-[var(--text-primary)] font-semibold">security tooling</span>, <span className="text-[var(--text-primary)] font-semibold">wireless intrusion detection (WIDS)</span>, <span className="text-[var(--text-primary)] font-semibold">DevSecOps pipelines</span>, <span className="text-[var(--text-primary)] font-semibold">SIEM implementations</span>, and <span className="text-[var(--text-primary)] font-semibold">Python automation</span>.
+                Built open-source defensive systems spanning <span className="text-[var(--text-primary)] font-semibold">AeroGuard (Scapy + ML WIDS/WIPS)</span>, <span className="text-[var(--text-primary)] font-semibold">PhoenixSec (DevSecOps taint + LSP)</span>, and <span className="text-[var(--text-primary)] font-semibold">NetDeceive (MITRE ATT&amp;CK adaptive honeypot)</span>.
               </p>
             </motion.div>
 
@@ -281,10 +281,10 @@ export function About() {
               viewport={{ once: true }}
             >
               <span className="text-[var(--text-tertiary)] uppercase font-mono tracking-wider text-[11px] font-bold block mb-2">
-                04 // Emerging Tech &amp; AI
+                04 // Applied AI &amp; Research
               </span>
               <p className="type-body text-sm sm:text-base text-[var(--text-secondary)] leading-[1.7]">
-                Alongside core cybersecurity, I'm deeply interested in <strong className="text-[var(--accent)] font-semibold">Applied AI</strong> and exploring how intelligent automation can solve complex workflow bottlenecks and strengthen defensive telemetry.
+                Applying <strong className="text-[var(--accent)] font-semibold">Scikit-Learn anomaly profiling</strong> and sandboxed LLMs to eliminate false positives, automate decoy deception, and streamline repetitive analyst triage.
               </p>
             </motion.div>
 
@@ -353,13 +353,13 @@ export function About() {
         >
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <SectionLabel className="mb-2.5">Mindset &amp; Philosophy</SectionLabel>
+              <SectionLabel className="mb-2.5">Operating Principles</SectionLabel>
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-[var(--text-primary)] leading-[1.2]">
-                Under the hood: How I operate
+                Under the hood: How I work
               </h3>
             </div>
             <p className="text-xs font-mono text-[var(--text-tertiary)]">
-              Curious · Hands-on · Analytical · Constantly Learning
+              Packet Capture · SIEM Correlation · Defensive Tooling · Applied AI
             </p>
           </div>
 

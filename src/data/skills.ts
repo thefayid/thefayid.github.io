@@ -21,56 +21,56 @@ export interface SkillCategory {
 export const skillCategories: SkillCategory[] = [
   {
     id: 'security',
-    name: 'Security',
+    name: 'Security & Pentesting',
     index: '01',
-    tagline: 'Defensive principles, vulnerability analysis & threat detection',
-    accentColor: '#3B82F6', // Blue
+    tagline: 'SOC operations, SIEM correlation, ethical hacking & threat detection',
+    accentColor: '#3B82F6',
     icon: 'Shield',
     skills: [
       {
-        id: 'web-security',
-        name: 'Web security',
+        id: 'threat-detection',
+        name: 'SOC & Threat Detection',
         categoryId: 'security',
         context:
-          'Analysis of web application vulnerabilities, OWASP Top 10 vectors, authentication flaws, and client-server security headers.',
-        applications: ['OWASP analysis', 'Authentication review', 'Header inspection'],
-        relatedSkillIds: ['burp-suite', 'security-testing', 'javascript'],
+          'Writing SIEM correlation rules, triage playbooks, and Sigma/YARA signatures to surface brute-force, credential stuffing, and DNS tunnelling.',
+        applications: ['Correlation rules', 'APT response', 'Sigma & YARA'],
+        relatedSkillIds: ['elasticsearch', 'security-onion', 'wazuh', 'wireshark'],
+      },
+      {
+        id: 'web-security',
+        name: 'OWASP Top 10 & Web AppSec',
+        categoryId: 'security',
+        context:
+          'Identifying and testing web application flaws including injection, XSS, IDOR, broken authentication, and security misconfigurations.',
+        applications: ['OWASP Top 10', 'Auth review', 'Burp interception'],
+        relatedSkillIds: ['burp-suite', 'kali-linux', 'typescript'],
       },
       {
         id: 'vulnerability-assessment',
-        name: 'Vulnerability assessment',
+        name: 'Vulnerability Assessment',
         categoryId: 'security',
         context:
-          'Systematic identification and evaluation of security weaknesses across network hosts, services, and software layers.',
-        applications: ['Host audits', 'Misconfiguration discovery', 'Attack surface mapping'],
-        relatedSkillIds: ['nmap', 'threat-detection', 'cybersecurity-fundamentals'],
+          'Systematic discovery of exposed services, host misconfigurations, and static taint paths across source code and network hosts.',
+        applications: ['Host audits', 'SAST taint analysis', 'Attack surface mapping'],
+        relatedSkillIds: ['nmap', 'metasploit', 'python'],
       },
       {
-        id: 'security-testing',
-        name: 'Security testing',
+        id: 'wireless-security',
+        name: '802.11 Wireless Security',
         categoryId: 'security',
         context:
-          'Hands-on exploration in controlled lab environments (Hack The Box, TryHackMe) to dissect attack methodologies and validate defenses.',
-        applications: ['CTF challenges', 'Defensive validation', 'Controlled exploit tests'],
-        relatedSkillIds: ['web-security', 'burp-suite', 'nmap', 'python'],
+          'Packet-level wireless intrusion detection and prevention (AeroGuard), profiling RSSI anomalies and mitigating deauthentication storms.',
+        applications: ['Evil Twin detection', 'Deauth defense', 'PCAP capture'],
+        relatedSkillIds: ['python', 'wireshark', 'tcp-ip'],
       },
       {
-        id: 'threat-detection',
-        name: 'Threat detection',
+        id: 'digital-forensics',
+        name: 'Digital Forensics & OSINT',
         categoryId: 'security',
         context:
-          'Formulating detection logic, monitoring anomalous telemetry, and identifying indicators of compromise across systems.',
-        applications: ['SIEM rules', 'Anomaly detection', 'Log correlation'],
-        relatedSkillIds: ['elasticsearch', 'kibana', 'wireshark', 'vulnerability-assessment'],
-      },
-      {
-        id: 'cybersecurity-fundamentals',
-        name: 'Cybersecurity fundamentals',
-        categoryId: 'security',
-        context:
-          'Core defensive tenets including CIA triad, least privilege, zero trust concepts, threat modeling, and defense-in-depth architecture.',
-        applications: ['Security architecture', 'Access control models', 'Threat modeling'],
-        relatedSkillIds: ['vulnerability-assessment', 'sysadmin-fundamentals', 'linux'],
+          'Hands-on case file review, evidence handling, timeline reconstruction, and OSINT tracing developed during Kerala Police Cyber Crime internship.',
+        applications: ['Evidence analysis', 'OSINT tracing', 'Case documentation'],
+        relatedSkillIds: ['wireshark', 'linux', 'threat-detection'],
       },
     ],
   },
@@ -78,219 +78,219 @@ export const skillCategories: SkillCategory[] = [
     id: 'networking',
     name: 'Networking',
     index: '02',
-    tagline: 'Protocol inspection, network traffic dissection & troubleshooting',
-    accentColor: '#06B6D4', // Cyan
+    tagline: 'Protocol inspection, traffic dissection & Packet Tracer topologies',
+    accentColor: '#06B6D4',
     icon: 'Network',
     skills: [
       {
         id: 'tcp-ip',
-        name: 'TCP/IP',
+        name: 'TCP/IP & 802.11',
         categoryId: 'networking',
         context:
-          'Understanding packet framing, three-way handshakes, routing mechanisms, socket abstractions, and transport reliability.',
-        applications: ['Handshake analysis', 'Packet structure', 'Socket communication'],
-        relatedSkillIds: ['network-traffic-analysis', 'wireshark', 'network-fundamentals'],
+          'Inspecting packet framing, TCP three-way handshakes, 802.11 management frames, routing behavior, and transport reliability.',
+        applications: ['Handshake analysis', 'Frame dissection', 'Packet Tracer'],
+        relatedSkillIds: ['network-traffic-analysis', 'wireshark', 'wireless-security'],
       },
       {
         id: 'network-fundamentals',
-        name: 'Network fundamentals',
+        name: 'Routing, Switching & VLANs',
         categoryId: 'networking',
         context:
-          'Subnetting, switching, routing protocols, OSI model interactions, and the mechanics of local and wide-area networks.',
-        applications: ['Subnet calculation', 'Routing topologies', 'OSI layer mapping'],
+          'Subnetting, VLAN configuration, switching topologies, OSI layer troubleshooting, and Packet Tracer network engineering.',
+        applications: ['Subnetting', 'VLAN topologies', 'OSI diagnostics'],
         relatedSkillIds: ['tcp-ip', 'dns', 'networking-troubleshooting'],
       },
       {
         id: 'network-traffic-analysis',
-        name: 'Network traffic analysis',
+        name: 'Network Traffic & PCAP Analysis',
         categoryId: 'networking',
         context:
-          'Deep packet inspection, packet stream reconstruction, and identifying suspicious frame sequences and anomalous payloads.',
-        applications: ['PCAP inspection', 'Protocol decoding', 'Traffic anomaly triage'],
+          'Deep packet capture dissection in Wireshark/TShark to uncover DNS tunnelling, C2 beaconing, and scanning patterns.',
+        applications: ['PCAP triage', 'Protocol decoding', 'Anomaly detection'],
         relatedSkillIds: ['wireshark', 'tcp-ip', 'threat-detection'],
       },
       {
         id: 'dns',
-        name: 'DNS',
+        name: 'DNS & Tunnelling Detection',
         categoryId: 'networking',
         context:
-          'Domain resolution hierarchies, DNS record structures, troubleshooting name resolution errors, and inspecting potential tunneling.',
-        applications: ['Record lookup', 'Zone analysis', 'Resolution debugging'],
-        relatedSkillIds: ['network-fundamentals', 'networking-troubleshooting', 'wireshark'],
+          'Analyzing DNS resolution hierarchies, record structures, and high-entropy query patterns indicative of covert exfiltration.',
+        applications: ['DNS tunnelling rules', 'Zone analysis', 'Resolution debug'],
+        relatedSkillIds: ['network-fundamentals', 'wireshark', 'security-onion'],
       },
       {
         id: 'networking-troubleshooting',
-        name: 'Networking troubleshooting',
+        name: 'Network Troubleshooting',
         categoryId: 'networking',
         context:
-          'Diagnosing packet drops, routing loops, latency bottlenecks, configuration conflicts, and protocol anomalies.',
-        applications: ['Connectivity diagnostics', 'Latency isolation', 'Routing fixes'],
-        relatedSkillIds: ['network-fundamentals', 'tcp-ip', 'dns', 'wireshark'],
+          'Isolating packet drops, routing misconfigurations, interface monitor-mode failures, and firewall policy blocks.',
+        applications: ['Connectivity triage', 'Firewall audit', 'Routing fixes'],
+        relatedSkillIds: ['network-fundamentals', 'tcp-ip', 'linux'],
       },
     ],
   },
   {
     id: 'systems',
-    name: 'Systems',
+    name: 'Systems & DevSecOps',
     index: '03',
-    tagline: 'Operating system internals, Linux administration & shell automation',
-    accentColor: '#10B981', // Emerald
+    tagline: 'Linux administration, Kali environments, Docker & CI/CD guardrails',
+    accentColor: '#10B981',
     icon: 'Terminal',
     skills: [
       {
         id: 'linux',
-        name: 'Linux',
+        name: 'Linux & Kali Linux',
         categoryId: 'systems',
         context:
-          'Primary working environment for security tooling, process management, kernel log review, and containerized deployments.',
-        applications: ['System configuration', 'Service management', 'File permission hardening'],
-        relatedSkillIds: ['bash', 'sysadmin-fundamentals', 'python'],
+          'Primary operating environment for pentesting workflows, process auditing, privilege hardening, and raw interface capture.',
+        applications: ['Security tooling', 'Service hardening', 'Privilege auditing'],
+        relatedSkillIds: ['kali-linux', 'bash', 'docker'],
       },
       {
-        id: 'windows',
-        name: 'Windows',
+        id: 'kali-linux',
+        name: 'Kali Linux & Toolchains',
         categoryId: 'systems',
         context:
-          'Navigating Windows administration, service architectures, Event Viewer telemetry, and endpoint security mechanisms.',
-        applications: ['Event log inspection', 'Registry navigation', 'Service management'],
-        relatedSkillIds: ['sysadmin-fundamentals', 'cybersecurity-fundamentals'],
+          'Daily-driver offensive/defensive lab distribution for Nmap, Burp Suite, Metasploit, Aircrack-ng, and Wireshark assessments.',
+        applications: ['Penetration labs', 'Packet capture', 'Exploit verification'],
+        relatedSkillIds: ['nmap', 'burp-suite', 'metasploit'],
+      },
+      {
+        id: 'docker',
+        name: 'Docker & CI/CD (GitHub Actions)',
+        categoryId: 'systems',
+        context:
+          'Containerizing isolated security sensors (AeroGuard), adaptive honeypots (NetDeceive), and automated DevSecOps GitHub Actions checks.',
+        applications: ['Container isolation', 'GitHub Actions', 'Reproducible builds'],
+        relatedSkillIds: ['linux', 'git', 'threat-detection'],
       },
       {
         id: 'bash',
-        name: 'Bash',
+        name: 'Bash & PowerShell',
         categoryId: 'systems',
         context:
-          'Shell scripting for automated task execution, pipeline data parsing, text manipulation (grep/awk/sed), and environment setup.',
-        applications: ['Shell scripting', 'Log extraction', 'Workflow automation'],
-        relatedSkillIds: ['linux', 'automation', 'git'],
-      },
-      {
-        id: 'sysadmin-fundamentals',
-        name: 'System administration fundamentals',
-        categoryId: 'systems',
-        context:
-          'Privilege separation, user access controls, process monitoring, package lifecycle, and baseline host hardening.',
-        applications: ['User management', 'Access auditing', 'Daemon monitoring'],
-        relatedSkillIds: ['linux', 'windows', 'cybersecurity-fundamentals'],
+          'Shell automation for log extraction, host baseline verification, container orchestration, and multi-runtime DevSecOps wrappers.',
+        applications: ['Shell scripting', 'Log parsing', 'CI automation'],
+        relatedSkillIds: ['linux', 'docker', 'python'],
       },
     ],
   },
   {
     id: 'development',
-    name: 'Development',
+    name: 'Programming & Scripting',
     index: '04',
-    tagline: 'Defensive tooling, scripting, database interaction & version control',
-    accentColor: '#8B5CF6', // Purple
+    tagline: 'Security engineering across Python, TypeScript, SQL, C & Java',
+    accentColor: '#8B5CF6',
     icon: 'Code2',
     skills: [
       {
         id: 'python',
-        name: 'Python',
+        name: 'Python (Scapy, Flask, Scikit-Learn)',
         categoryId: 'development',
         context:
-          'Primary language for crafting custom security tools, automation scripts, packet parsers (AeroGuard), and AI assistants (NEO).',
-        applications: ['Security tooling', 'Automation pipelines', 'API & AI integration'],
-        relatedSkillIds: ['automation', 'git', 'security-testing'],
+          'Core language powering AeroGuard WIDS/WIPS, PhoenixSec SAST taint checks, NetDeceive honeypot APIs, and NEO voice automation.',
+        applications: ['Packet engines', 'Flask APIs', 'ML anomaly detection'],
+        relatedSkillIds: ['wireless-security', 'docker', 'typescript'],
       },
       {
-        id: 'javascript',
-        name: 'JavaScript',
+        id: 'typescript',
+        name: 'TypeScript & Next.js',
         categoryId: 'development',
         context:
-          'Frontend script execution, DOM manipulation, asynchronous communication, and evaluating client-side application logic.',
-        applications: ['Frontend interfaces', 'Interactive tools', 'Client security review'],
-        relatedSkillIds: ['web-security', 'git'],
+          'Type-safe dashboards, NetDeceive telemetry UI, PantherPOS local-first apps, and PhoenixSec LSP security tooling.',
+        applications: ['Next.js dashboards', 'Electron apps', 'LSP tooling'],
+        relatedSkillIds: ['docker', 'python', 'web-security'],
       },
       {
         id: 'sql',
-        name: 'SQL',
+        name: 'SQL & Relational Stores',
         categoryId: 'development',
         context:
-          'Relational database querying, structured data modeling, transactional queries, and understanding injection vectors.',
-        applications: ['Data queries', 'Schema structure', 'Injection defense'],
-        relatedSkillIds: ['web-security', 'python'],
+          'Structured queries, local-first database indexing, parameterized query auditing, and SQL injection defense.',
+        applications: ['Query modeling', 'SQLi mitigation', 'Telemetry storage'],
+        relatedSkillIds: ['web-security', 'python', 'java-c'],
+      },
+      {
+        id: 'java-c',
+        name: 'Java & C',
+        categoryId: 'development',
+        context:
+          'Academic and systems foundation in memory-level mechanics, object-oriented design (Coursera Java), and low-level debugging.',
+        applications: ['OOP systems', 'Memory safety', 'Core algorithms'],
+        relatedSkillIds: ['python', 'vulnerability-assessment'],
       },
       {
         id: 'git',
-        name: 'Git',
+        name: 'Git & Automated PR Workflows',
         categoryId: 'development',
         context:
-          'Distributed source control, branch isolation, code review workflows, and commit management across security repositories.',
-        applications: ['Version tracking', 'Branch workflows', 'Repository management'],
-        relatedSkillIds: ['python', 'bash', 'automation'],
-      },
-      {
-        id: 'automation',
-        name: 'Automation',
-        categoryId: 'development',
-        context:
-          'Eliminating repetitive operational steps through automated scripts, scheduled telemetry checks, and data parsers.',
-        applications: ['Task scripting', 'Log batch parsing', 'Test automation'],
-        relatedSkillIds: ['python', 'bash', 'filebeat'],
+          'Distributed version control, branch isolation, and automated Pull Request remediation pipelines.',
+        applications: ['Version control', 'PR automation', 'Release tagging'],
+        relatedSkillIds: ['docker', 'typescript', 'python'],
       },
     ],
   },
   {
     id: 'tools',
-    name: 'Tools',
+    name: 'SOC & Security Tools',
     index: '05',
-    tagline: 'Practical utilities for inspection, scanning & enterprise telemetry',
-    accentColor: '#F59E0B', // Amber
+    tagline: 'SIEM dashboards, deception feeds, YARA/Sigma rules & pentest suites',
+    accentColor: '#F59E0B',
     icon: 'Wrench',
     skills: [
       {
-        id: 'burp-suite',
-        name: 'Burp Suite',
+        id: 'elasticsearch',
+        name: 'ELK Stack (Elasticsearch / Kibana)',
         categoryId: 'tools',
         context:
-          'HTTP/HTTPS proxying, request/response intercept and manipulation, endpoint mapping, and security testing.',
-        applications: ['Request tampering', 'Proxy interception', 'Parameter fuzzing'],
-        relatedSkillIds: ['web-security', 'security-testing'],
+          'Log ingestion, index modeling, KQL correlation queries, and SOC incident triage dashboards built during Elevance Skills internship.',
+        applications: ['SIEM engineering', 'KQL alerts', 'Brute-force detection'],
+        relatedSkillIds: ['security-onion', 'wazuh', 'threat-detection'],
+      },
+      {
+        id: 'security-onion',
+        name: 'Security Onion & Wazuh',
+        categoryId: 'tools',
+        context:
+          'Network security monitoring, host intrusion alerts, and unified Blue Team telemetry correlation across simulated APT stages.',
+        applications: ['NSM telemetry', 'HIDS alerting', 'APT triage'],
+        relatedSkillIds: ['elasticsearch', 'misp-sigma-yara', 'threat-detection'],
+      },
+      {
+        id: 'misp-sigma-yara',
+        name: 'MISP, Sigma & YARA',
+        categoryId: 'tools',
+        context:
+          'Threat intelligence indicator sharing (MISP), vendor-agnostic SIEM rules (Sigma), and malware pattern matching (YARA).',
+        applications: ['IOC correlation', 'Sigma rules', 'YARA signatures'],
+        relatedSkillIds: ['security-onion', 'elasticsearch', 'threat-detection'],
+      },
+      {
+        id: 'wireshark',
+        name: 'Wireshark & TShark',
+        categoryId: 'tools',
+        context:
+          'Live packet capture, display filtering, stream reassembly, and forensic 802.11 / DNS traffic investigation.',
+        applications: ['PCAP forensics', '802.11 analysis', 'DNS inspection'],
+        relatedSkillIds: ['network-traffic-analysis', 'tcp-ip', 'wireless-security'],
+      },
+      {
+        id: 'burp-suite',
+        name: 'Burp Suite & Metasploit',
+        categoryId: 'tools',
+        context:
+          'HTTP/HTTPS proxy tampering, parameter fuzzing, and controlled exploit verification across HTB/THM lab targets.',
+        applications: ['Web proxying', 'Controlled PoCs', 'Request fuzzing'],
+        relatedSkillIds: ['web-security', 'kali-linux', 'nmap'],
       },
       {
         id: 'nmap',
         name: 'Nmap',
         categoryId: 'tools',
         context:
-          'Network discovery, active port auditing, service and OS fingerprinting, and automated NSE vulnerability checks.',
-        applications: ['Port discovery', 'Service detection', 'Network inventory'],
-        relatedSkillIds: ['vulnerability-assessment', 'network-fundamentals'],
-      },
-      {
-        id: 'wireshark',
-        name: 'Wireshark',
-        categoryId: 'tools',
-        context:
-          'Protocol dissection, live interface packet capture, display filtering, and wireless 802.11 frame inspection.',
-        applications: ['PCAP inspection', 'Filter expressions', 'Protocol debugging'],
-        relatedSkillIds: ['network-traffic-analysis', 'tcp-ip', 'threat-detection'],
-      },
-      {
-        id: 'elasticsearch',
-        name: 'Elasticsearch',
-        categoryId: 'tools',
-        context:
-          'Distributed indexing and real-time search engine for aggregating, querying, and analyzing security event telemetry.',
-        applications: ['Log indexing', 'JSON telemetry queries', 'SIEM backend'],
-        relatedSkillIds: ['kibana', 'filebeat', 'threat-detection'],
-      },
-      {
-        id: 'kibana',
-        name: 'Kibana',
-        categoryId: 'tools',
-        context:
-          'Visualizing SIEM dashboards, building telemetry charts, and monitoring alerts generated from security logs.',
-        applications: ['Security dashboards', 'Visual analytics', 'Alert visualization'],
-        relatedSkillIds: ['elasticsearch', 'filebeat', 'threat-detection'],
-      },
-      {
-        id: 'filebeat',
-        name: 'Filebeat',
-        categoryId: 'tools',
-        context:
-          'Lightweight log shipper harvesting system and audit events and forwarding them reliably into the ELK cluster.',
-        applications: ['Log harvesting', 'Telemetry forwarding', 'System auditing'],
-        relatedSkillIds: ['elasticsearch', 'kibana', 'linux'],
+          'Active host discovery, service/OS fingerprinting, and NSE vulnerability scripting across lab subnets.',
+        applications: ['Port auditing', 'Service mapping', 'NSE scripts'],
+        relatedSkillIds: ['vulnerability-assessment', 'kali-linux', 'tcp-ip'],
       },
     ],
   },
@@ -300,8 +300,4 @@ export const allSkills: SkillItem[] = skillCategories.flatMap((cat) => cat.skill
 
 export function getSkillById(id: string): SkillItem | undefined {
   return allSkills.find((s) => s.id === id)
-}
-
-export function getCategoryById(id: string): SkillCategory | undefined {
-  return skillCategories.find((c) => c.id === id)
 }

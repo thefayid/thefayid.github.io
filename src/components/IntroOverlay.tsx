@@ -21,12 +21,12 @@ import { useIntroSession } from '@hooks/useIntroSession'
    Max wall-clock: ~2.37s. With skip: as low as ~0.72s.
 ───────────────────────────────────────────────────────────────────────────── */
 const T = {
-  lineEnter:    0.15,
-  nameEnter:    0.52,
-  roleEnter:    1.00,
-  holdAfter:    1.65,
-  curtainSpeed: 0.68,
-  skipFade:     0.22,
+  lineEnter:    0.05,
+  nameEnter:    0.18,
+  roleEnter:    0.35,
+  holdAfter:    0.72,
+  curtainSpeed: 0.42,
+  skipFade:     0.18,
 } as const
 
 const EXPO_OUT = [0.16, 1,    0.3,  1] as const

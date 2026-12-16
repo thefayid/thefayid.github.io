@@ -1,13 +1,13 @@
-import { useState, useRef, useEffect, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Mail,
+  Phone,
   Copy,
   Check,
   Send,
   ArrowUpRight,
   FileText,
-  ShieldCheck,
   MapPin,
   Clock,
   Terminal,
@@ -19,15 +19,16 @@ import { SectionLabel } from '@components/ui'
 import { Magnetic } from '@components/CustomCursor'
 import { GitHubIcon, LinkedInIcon, InstagramIcon } from '@components/icons/SocialIcons'
 import { fadeUp, EASE_OUT_EXPO } from '@utils/animations'
+import { useEffect } from 'react'
 
-type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
+type FormStatus = 'idle' | 'composed' | 'error'
 
 const SUBJECT_OPTIONS = [
-  'Cyber Security Opportunity / Role',
+  'SOC / Blue Team Opportunity',
+  'Cybersecurity & Networking Role',
   'Security Research & Tooling',
-  'Wireless Security / WIDS Discussion',
-  'Applied AI & Automation Project',
-  'General Question / Networking',
+  'Wireless Security / AppSec Discussion',
+  'General Inquiry',
 ]
 
 export function Contact() {
@@ -36,23 +37,15 @@ export function Contact() {
   const [email, setEmail] = useState('')
   const [subject, setSubject] = useState(SUBJECT_OPTIONS[0])
   const [message, setMessage] = useState('')
-  const [honeypot, setHoneypot] = useState('') // Bot prevention honeypot
   const [formStatus, setFormStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
-  const [receiptCode, setReceiptCode] = useState('')
-  const [receiptTimestamp, setReceiptTimestamp] = useState('')
 
-  // Copy Feedback State
+  // Copy Feedback States
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [copiedPhone, setCopiedPhone] = useState(false)
+  const [copiedPayload, setCopiedPayload] = useState(false)
 
-  // Anti-bot time tracking (bots submit forms instantaneously)
-  const formMountTime = useRef<number>(0)
-
-  useEffect(() => {
-    formMountTime.current = Date.now()
-  }, [])
-
-  // Local Time Telemetry (UTC+05:30 IST)
+  // Local Time Telemetry (IST)
   const [currentTime, setCurrentTime] = useState('')
   useEffect(() => {
     const updateTime = () => {
@@ -62,44 +55,43 @@ export function Contact() {
           timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
           hour12: false,
         })
       )
     }
     updateTime()
-    const timer = setInterval(updateTime, 1000)
+    const timer = setInterval(updateTime, 15000)
     return () => clearInterval(timer)
   }, [])
 
-  // Copy email handler
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(siteConfig.email)
     setCopiedEmail(true)
     setTimeout(() => setCopiedEmail(false), 2400)
   }
 
-  // Handle Form Submission
+  const handleCopyPhone = () => {
+    navigator.clipboard.writeText(siteConfig.phone)
+    setCopiedPhone(true)
+    setTimeout(() => setCopiedPhone(false), 2400)
+  }
+
+  const buildMailUrls = () => {
+    const mailSubject = `[Portfolio] ${subject} — ${name.trim()}`
+    const mailBody = `Hi Fayid,\n\n${message.trim()}\n\n---\nFrom: ${name.trim()}\nReply-to: ${email.trim()}`
+    const encodedSubject = encodeURIComponent(mailSubject)
+    const encodedBody = encodeURIComponent(mailBody)
+
+    return {
+      plainText: `To: ${siteConfig.email}\nSubject: ${mailSubject}\n\n${mailBody}`,
+      mailtoHref: `mailto:${siteConfig.email}?subject=${encodedSubject}&body=${encodedBody}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}&su=${encodedSubject}&body=${encodedBody}`,
+    }
+  }
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
 
-    // 1. Bot Honeypot Check (Invisible field)
-    if (honeypot.trim()) {
-      console.warn('Bot detection triggered via honeypot.')
-      setFormStatus('error')
-      setErrorMessage('Verification failed. Bot activity suspected.')
-      return
-    }
-
-    // 2. Submission Speed Check (Humans take at least ~1.5s to fill a form)
-    const elapsed = Date.now() - formMountTime.current
-    if (elapsed < 1200) {
-      setFormStatus('error')
-      setErrorMessage('Submission was too rapid. Please try again.')
-      return
-    }
-
-    // 3. Validation
     if (!name.trim()) {
       setFormStatus('error')
       setErrorMessage('Please enter your name.')
@@ -119,27 +111,25 @@ export function Contact() {
       return
     }
 
-    // 4. Simulate Encrypted Transmission
-    setFormStatus('submitting')
     setErrorMessage('')
-
-    setTimeout(() => {
-      const randomTicket = `TX-${Math.floor(100000 + Math.random() * 900000)}`
-      setReceiptCode(randomTicket)
-      setReceiptTimestamp(new Date().toISOString().replace('T', ' ').slice(0, 19))
-      setFormStatus('success')
-    }, 950)
+    const { mailtoHref } = buildMailUrls()
+    window.location.href = mailtoHref
+    setFormStatus('composed')
   }
 
-  // Reset form
+  const handleCopyPayload = () => {
+    const { plainText } = buildMailUrls()
+    navigator.clipboard.writeText(plainText)
+    setCopiedPayload(true)
+    setTimeout(() => setCopiedPayload(false), 2400)
+  }
+
   const handleResetForm = () => {
     setName('')
     setEmail('')
     setMessage('')
-    setHoneypot('')
     setFormStatus('idle')
     setErrorMessage('')
-    formMountTime.current = Date.now()
   }
 
   const socialIconMap = {
@@ -147,6 +137,8 @@ export function Contact() {
     LinkedIn: LinkedInIcon,
     Instagram: InstagramIcon,
   }
+
+  const { gmailHref, mailtoHref } = buildMailUrls()
 
   return (
     <section
@@ -176,82 +168,132 @@ export function Contact() {
           <SectionLabel className="mb-2.5">07 // Initiate Contact</SectionLabel>
         </motion.div>
 
-        {/* ── Main Two-Column Architectural Contact Grid ── */}
+        {/* ── Main Two-Column Contact Grid ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column (6 Cols): Editorial Headline, Direct Email, Socials & Telemetry */}
+          {/* Left Column (6 Cols): Headline, Email, Phone, CV, Socials */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="lg:col-span-6 space-y-8"
+            className="lg:col-span-6 space-y-6"
           >
-            {/* The Concept Headline */}
             <div className="space-y-4">
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-[var(--text-primary)] leading-[1.2]">
-                The next interesting problem{' '}
+                Let&apos;s connect on{' '}
                 <span className="text-[var(--accent)]">
-                  might start with a conversation.
+                  security &amp; systems roles.
                 </span>
               </h2>
 
               <p className="type-body text-base sm:text-lg text-[var(--text-secondary)] mt-4 leading-relaxed max-w-xl">
-                Whether you're exploring a complex security vector, discussing potential cyber defense opportunities, or interested in systems and AI — my inbox is always open.
+                Open to SOC / Blue Team internships, junior cybersecurity engineering roles, and networking discussions. Reach me directly by email, phone, or LinkedIn.
               </p>
             </div>
 
-            {/* Direct Email Card with 1-Click Copy */}
-            <div
-              className="p-5 sm:p-6 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
-              style={{ background: 'var(--bg-card)' }}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div
-                    className="p-3 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
-                    style={{ background: 'var(--bg-elevated)' }}
-                  >
-                    <Mail size={20} />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
-                      Direct Email Inquiries
-                    </span>
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="font-mono text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
+            {/* Direct Contact Cards (Email + Phone) */}
+            <div className="space-y-3.5">
+              {/* Direct Email Card */}
+              <div
+                className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
+                style={{ background: 'var(--bg-card)' }}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className="p-3 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
+                      style={{ background: 'var(--bg-elevated)' }}
                     >
-                      {siteConfig.email}
-                    </a>
+                      <Mail size={19} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                        Direct Email
+                      </span>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="font-mono text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
+                      >
+                        {siteConfig.email}
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                {/* Copy Button */}
-                <Magnetic strength={0.15}>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="btn btn-outline btn-sm inline-flex items-center gap-2 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
-                    aria-label="Copy email address"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check size={13} className="text-emerald-400" />
-                        <span className="text-emerald-400 font-bold">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={13} />
-                        <span>Copy Email</span>
-                      </>
-                    )}
-                  </button>
-                </Magnetic>
+                  <Magnetic strength={0.15}>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="btn btn-outline btn-sm inline-flex items-center gap-2 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
+                      aria-label="Copy email address"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check size={13} className="text-emerald-500" />
+                          <span className="text-emerald-500 font-bold">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={13} />
+                          <span>Copy Email</span>
+                        </>
+                      )}
+                    </button>
+                  </Magnetic>
+                </div>
+              </div>
+
+              {/* Direct Phone Card */}
+              <div
+                className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
+                style={{ background: 'var(--bg-card)' }}
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div
+                      className="p-3 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
+                      style={{ background: 'var(--bg-elevated)' }}
+                    >
+                      <Phone size={19} />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                        Phone / WhatsApp
+                      </span>
+                      <a
+                        href={`tel:${siteConfig.phone}`}
+                        className="font-mono text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
+                      >
+                        {siteConfig.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  <Magnetic strength={0.15}>
+                    <button
+                      type="button"
+                      onClick={handleCopyPhone}
+                      className="btn btn-outline btn-sm inline-flex items-center gap-2 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
+                      aria-label="Copy phone number"
+                    >
+                      {copiedPhone ? (
+                        <>
+                          <Check size={13} className="text-emerald-500" />
+                          <span className="text-emerald-500 font-bold">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={13} />
+                          <span>Copy Phone</span>
+                        </>
+                      )}
+                    </button>
+                  </Magnetic>
+                </div>
               </div>
             </div>
 
-            {/* Resume Button & Direct Action */}
-            <div className="flex flex-wrap items-center gap-4">
+            {/* Resume Button */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <Magnetic strength={0.2}>
                 <a
                   href={siteConfig.resumeUrl}
@@ -265,20 +307,20 @@ export function Contact() {
                   }}
                 >
                   <FileText size={15} />
-                  <span>Open Official Resume</span>
+                  <span>Open Official CV</span>
                   <ArrowUpRight size={13} />
                 </a>
               </Magnetic>
 
               <span className="text-xs font-mono text-[var(--text-tertiary)]">
-                [ PDF Format // Verified ]
+                [ PDF · Updated 2026 ]
               </span>
             </div>
 
             {/* Social Links Row */}
             <div className="pt-4 border-t border-[var(--border)] space-y-3">
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-tertiary)] block">
-                // Connect Across Networks
+                // Profiles
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -313,7 +355,7 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Telemetry Bar: Status & Timezone */}
+            {/* Location & Timezone */}
             <div
               className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] font-mono text-xs text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-3"
               style={{ background: 'var(--bg-elevated)' }}
@@ -323,25 +365,25 @@ export function Contact() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span className="text-[var(--text-primary)] font-semibold">STATUS: ONLINE</span>
-                <span className="text-[var(--text-tertiary)]">· Ready for Opportunities</span>
+                <span className="text-[var(--text-primary)] font-semibold">OPEN TO ROLES</span>
+                <span className="text-[var(--text-tertiary)]">· Cybersecurity &amp; Networking</span>
               </div>
 
               <div className="flex items-center gap-3 text-[var(--text-tertiary)] text-[11px]">
                 <div className="flex items-center gap-1">
                   <MapPin size={11} />
-                  <span>India</span>
+                  <span>Ernakulam, Kerala</span>
                 </div>
                 <span>·</span>
                 <div className="flex items-center gap-1 text-[var(--accent)] font-semibold">
                   <Clock size={11} />
-                  <span>{currentTime || 'IST (UTC+05:30)'}</span>
+                  <span>{currentTime ? `${currentTime} IST` : 'IST (UTC+05:30)'}</span>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column (6 Cols): Secure Message Dispatch Interface */}
+          {/* Right Column (6 Cols): Direct Email Composer (Honest mailto + Gmail Web + Copy) */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -353,87 +395,91 @@ export function Contact() {
               className="p-6 sm:p-8 rounded-[var(--radius-2xl)] border border-[var(--border)] shadow-2xl relative overflow-hidden"
               style={{ background: 'var(--bg-card)' }}
             >
-              {/* Top Accent Line */}
               <div
                 className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
                 style={{ opacity: 0.85 }}
               />
 
-              {/* Form Window Header */}
+              {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-[var(--border-subtle)] mb-6 font-mono text-xs">
                 <div className="flex items-center gap-2 text-[var(--accent)] font-semibold">
                   <Terminal size={14} />
-                  <span>// SECURE TRANSMISSION PORTAL</span>
+                  <span>// DIRECT EMAIL COMPOSER</span>
                 </div>
-                <div className="hidden xs:flex items-center gap-1.5 text-[var(--text-tertiary)] text-[10px] shrink-0">
-                  <ShieldCheck size={12} className="text-emerald-400" />
-                  <span>TLS ENCRYPTED DISPATCH</span>
-                </div>
+                <span className="hidden xs:inline text-[var(--text-tertiary)] text-[10px]">
+                  Routes to {siteConfig.email}
+                </span>
               </div>
 
-              {/* Form Body or Success State */}
               <AnimatePresence mode="wait">
-                {formStatus === 'success' ? (
-                  /* ── Success Receipt State ── */
+                {formStatus === 'composed' ? (
                   <motion.div
-                    key="success"
+                    key="composed"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                    className="py-6 text-center space-y-4"
+                    className="py-5 text-center space-y-5"
                   >
-                    <div
-                      className="w-14 h-14 mx-auto rounded-full border border-emerald-500/40 bg-emerald-500/10 flex items-center justify-center text-emerald-400"
-                    >
-                      <Check size={28} />
+                    <div className="w-12 h-12 mx-auto rounded-full border border-emerald-500/40 bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                      <Check size={24} />
                     </div>
 
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-bold block mb-1">
-                        [ TRANSMISSION RECEIVED ]
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-500 font-bold block mb-1">
+                        Draft Prepared
                       </span>
                       <h3 className="font-display font-bold text-2xl text-[var(--text-primary)]">
-                        Message Dispatched
+                        Ready to Send via Email
                       </h3>
                     </div>
 
                     <p className="type-body-sm text-sm text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
-                      Thank you for reaching out, <strong className="text-[var(--text-primary)]">{name}</strong>. Your message payload has been secured. I will reply directly to <span className="text-[var(--accent)] font-mono">{email}</span> shortly.
+                      Your mail client has been prompted with your pre-filled draft to <span className="text-[var(--accent)] font-mono">{siteConfig.email}</span>. If your browser doesn&apos;t open a default mail app, use Gmail Web or copy the draft directly below.
                     </p>
 
-                    {/* Receipt Telemetry */}
-                    <div
-                      className="p-3.5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] font-mono text-xs text-[var(--text-tertiary)] max-w-sm mx-auto space-y-1 text-left"
-                      style={{ background: 'var(--bg-elevated)' }}
-                    >
-                      <div className="flex justify-between">
-                        <span>Transmission ID:</span>
-                        <span className="text-[var(--text-primary)] font-bold">{receiptCode}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Timestamp:</span>
-                        <span>{receiptTimestamp} UTC</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Routing:</span>
-                        <span className="text-emerald-400">Direct to Inbox</span>
-                      </div>
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                      <a
+                        href={gmailHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm inline-flex items-center gap-2 font-mono text-xs w-full sm:w-auto justify-center"
+                        style={{ background: 'var(--accent)', color: '#ffffff' }}
+                      >
+                        <Mail size={13} />
+                        <span>Open in Gmail Web</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={handleCopyPayload}
+                        className="btn btn-outline btn-sm inline-flex items-center gap-2 font-mono text-xs cursor-pointer w-full sm:w-auto justify-center"
+                      >
+                        {copiedPayload ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+                        <span>{copiedPayload ? 'Copied Draft' : 'Copy Message'}</span>
+                      </button>
                     </div>
 
-                    <div className="pt-3">
+                    <div className="flex items-center justify-center gap-4 pt-3 border-t border-[var(--border-subtle)] text-xs font-mono">
+                      <a
+                        href={mailtoHref}
+                        className="text-[var(--accent)] hover:underline"
+                      >
+                        Re-open Mail App
+                      </a>
+                      <span className="text-[var(--border-strong)]">·</span>
                       <button
                         type="button"
                         onClick={handleResetForm}
-                        className="btn btn-outline btn-sm inline-flex items-center gap-2 font-mono text-xs cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                       >
                         <RefreshCw size={12} />
-                        <span>Send Another Message</span>
+                        <span>Edit Draft</span>
                       </button>
                     </div>
                   </motion.div>
                 ) : (
-                  /* ── Active Form State ── */
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
@@ -442,21 +488,6 @@ export function Contact() {
                     exit={{ opacity: 0 }}
                     className="space-y-4"
                   >
-                    {/* Bot Honeypot Field (Hidden from humans) */}
-                    <div className="sr-only" aria-hidden="true">
-                      <label htmlFor="contact_hp_field">Leave this empty</label>
-                      <input
-                        id="contact_hp_field"
-                        type="text"
-                        name="hp_field"
-                        tabIndex={-1}
-                        value={honeypot}
-                        onChange={(e) => setHoneypot(e.target.value)}
-                        autoComplete="off"
-                      />
-                    </div>
-
-                    {/* Row 1: Name and Email */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label
@@ -472,7 +503,7 @@ export function Contact() {
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="Jane Doe"
+                          placeholder="Recruiter / Hiring Lead"
                           className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all"
                         />
                       </div>
@@ -491,19 +522,18 @@ export function Contact() {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="jane@example.com"
+                          placeholder="name@company.com"
                           className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all"
                         />
                       </div>
                     </div>
 
-                    {/* Row 2: Subject Topic Dropdown */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sender-subject"
                         className="font-mono text-xs text-[var(--text-secondary)] flex items-center justify-between"
                       >
-                        <span>Subject Focus</span>
+                        <span>Subject</span>
                         <span className="text-[10px] text-[var(--text-tertiary)]">Select</span>
                       </label>
                       <select
@@ -520,13 +550,12 @@ export function Contact() {
                       </select>
                     </div>
 
-                    {/* Row 3: Message Textarea */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="sender-message"
                         className="font-mono text-xs text-[var(--text-secondary)] flex items-center justify-between"
                       >
-                        <span>Message Payload</span>
+                        <span>Message</span>
                         <span className="text-[10px] text-[var(--text-tertiary)] font-mono">
                           {message.length} chars
                         </span>
@@ -537,47 +566,35 @@ export function Contact() {
                         rows={4}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Detail your inquiry, project scope, or opportunity..."
+                        placeholder="Share role details, interview availability, or technical inquiry..."
                         className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all resize-none"
                       />
                     </div>
 
-                    {/* Error Banner if validation fails */}
                     {errorMessage && (
                       <motion.div
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-400 font-mono text-xs flex items-center gap-2"
+                        className="p-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-500 dark:text-rose-400 font-mono text-xs flex items-center gap-2"
                       >
                         <AlertCircle size={14} className="shrink-0" />
                         <span>{errorMessage}</span>
                       </motion.div>
                     )}
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
-                      disabled={formStatus === 'submitting'}
                       className="w-full py-3 px-5 rounded-lg font-mono text-xs font-bold text-white transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg hover:shadow-[0_0_20px_var(--accent-glow)]"
                       style={{
                         background: 'var(--accent)',
                       }}
                     >
-                      {formStatus === 'submitting' ? (
-                        <>
-                          <RefreshCw size={14} className="animate-spin" />
-                          <span>Encrypting Payload &amp; Dispatching...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send size={14} />
-                          <span>Transmit Secure Message</span>
-                        </>
-                      )}
+                      <Send size={14} />
+                      <span>Compose &amp; Send Email</span>
                     </button>
 
                     <p className="text-[10px] font-mono text-[var(--text-tertiary)] text-center pt-1">
-                      Protected with client verification &amp; honeypot bot prevention.
+                      Opens your email client or Gmail Web with zero third-party tracking.
                     </p>
                   </motion.form>
                 )}

@@ -280,10 +280,10 @@ export function EditorialPortrait({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span>PASS: SEC</span>
+              <span>PROFILE CARD</span>
             </div>
             <span className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/25">
-              LVL 04
+              BCA 24–27
             </span>
           </div>
 
@@ -381,7 +381,7 @@ export function EditorialPortrait({
               </span>
             </div>
 
-            {/* Holographic Security Foil Badge */}
+            {/* Foil Seal Badge */}
             <div
               className="px-1.5 py-0.5 rounded border border-[var(--border)] text-[8px] font-mono font-bold flex items-center gap-1 shadow-2xs"
               style={{
@@ -391,7 +391,7 @@ export function EditorialPortrait({
               }}
             >
               <CheckCircle2 size={9} className="text-[var(--accent)]" />
-              <span>VERIFIED</span>
+              <span>OPEN TO ROLES</span>
             </div>
           </div>
         </div>
@@ -456,20 +456,20 @@ export function EditorialPortrait({
               <div className="min-w-0 flex-1 space-y-0.5 font-mono text-[8px] text-[var(--text-tertiary)]">
                 <div className="flex items-center gap-1 text-[var(--accent)] font-bold">
                   <Fingerprint size={10} />
-                  <span className="truncate">AUTH_TOKEN: RF-7F9B</span>
+                  <span className="truncate">GITHUB: @thefayid</span>
                 </div>
-                <div className="truncate">ENC: AES-256-GCM</div>
-                <div className="truncate">SYS: DEFENSE_SIEM</div>
-                <div className="text-emerald-500 font-bold truncate">STATUS: AUTHORIZED</div>
+                <div className="truncate">LOC: Ernakulam, Kerala</div>
+                <div className="truncate">TRACK: SOC / Network / AppSec</div>
+                <div className="text-emerald-500 font-bold truncate">STATUS: OPEN TO ROLES</div>
               </div>
             </div>
 
-            {/* Authorized Signature Strip */}
+            {/* Contact Signature Strip */}
             <div className="space-y-0.5">
               <div className="flex items-center justify-between text-[7px] font-mono uppercase text-[var(--text-tertiary)]">
-                <span>Authorized Signature</span>
+                <span>Direct Contact</span>
                 <span className="text-[var(--accent)] flex items-center gap-0.5">
-                  <Cpu size={8} /> PKI VALID
+                  <Cpu size={8} /> IST UTC+5:30
                 </span>
               </div>
               <div
@@ -482,18 +482,18 @@ export function EditorialPortrait({
                   Rahman Fayid PM
                 </span>
                 <span className="text-[7.5px] font-mono text-[var(--text-tertiary)]">
-                  0x7F9B::SEC
+                  thefayid
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Back Card Footer: Security Dispatch Disclaimer */}
+          {/* Back Card Footer */}
           <div className="pt-2 border-t border-[var(--border-subtle)] text-[7px] font-mono text-[var(--text-tertiary)] leading-tight flex items-center justify-between">
-            <span className="truncate">IF FOUND, RETURN TO SECURITY LABS</span>
+            <span className="truncate">github.com/thefayid</span>
             <div className="flex items-center gap-1 text-emerald-500 font-bold shrink-0">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>PASS VALID</span>
+              <span>AVAILABLE</span>
             </div>
           </div>
         </div>

@@ -110,7 +110,7 @@ export function Credentials() {
                 <ShieldCheck size={14} />
                 <span>
                   {counts.certifications > 0
-                    ? `${counts.certifications} Certifications`
+                    ? `${counts.certifications} Certifications & Courses`
                     : 'Accreditation Gallery'}
                 </span>
               </div>
@@ -354,21 +354,8 @@ export function Credentials() {
               </div>
 
               <p className="type-body-sm text-sm text-[var(--text-secondary)] leading-relaxed">
-                Formal cybersecurity industry accreditations and verified certificates will be published here with verifiable digital credential IDs upon official completion.
+                No entries currently match this filter category. Switch back to view all documented certifications, conferences, and achievements.
               </p>
-
-              {/* Developer Configuration Note */}
-              <div
-                className="p-3.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] font-mono text-[11px] text-[var(--text-tertiary)] text-left"
-                style={{ background: 'var(--bg-card)' }}
-              >
-                <span className="text-[var(--accent)] font-bold block mb-1">
-                  // HOW TO ADD CERTIFICATIONS:
-                </span>
-                <span>
-                  Open <code className="text-[var(--text-primary)]">src/data/credentials.ts</code> and add your certified credential object to <code className="text-[var(--text-primary)]">credentialsData</code>. The gallery updates automatically!
-                </span>
-              </div>
 
               <div className="pt-2">
                 <button
@@ -376,7 +363,7 @@ export function Credentials() {
                   onClick={() => setActiveTab('all')}
                   className="px-4 py-2 rounded-full border border-[var(--border)] font-mono text-xs text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                 >
-                  ← View All Confirmed Engagements &amp; Summits
+                  ← View All Documented Credentials
                 </button>
               </div>
             </div>

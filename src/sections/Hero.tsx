@@ -244,10 +244,10 @@ export function Hero() {
                   <span className="text-[var(--text-primary)] font-bold">fayid</span> = &#123;
                 </p>
                 <p className="pl-4 text-[var(--text-tertiary)]">
-                  discipline: <span className="text-emerald-600 dark:text-emerald-400 font-semibold">&quot;Defensive Cyber Security&quot;</span>,
+                  discipline: <span className="text-emerald-600 dark:text-emerald-400 font-semibold">&quot;SOC · Network Security · AppSec&quot;</span>,
                 </p>
                 <p className="pl-4 text-[var(--text-tertiary)]">
-                  engineering: <span className="text-blue-600 dark:text-blue-400 font-semibold">[&quot;Packet Analysis&quot;, &quot;WIDS Sensors&quot;, &quot;DevSecOps&quot;]</span>
+                  projects: <span className="text-blue-600 dark:text-blue-400 font-semibold">[&quot;AeroGuard&quot;, &quot;PhoenixSec&quot;, &quot;NetDeceive&quot;]</span>
                 </p>
                 <p className="text-[var(--text-secondary)]">&#125;;</p>
               </div>

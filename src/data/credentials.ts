@@ -20,31 +20,70 @@ export interface CredentialItem {
   isPlaceholder?: boolean
 }
 
-/**
- * ── Credential Data Directory ──
- *
- * NOTE: As requested, no fake or unverified professional certifications are invented.
- * Formal certifications start as an empty list (triggering an elegant empty state in the UI).
- * When you receive your certifications, simply add them to `credentialsData` below!
- */
 export const credentialsData: CredentialItem[] = [
-  // ── Formal Certifications (Empty until verified by user) ──
-  // Example format to uncomment when adding your official certificates:
-  /*
+  // ── Verified Courses & Industry Certifications (from CV) ──
   {
-    id: 'cert-sample',
+    id: 'cert-ceh-linkedin',
     type: 'certification',
-    title: 'Certified SOC Analyst (CSA)',
+    title: 'Certified Ethical Hacker (Learning Path)',
+    issuer: 'Pearson / LinkedIn Learning',
+    issueDate: '2025',
+    description:
+      'Structured ethical hacking curriculum covering reconnaissance, scanning, enumeration, web exploitation, and defensive hardening methodologies.',
+    skills: ['Ethical Hacking', 'Reconnaissance', 'Vulnerability Analysis'],
+  },
+  {
+    id: 'cert-ibm-essentials',
+    type: 'certification',
+    title: 'IBM Cybersecurity Essentials',
+    issuer: 'Coursera / IBM',
+    issueDate: '2025',
+    description:
+      'Foundational IBM security operations training covering threat actors, cryptography fundamentals, SIEM concepts, and incident response lifecycles.',
+    skills: ['Security Operations', 'Threat Vectors', 'Incident Response'],
+  },
+  {
+    id: 'cert-ehe-eccouncil',
+    type: 'certification',
+    title: 'Ethical Hacking Essentials (EHE)',
     issuer: 'EC-Council',
     issueDate: '2025',
-    credentialId: 'ECC-00000000',
-    verificationUrl: 'https://aspen.eccouncil.org/verify',
-    description: 'Security operations, SIEM telemetry, and incident response procedures.',
-    skills: ['SIEM', 'Log Analysis', 'Incident Triage'],
+    description:
+      'EC-Council essentials credential validating core ethical hacking concepts, attack surface enumeration, and network defense controls.',
+    skills: ['EC-Council EHE', 'Network Security', 'Enumeration'],
   },
-  */
+  {
+    id: 'cert-cyber-foundations',
+    type: 'certification',
+    title: 'Cybersecurity Foundations',
+    issuer: 'LinkedIn Learning',
+    issueDate: '2024',
+    description:
+      'Core security principles encompassing access control, risk assessment, network defense layers, and security governance.',
+    skills: ['Security Architecture', 'Risk Assessment', 'Defense-in-Depth'],
+  },
+  {
+    id: 'cert-packet-tracer',
+    type: 'certification',
+    title: 'Configure Networks with Packet Tracer',
+    issuer: 'LinkedIn Learning',
+    issueDate: '2024',
+    description:
+      'Practical network topology configuration, VLAN segmentation, routing verification, and packet-flow troubleshooting.',
+    skills: ['Packet Tracer', 'Routing & Switching', 'VLANs'],
+  },
+  {
+    id: 'cert-java-coursera',
+    type: 'certification',
+    title: 'Java Programming',
+    issuer: 'Coursera',
+    issueDate: '2024',
+    description:
+      'Object-oriented software engineering, data structures, and application development fundamentals in Java.',
+    skills: ['Java', 'OOP', 'Data Structures'],
+  },
 
-  // ── Conference Engagements ──
+  // ── Conference & Community Engagements ──
   {
     id: 'conf-cocon-2024',
     type: 'conference',
@@ -53,8 +92,8 @@ export const credentialsData: CredentialItem[] = [
     issueDate: '2024',
     location: 'Kochi, Kerala',
     description:
-      'Attended premier international cybersecurity and hacking conference, gaining deep exposure to emerging attack vectors, threat intelligence, and defensive enterprise practices.',
-    skills: ['Threat Intelligence', 'Defensive Architecture', 'Infosec Trends'],
+      'Participated in Kerala’s premier international cybersecurity and hacking conference, gaining exposure to threat intelligence, defensive architectures, and infosec research.',
+    skills: ['Threat Intelligence', 'Defensive Architecture', 'Infosec Research'],
     verificationUrl: 'https://cocon.org',
   },
   {
@@ -63,36 +102,34 @@ export const credentialsData: CredentialItem[] = [
     title: 'Summit of the Future — Volunteer Operations',
     issuer: 'Summit Organizing Committee',
     issueDate: '2024 & 2025',
-    location: 'Regional Summit',
+    location: 'Kochi, Kerala',
     description:
-      'Contributed across consecutive editions to large-scale event operations, participant technical assistance, and logistics coordination.',
-    skills: ['Operations Support', 'Technical Coordination', 'Event Logistics'],
+      'Volunteered across consecutive editions contributing to event coordination, participant technical support, and on-ground execution.',
+    skills: ['Event Coordination', 'Operations Execution'],
   },
 
-  // ── Hackathon Participation ──
+  // ── Competitions & Academic Milestones ──
   {
-    id: 'hack-sih-2024',
+    id: 'hack-college-ctf',
     type: 'hackathon',
-    title: 'Smart India Hackathon (Internal Selection)',
-    issuer: 'Ministry of Education Innovation Cell / College',
-    issueDate: '2024',
-    location: 'College Campus',
+    title: 'College-Level Capture The Flag (CTF) Competition',
+    issuer: 'Cybersecurity Competition',
+    issueDate: '2025',
+    location: 'Ernakulam, Kerala',
     description:
-      'Participated in the internal-level Smart India Hackathon, collaborating on rapid technical prototyping, problem formulation, and solution architecture.',
-    skills: ['Rapid Prototyping', 'System Design', 'Collaborative Engineering'],
+      'Competed in timed hands-on CTF challenges covering web vulnerabilities, packet forensics, Linux privilege escalation, and reverse engineering.',
+    skills: ['CTF', 'Web Security', 'Packet Forensics'],
   },
-
-  // ── Academic Achievements & Specialized Milestones ──
   {
     id: 'achieve-bca-cyber',
     type: 'achievement',
-    title: 'BCA Cyber Security Specialization',
-    issuer: 'Undergraduate Academic Program',
-    issueDate: '2022 — 2025',
-    location: 'India',
+    title: 'BCA — Cyber Security Specialization',
+    issuer: 'Jain Deemed-To-Be University, Ernakulam',
+    issueDate: '2024 — 2027',
+    location: 'Kochi, Kerala',
     description:
-      'Final-year undergraduate candidate focusing on computer networks, systems architecture, cryptography, and defensive security tooling.',
-    skills: ['Computer Networks', 'Operating Systems', 'Python Tooling', 'Relational Databases'],
+      'Undergraduate cybersecurity candidate specializing in SOC operations, network defense, digital forensics, and Python/TypeScript security engineering.',
+    skills: ['Computer Networks', 'SOC Operations', 'Python & TypeScript', 'Digital Forensics'],
   },
 ]
 
