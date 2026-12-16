@@ -179,8 +179,7 @@ export function Header() {
               href={siteConfig.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              download="Rahman_Fayid_Resume.pdf"
-              aria-label="Open or download resume"
+              aria-label="Open official CV PDF"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-[0.1em] border transition-all duration-200 cursor-pointer select-none"
               style={{
                 background: 'var(--accent-subtle)',
@@ -334,7 +333,6 @@ export function Header() {
                   href={siteConfig.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Rahman_Fayid_Resume.pdf"
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-mono uppercase tracking-[0.12em] border transition-all duration-200"
                   style={{
                     background: 'var(--accent)',
@@ -344,7 +342,7 @@ export function Header() {
                   }}
                 >
                   <FileText size={14} />
-                  <span>Download Resume</span>
+                  <span>Open Official CV</span>
                   <ArrowUpRight size={14} />
                 </a>
 

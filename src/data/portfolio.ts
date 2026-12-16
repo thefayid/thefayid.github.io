@@ -15,7 +15,7 @@ export const siteConfig = {
   phone: '+91-9778012374',
   location: 'Ernakulam, Kerala, India',
   availability: 'Open to Cybersecurity & Networking roles',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: './Rahman_Fayid_PM_CV.pdf',
   year: new Date().getFullYear(),
 } as const
 
