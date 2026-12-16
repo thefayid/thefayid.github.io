@@ -63,6 +63,27 @@ const FALLBACK_REPOS: Record<string, GitHubRepoMeta> = {
   },
 }
 
+interface CachedPayload {
+  ts: number
+  repos: Record<string, GitHubRepoMeta>
+  count: number
+}
+
+function readCachedGitHub(): CachedPayload | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as CachedPayload
+    if (Date.now() - parsed.ts < CACHE_TTL_MS && parsed.repos) {
+      return parsed
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return null
+}
+
 export function formatShortDate(isoDate: string): string {
   const parts = isoDate.slice(0, 10).split('-')
   if (parts.length !== 3) return isoDate
@@ -78,27 +99,20 @@ export function getRepoNameFromUrl(url?: string): string | null {
 }
 
 export function useGitHubStats() {
-  const [repoMap, setRepoMap] = useState<Record<string, GitHubRepoMeta>>(FALLBACK_REPOS)
-  const [publicCount, setPublicCount] = useState<number>(12)
+  const [state, setState] = useState<{
+    repoMap: Record<string, GitHubRepoMeta>
+    publicCount: number
+    fromCache: boolean
+  }>(() => {
+    const cached = readCachedGitHub()
+    if (cached) {
+      return { repoMap: cached.repos, publicCount: cached.count, fromCache: true }
+    }
+    return { repoMap: FALLBACK_REPOS, publicCount: 12, fromCache: false }
+  })
 
   useEffect(() => {
-    try {
-      const cached = sessionStorage.getItem(CACHE_KEY)
-      if (cached) {
-        const parsed = JSON.parse(cached) as {
-          ts: number
-          repos: Record<string, GitHubRepoMeta>
-          count: number
-        }
-        if (Date.now() - parsed.ts < CACHE_TTL_MS && parsed.repos) {
-          setRepoMap(parsed.repos)
-          setPublicCount(parsed.count)
-          return
-        }
-      }
-    } catch {
-      // Ignore storage access errors
-    }
+    if (state.fromCache) return undefined
 
     let cancelled = false
 
@@ -119,8 +133,7 @@ export function useGitHubStats() {
             }
           }
         }
-        setRepoMap(nextMap)
-        setPublicCount(data.length)
+        setState({ repoMap: nextMap, publicCount: data.length, fromCache: true })
         try {
           sessionStorage.setItem(
             CACHE_KEY,
@@ -131,13 +144,13 @@ export function useGitHubStats() {
         }
       })
       .catch(() => {
-        // Silently keep static fallbacks on rate-limit/offline
+        // Keep static fallbacks on rate-limit/offline
       })
 
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [state.fromCache])
 
-  return { repoMap, publicCount }
+  return { repoMap: state.repoMap, publicCount: state.publicCount }
 }
