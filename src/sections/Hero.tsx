@@ -423,8 +423,8 @@ export function Hero() {
           {/* Kinetic Scroll Cue */}
           <button
             type="button"
-            onClick={() => scrollTo('about')}
-            aria-label="Scroll to about section"
+            onClick={() => scrollTo('experience')}
+            aria-label="Scroll to experience section"
             className="group inline-flex items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
           >
             <span>Scroll to explore</span>

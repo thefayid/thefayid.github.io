@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, FolderGit2, Info, Terminal } from 'lucide-react'
+import { ArrowUpRight, FolderGit2, Info, Terminal, Lock } from 'lucide-react'
 import { projectsData, type ProjectItem } from '@data/projects'
 import { Reveal, SectionLabel } from '@components/ui'
 import { ProjectDetailOverlay } from '@components/ProjectDetailOverlay'
@@ -22,10 +22,10 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
     <motion.div
       ref={cardRef}
       className="project-card-item group"
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-8% 0px' }}
-      transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Visual Artwork Showcase Column */}
@@ -40,7 +40,7 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-6% 0px' }}
-            transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
             className="transform transition-transform duration-500 group-hover:scale-[1.015]"
           >
             <ProjectVisualArtwork slug={project.slug} />
@@ -76,32 +76,28 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
             {/* Project Title */}
             <h3
               onClick={() => openProject(project.slug)}
-              className="font-display font-extrabold text-2xl sm:text-3xl lg:text-3xl text-[var(--text-primary)] leading-[1.2] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer"
+              className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-[1.2] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer"
             >
               {project.name}
             </h3>
 
             {/* Short Description */}
-            <p className="type-body text-sm sm:text-base text-[var(--text-secondary)] mt-3.5 leading-relaxed">
+            <p className="type-body text-sm sm:text-base text-[var(--text-secondary)] mt-3 leading-relaxed">
               {project.shortDescription}
             </p>
 
             {/* Technology Tags */}
-            <div className="flex flex-wrap gap-2 mt-5">
+            <div className="flex flex-wrap gap-2 mt-4">
               {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="tech-badge"
-                >
+                <span key={tech} className="tech-badge">
                   {tech}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Interactive Actions Row (Magnetic / Tactile) */}
-          <div className="pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3.5">
-            {/* Details / Dossier Trigger Button */}
+          {/* Interactive Actions Row */}
+          <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3.5">
             <motion.button
               type="button"
               onClick={() => openProject(project.slug)}
@@ -118,22 +114,7 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
               <span>Inspect Dossier</span>
             </motion.button>
 
-            {/* Direct GitHub Link / Public Release Link */}
-            {project.isPrivateRepo && project.releaseUrl ? (
-              <motion.a
-                href={project.releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline btn-md inline-flex items-center gap-2 cursor-pointer text-xs"
-                aria-label={`Open ${project.name} public releases on GitHub`}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <FolderGit2 size={14} />
-                <span>Public Releases</span>
-                <ArrowUpRight size={13} className="opacity-75" />
-              </motion.a>
-            ) : project.githubUrl ? (
+            {project.githubUrl && (
               <motion.a
                 href={project.githubUrl}
                 target="_blank"
@@ -147,7 +128,7 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
                 <span>GitHub</span>
                 <ArrowUpRight size={13} className="opacity-75" />
               </motion.a>
-            ) : null}
+            )}
           </div>
         </div>
       </div>
@@ -158,44 +139,37 @@ function ProjectCard({ project, idx, openProject }: ProjectCardProps) {
 export function Work() {
   const { activeProject, openProject, closeProject } = useProjectRouting()
 
+  const flagshipProjects = projectsData.filter((p) => !p.isPrivateRepo)
+  const privateProjects = projectsData.filter((p) => p.isPrivateRepo)
+
   return (
     <>
       <section id="projects" data-section="projects" className="section-wrapper">
-        {/* Subtle background ambient depth */}
-        <div
-          aria-hidden="true"
-          className="absolute top-1/3 -right-40 w-96 h-96 rounded-full pointer-events-none opacity-20"
-          style={{
-            background: 'radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%)',
-            filter: 'blur(60px)',
-          }}
-        />
-
         <div className="container-site relative z-10">
           {/* ── Section Header ── */}
           <Reveal className="section-header-spacing flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <motion.div variants={fadeUp}>
-                <SectionLabel className="mb-2.5">03 // Featured Projects</SectionLabel>
+                <SectionLabel className="mb-2.5">02 // Selected Projects</SectionLabel>
               </motion.div>
               <motion.h2
                 variants={fadeUp}
                 className="type-display-md"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Systems, Security &amp; AI
+                Security &amp; Systems Engineering
               </motion.h2>
             </div>
 
-            <motion.div variants={fadeUp} className="flex items-center gap-3 text-xs font-mono text-[var(--text-tertiary)] pb-1">
+            <motion.div variants={fadeUp} className="flex items-center gap-2.5 text-xs font-mono text-[var(--text-tertiary)] pb-1">
               <Terminal size={14} className="text-[var(--accent)]" />
-              <span>{projectsData.length} FLAGSHIP REPOSITORIES</span>
+              <span>{flagshipProjects.length} OPEN-SOURCE SYSTEMS</span>
             </motion.div>
           </Reveal>
 
-          {/* ── Large Featured Project Panels (Alternating Layouts) ── */}
+          {/* ── Core Flagship Project Showcase ── */}
           <div className="projects-showcase-list">
-            {projectsData.map((project, idx) => (
+            {flagshipProjects.map((project, idx) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -205,12 +179,72 @@ export function Work() {
             ))}
           </div>
 
+          {/* ── Compact Row for Private-Source Production Software (PantherPOS) ── */}
+          {privateProjects.length > 0 && (
+            <div className="mt-10 space-y-4">
+              {privateProjects.map((project) => (
+                <motion.div
+                  key={project.id}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="p-5 sm:p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                  style={{ background: 'var(--bg-card)' }}
+                >
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                        // {project.index}
+                      </span>
+                      <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                        {project.name}
+                      </h3>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border border-[var(--border)] text-[var(--text-tertiary)]" style={{ background: 'var(--bg-elevated)' }}>
+                        <Lock size={10} />
+                        <span>Private Source</span>
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openProject(project.slug)}
+                      className="btn btn-outline btn-sm inline-flex items-center gap-1.5 font-mono text-xs cursor-pointer"
+                    >
+                      <Info size={13} />
+                      <span>Dossier</span>
+                    </button>
+
+                    {project.releaseUrl && (
+                      <a
+                        href={project.releaseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm inline-flex items-center gap-1.5 font-mono text-xs"
+                        style={{ background: 'var(--accent)', color: '#ffffff' }}
+                      >
+                        <FolderGit2 size={13} />
+                        <span>Public Releases</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+
           {/* Section End Chapter Divider */}
           <div className="section-divider" />
         </div>
       </section>
 
-      {/* ── Full-Screen Editorial Project Detail Overlay with Deep-Link Support ── */}
+      {/* ── Full-Screen Project Detail Overlay ── */}
       <ProjectDetailOverlay
         project={activeProject}
         onClose={closeProject}

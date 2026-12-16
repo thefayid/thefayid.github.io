@@ -13,7 +13,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { theme, toggle } = useThemeContext()
   const { activeSection, scrollToSection } = useActiveSection({
-    sectionIds: ['home', 'about', 'skills', 'projects', 'experience', 'labs', 'contact'],
+    sectionIds: ['home', 'experience', 'projects', 'skills', 'labs', 'about', 'contact'],
   })
 
   const mobileNavRef = useRef<HTMLDivElement>(null)

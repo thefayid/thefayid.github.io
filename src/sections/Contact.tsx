@@ -165,7 +165,7 @@ export function Contact() {
           viewport={{ once: true }}
           className="section-header-spacing"
         >
-          <SectionLabel className="mb-2.5">07 // Initiate Contact</SectionLabel>
+          <SectionLabel className="mb-2.5">06 // Initiate Contact</SectionLabel>
         </motion.div>
 
         {/* ── Main Two-Column Contact Grid ── */}

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 
-const DEFAULT_SECTIONS = ['home', 'about', 'projects', 'experience', 'labs', 'contact']
+const DEFAULT_SECTIONS = ['home', 'experience', 'projects', 'skills', 'labs', 'about', 'contact']
 
 interface UseActiveSectionOptions {
   sectionIds?: string[]

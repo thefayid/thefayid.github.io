@@ -73,18 +73,10 @@ export function Footer() {
             <ul className="space-y-2 text-sm font-mono">
               <li>
                 <a
-                  href="#about"
+                  href="#experience"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  01 // About &amp; Focus
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#skills"
-                  className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
-                >
-                  02 // Skills &amp; Ecosystem
+                  01 // Experience &amp; Certs
                 </a>
               </li>
               <li>
@@ -92,15 +84,15 @@ export function Footer() {
                   href="#projects"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  03 // Flagship Projects
+                  02 // Selected Work
                 </a>
               </li>
               <li>
                 <a
-                  href="#experience"
+                  href="#skills"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  04 // Internships &amp; Timeline
+                  03 // Technical Skills
                 </a>
               </li>
               <li>
@@ -108,15 +100,15 @@ export function Footer() {
                   href="#labs"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  05 // Cybersecurity Labs
+                  04 // Labs &amp; Writeups
                 </a>
               </li>
               <li>
                 <a
-                  href="#credentials"
+                  href="#about"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  06 // Accreditations &amp; Work
+                  05 // About &amp; Education
                 </a>
               </li>
               <li>
@@ -124,7 +116,7 @@ export function Footer() {
                   href="#contact"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors inline-block"
                 >
-                  07 // Transmission Portal
+                  06 // Contact &amp; CV
                 </a>
               </li>
             </ul>
