@@ -7,9 +7,6 @@ import {
   ArrowUpRight,
   Mail,
   FolderGit2,
-  MapPin,
-  ShieldCheck,
-  Terminal,
 } from 'lucide-react'
 import { siteConfig, socialLinks } from '@data/portfolio'
 import { EASE_OUT_EXPO } from '@utils/animations'
@@ -18,9 +15,6 @@ import { Magnetic } from '@components/CustomCursor'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Concept 3: Grounded Technical Identity
-// Line 1: "Defensive security."
-// Line 2: "Engineered from the packet up."
 const HEADLINE_LINE_1 = 'Defensive security.'.split(' ')
 const HEADLINE_LINE_2 = 'Engineered from the packet up.'.split(' ')
 
@@ -30,16 +24,15 @@ export function Hero() {
   const spotlightRef = useRef<HTMLDivElement>(null)
   const portraitRef = useRef<HTMLDivElement>(null)
 
-  // GSAP subtle parallax scrub on the headline & portrait when scrolling out of hero
+  // Subtle parallax scrub on scroll
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
 
     const ctx = gsap.context(() => {
-      // Subtle headline drift
       gsap.to(headlineRef.current, {
-        y: -42,
-        opacity: 0.9,
+        y: -36,
+        opacity: 0.92,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -49,9 +42,8 @@ export function Hero() {
         },
       })
 
-      // Subtle portrait depth drift
       gsap.to(portraitRef.current, {
-        y: -28,
+        y: -24,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -65,7 +57,7 @@ export function Hero() {
     return () => ctx.revert()
   }, [])
 
-  // Smooth mouse-following ambient spotlight within hero bounds
+  // Smooth cursor spotlight within hero bounds
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
@@ -133,8 +125,8 @@ export function Hero() {
         className="absolute inset-0 pointer-events-none z-0"
         style={{
           background: `
-            radial-gradient(ellipse 65% 50% at 50% -10%, rgba(59, 130, 246, 0.12) 0%, transparent 65%),
-            radial-gradient(ellipse 45% 40% at 85% 45%, rgba(59, 130, 246, 0.05) 0%, transparent 60%)
+            radial-gradient(ellipse 65% 50% at 50% -10%, rgba(59, 130, 246, 0.10) 0%, transparent 65%),
+            radial-gradient(ellipse 45% 40% at 85% 45%, rgba(59, 130, 246, 0.04) 0%, transparent 60%)
           `,
         }}
       />
@@ -145,122 +137,37 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 w-[550px] h-[550px] rounded-full z-[1]"
         style={{
-          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.065) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%)',
           willChange: 'transform',
         }}
       />
 
       {/* ── Main Container ── */}
       <div className="container-site relative z-10 w-full flex-1 flex flex-col justify-center">
-
-        {/* ── Meta / Identity Strip ── */}
-        <motion.div
-          className="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-6 sm:mb-8"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.1 }}
-        >
-          {/* Active Status Badge */}
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono"
-            style={{
-              background: 'var(--bg-elevated)',
-              borderColor: 'var(--border)',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-[0.6875rem] uppercase tracking-wider font-semibold text-[var(--text-primary)]">
-              {siteConfig.brand}
-            </span>
-            <span className="text-[var(--border-strong)] hidden sm:inline">/</span>
-            <span className="text-[0.6875rem] uppercase tracking-wider text-[var(--text-tertiary)] hidden sm:inline">
-              {siteConfig.name}
-            </span>
-          </div>
-
-          {/* Focus Domain Badge */}
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[0.6875rem] font-mono uppercase tracking-wider"
-            style={{
-              background: 'var(--accent-subtle)',
-              borderColor: 'var(--accent-border)',
-              color: 'var(--accent)',
-            }}
-          >
-            <ShieldCheck size={12} className="shrink-0" />
-            <span>{siteConfig.focus}</span>
-          </div>
-
-          {/* Location Badge */}
-          <div
-            className="hidden md:inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-[var(--text-tertiary)]"
-          >
-            <MapPin size={11} className="shrink-0" />
-            <span>{siteConfig.location}</span>
-          </div>
-        </motion.div>
-
-        {/* ── Editorial Grid: Headline + Reserved Portrait Space ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-
-          {/* Left / Primary Column (Headline & Narrative) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+          {/* Left / Primary Column */}
           <div className="lg:col-span-8 flex flex-col justify-center">
-
-            {/* ── Concept 3: Developer Terminal Init Block ── */}
+            {/* Quiet Grounded Eyebrow */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              className="flex items-center gap-2.5 mb-5 sm:mb-6 text-xs font-mono uppercase tracking-[0.14em] text-[var(--text-tertiary)]"
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.15 }}
-              className="mb-5 sm:mb-6 max-w-xl rounded-[var(--radius-lg)] border border-[var(--border)] overflow-hidden shadow-sm"
-              style={{ background: 'var(--bg-card)' }}
+              transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.1 }}
             >
-              {/* Terminal Window Bar */}
-              <div
-                className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-subtle)] font-mono text-[11px]"
-                style={{ background: 'var(--bg-elevated)' }}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-                  </div>
-                  <span className="text-[var(--text-tertiary)] pl-1">operator.init()</span>
-                </div>
-                <span className="text-emerald-500 dark:text-emerald-400 font-semibold flex items-center gap-1.5 text-[10px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  ACTIVE
-                </span>
-              </div>
-
-              {/* Code Payload */}
-              <div className="p-3 sm:p-3.5 font-mono text-xs leading-relaxed space-y-1">
-                <p className="text-[var(--text-secondary)]">
-                  <span className="text-purple-600 dark:text-purple-400 font-semibold">const</span>{' '}
-                  <span className="text-[var(--text-primary)] font-bold">fayid</span> = &#123;
-                </p>
-                <p className="pl-4 text-[var(--text-tertiary)]">
-                  discipline: <span className="text-emerald-600 dark:text-emerald-400 font-semibold">&quot;SOC · Network Security · AppSec&quot;</span>,
-                </p>
-                <p className="pl-4 text-[var(--text-tertiary)]">
-                  projects: <span className="text-blue-600 dark:text-blue-400 font-semibold">[&quot;AeroGuard&quot;, &quot;PhoenixSec&quot;, &quot;NetDeceive&quot;]</span>
-                </p>
-                <p className="text-[var(--text-secondary)]">&#125;;</p>
-              </div>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span className="text-[var(--text-primary)] font-semibold">{siteConfig.name}</span>
+              <span className="hidden sm:inline">·</span>
+              <span className="hidden sm:inline">{siteConfig.location}</span>
             </motion.div>
 
-            {/* Headline — The Primary Visual Focus */}
+            {/* Primary Headline */}
             <h1
               ref={headlineRef}
               className="font-display font-extrabold text-[var(--text-primary)]"
               style={{
-                fontSize: 'clamp(2rem, 5.2vw, 4.75rem)',
-                lineHeight: 1.18,
-                letterSpacing: '-0.015em',
+                fontSize: 'clamp(2.25rem, 5.2vw, 4.75rem)',
+                lineHeight: 1.14,
+                letterSpacing: '-0.02em',
               }}
               aria-label="Defensive security. Engineered from the packet up."
             >
@@ -271,7 +178,7 @@ export function Hero() {
                     key={`l1-${i}`}
                     style={{
                       display: 'inline-block',
-                      marginRight: i < HEADLINE_LINE_1.length - 1 ? '0.3em' : '0',
+                      marginRight: i < HEADLINE_LINE_1.length - 1 ? '0.28em' : '0',
                     }}
                   >
                     <motion.span
@@ -279,9 +186,9 @@ export function Hero() {
                       initial={{ y: '110%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
                       transition={{
-                        duration: 0.9,
+                        duration: 0.85,
                         ease: EASE_OUT_EXPO,
-                        delay: 0.2 + i * 0.05,
+                        delay: 0.15 + i * 0.05,
                       }}
                     >
                       {word}
@@ -299,7 +206,7 @@ export function Hero() {
                       key={`l2-${i}`}
                       style={{
                         display: 'inline-block',
-                        marginRight: i < HEADLINE_LINE_2.length - 1 ? '0.3em' : '0',
+                        marginRight: i < HEADLINE_LINE_2.length - 1 ? '0.28em' : '0',
                       }}
                     >
                       <motion.span
@@ -309,9 +216,9 @@ export function Hero() {
                         initial={{ y: '110%', opacity: 0 }}
                         animate={{ y: '0%', opacity: 1 }}
                         transition={{
-                          duration: 0.9,
+                          duration: 0.85,
                           ease: EASE_OUT_EXPO,
-                          delay: 0.45 + i * 0.05,
+                          delay: 0.35 + i * 0.05,
                         }}
                       >
                         {word}
@@ -322,24 +229,23 @@ export function Hero() {
               </span>
             </h1>
 
-            {/* Short Introduction */}
+            {/* Direct Credential-Backed Summary */}
             <motion.p
-              className="type-body text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-relaxed max-w-2xl mt-6 sm:mt-8"
-              initial={{ opacity: 0, y: 16 }}
+              className="type-body text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-relaxed max-w-2xl mt-6 sm:mt-7"
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.7 }}
+              transition={{ duration: 0.75, ease: EASE_OUT_EXPO, delay: 0.55 }}
             >
               {siteConfig.introduction}
             </motion.p>
 
-            {/* Call to Actions (CTAs) */}
+            {/* Primary Actions */}
             <motion.div
-              className="flex flex-wrap items-center gap-4 mt-8 sm:mt-10"
-              initial={{ opacity: 0, y: 16 }}
+              className="flex flex-wrap items-center gap-4 mt-8 sm:mt-9"
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.85 }}
+              transition={{ duration: 0.75, ease: EASE_OUT_EXPO, delay: 0.7 }}
             >
-              {/* Explore Projects CTA */}
               <Magnetic strength={0.2}>
                 <button
                   type="button"
@@ -359,7 +265,6 @@ export function Hero() {
                 </button>
               </Magnetic>
 
-              {/* Contact CTA */}
               <Magnetic strength={0.2}>
                 <button
                   type="button"
@@ -370,38 +275,30 @@ export function Hero() {
                   <span>Get in Touch</span>
                 </button>
               </Magnetic>
-
-              {/* Terminal status pill */}
-              <div className="hidden xl:flex items-center gap-2 pl-2 text-xs font-mono text-[var(--text-tertiary)]">
-                <Terminal size={14} className="text-[var(--accent)]" />
-                <span>$ fayid --security-audit</span>
-              </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Architectural Profile Photograph Frame */}
+          {/* Right Column: Minimal Interactive Hanging Card */}
           <div ref={portraitRef} className="lg:col-span-4 flex items-center justify-center lg:justify-end">
             <EditorialPortrait
               size="md"
-              aspectRatio="4/5"
               caption={siteConfig.name}
             />
           </div>
         </div>
       </div>
 
-      {/* ── Bottom Strip: Social Links & Kinetic Scroll Cue ── */}
-      <div className="container-site relative z-10 pt-10 sm:pt-12 border-t border-[var(--border-subtle)]">
+      {/* ── Bottom Strip: Social Links & Scroll Cue ── */}
+      <div className="container-site relative z-10 pt-8 sm:pt-10 border-t border-[var(--border-subtle)]">
         <motion.div
-          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.0 }}
+          transition={{ duration: 0.7, delay: 0.85 }}
         >
-          {/* Social Links with custom high-precision icons */}
           <div className="flex items-center gap-6">
             <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--text-tertiary)] hidden xs:inline">
-              Connect:
+              Links:
             </span>
             {socialLinks.map((social) => (
               <a
@@ -420,7 +317,6 @@ export function Hero() {
             ))}
           </div>
 
-          {/* Kinetic Scroll Cue */}
           <button
             type="button"
             onClick={() => scrollTo('experience')}

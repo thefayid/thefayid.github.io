@@ -9,7 +9,7 @@ export const siteConfig = {
     line2: 'Engineered from the packet up.',
   },
   introduction:
-    'BCA Cyber Security student (2024–2027) at Jain University, Kochi. Building wireless intrusion prevention systems, adaptive honeypots, and DevSecOps security pipelines.',
+    'BCA Cyber Security student (2024–2027) at Jain University, Kochi. Former Blue Team / SOC intern at Elevance Skills & Cyber Crime intern at Kerala Police.',
   tagline: 'Defensive security engineered from the packet level up.',
   email: 'rahmanfayidpm@gmail.com',
   phone: '+91-9778012374',
