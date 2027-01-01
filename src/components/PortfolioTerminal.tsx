@@ -9,12 +9,6 @@ import {
   Check,
   Trash2,
   ArrowUpRight,
-  Search,
-  Shield,
-  Radar,
-  FolderGit2,
-  FileText,
-  Compass,
   Sun,
   Moon,
   CornerDownLeft,
@@ -39,29 +33,28 @@ interface CommandAction {
   cmd: string
   label: string
   description: string
-  group: 'Demos' | 'Navigate' | 'Inspect' | 'System'
-  icon: typeof TerminalIcon
+  group: 'Simulations' | 'Navigation' | 'Directory'
 }
 
 const COMMAND_CATALOG: CommandAction[] = [
-  { cmd: 'aeroguard --scan', label: 'AeroGuard Scan', description: 'Run simulated 802.11 WIDS anomaly trace', group: 'Demos', icon: Shield },
-  { cmd: 'netdeceive --mitre', label: 'NetDeceive Trap', description: 'Inspect reactive tarpit & MITRE T1046 log', group: 'Demos', icon: Radar },
-  { cmd: 'open aeroguard', label: 'Inspect AeroGuard', description: 'Open AeroGuard WIDS/WIPS dossier', group: 'Navigate', icon: FolderGit2 },
-  { cmd: 'open phoenixsec', label: 'Inspect PhoenixSec', description: 'Open DevSecOps pipeline dossier', group: 'Navigate', icon: FolderGit2 },
-  { cmd: 'open netdeceive', label: 'Inspect NetDeceive', description: 'Open adaptive honeypot dossier', group: 'Navigate', icon: FolderGit2 },
-  { cmd: 'goto experience', label: 'Experience', description: 'Jump to SOC & Kerala Police internships', group: 'Navigate', icon: Compass },
-  { cmd: 'goto projects', label: 'Projects', description: 'Jump to selected security systems', group: 'Navigate', icon: Compass },
-  { cmd: 'goto labs', label: 'Labs & Writeups', description: 'Jump to TryHackMe & HTB labs', group: 'Navigate', icon: Compass },
-  { cmd: 'goto contact', label: 'Contact', description: 'Jump to direct email composer', group: 'Navigate', icon: Compass },
-  { cmd: 'projects', label: 'List Projects', description: 'Print all flagship repositories & stacks', group: 'Inspect', icon: FolderGit2 },
-  { cmd: 'experience', label: 'List Experience', description: 'Print internships and conference activities', group: 'Inspect', icon: Shield },
-  { cmd: 'skills', label: 'List Skills', description: 'Print categorized technical tooling', group: 'Inspect', icon: TerminalIcon },
-  { cmd: 'labs', label: 'List Labs', description: 'Print TryHackMe, HTB & CYLAB modules', group: 'Inspect', icon: Radar },
-  { cmd: 'certs', label: 'List Certifications', description: 'Print 6 completed courses & certifications', group: 'Inspect', icon: FileText },
-  { cmd: 'whoami', label: 'Operator Identity', description: 'Print profile, university & current focus', group: 'Inspect', icon: TerminalIcon },
-  { cmd: 'cv', label: 'Open Official CV', description: 'Launch Rahman_Fayid_PM_CV.pdf in new tab', group: 'System', icon: FileText },
-  { cmd: 'theme', label: 'Toggle Theme', description: 'Switch between light and dark mode', group: 'System', icon: Sun },
-  { cmd: 'help', label: 'All Commands', description: 'Show full command reference table', group: 'System', icon: TerminalIcon },
+  { cmd: 'aeroguard --scan', label: 'AeroGuard WIDS', description: 'Simulated 802.11 rogue AP & deauth detection trace', group: 'Simulations' },
+  { cmd: 'netdeceive --mitre', label: 'NetDeceive Log', description: 'Adaptive SSH tarpit & MITRE ATT&CK T1046/T1110 output', group: 'Simulations' },
+  { cmd: 'open aeroguard', label: 'AeroGuard Dossier', description: 'Open AeroGuard WIDS/WIPS case study', group: 'Navigation' },
+  { cmd: 'open phoenixsec', label: 'PhoenixSec Dossier', description: 'Open DevSecOps pipeline case study', group: 'Navigation' },
+  { cmd: 'open netdeceive', label: 'NetDeceive Dossier', description: 'Open adaptive honeypot case study', group: 'Navigation' },
+  { cmd: 'goto experience', label: 'Experience', description: 'Jump to SOC & Kerala Police internships', group: 'Navigation' },
+  { cmd: 'goto projects', label: 'Projects', description: 'Jump to selected security systems', group: 'Navigation' },
+  { cmd: 'goto labs', label: 'Labs & Writeups', description: 'Jump to TryHackMe & HTB writeups', group: 'Navigation' },
+  { cmd: 'goto contact', label: 'Contact', description: 'Jump to direct message & email composer', group: 'Navigation' },
+  { cmd: 'projects', label: 'Projects Index', description: 'Print flagship repositories & tech stacks', group: 'Directory' },
+  { cmd: 'experience', label: 'Experience Index', description: 'Print internships & community activities', group: 'Directory' },
+  { cmd: 'skills', label: 'Skills & Tooling', description: 'Print categorized technical capabilities', group: 'Directory' },
+  { cmd: 'labs', label: 'Security Labs', description: 'Print completed TryHackMe, HTB & CYLAB modules', group: 'Directory' },
+  { cmd: 'certs', label: 'Certifications', description: 'Print verified coursework & certifications', group: 'Directory' },
+  { cmd: 'whoami', label: 'Profile Summary', description: 'Print degree, university & contact metadata', group: 'Directory' },
+  { cmd: 'cv', label: 'Open Resume PDF', description: 'Launch Rahman_Fayid_PM_CV.pdf in a new tab', group: 'Directory' },
+  { cmd: 'theme', label: 'Toggle Theme', description: 'Switch between light and dark appearance', group: 'Directory' },
+  { cmd: 'help', label: 'Command Reference', description: 'Display full list of supported commands', group: 'Directory' },
 ]
 
 export function PortfolioTerminal() {
@@ -185,17 +178,22 @@ export function PortfolioTerminal() {
           rawText = COMMAND_CATALOG.map((c) => `${c.cmd.padEnd(20)} ${c.description}`).join('\n')
           outputNode = (
             <div className="space-y-2 text-xs">
-              <div className="text-sky-400 font-semibold">Command Reference</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-slate-300">
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)] font-semibold">
+                // Command Reference
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {COMMAND_CATALOG.filter((c) => c.cmd !== 'help').map((c) => (
                   <button
                     key={c.cmd}
                     type="button"
                     onClick={() => execRef.current(c.cmd)}
-                    className="text-left hover:text-sky-300 transition-colors cursor-pointer truncate"
+                    className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-left transition-colors cursor-pointer"
+                    style={{ background: 'var(--bg-elevated)' }}
                   >
-                    <span className="text-emerald-400 font-semibold">{c.cmd}</span>
-                    <span className="text-slate-500"> — {c.label}</span>
+                    <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)] truncate">
+                      {c.cmd}
+                    </span>
+                    <span className="text-[11px] text-[var(--text-tertiary)] truncate">{c.label}</span>
                   </button>
                 ))}
               </div>
@@ -209,8 +207,8 @@ export function PortfolioTerminal() {
           if (!arg || !valid.includes(arg)) {
             rawText = `Usage: goto <section> (${valid.join(', ')})`
             outputNode = (
-              <div className="text-xs text-amber-300">
-                Usage: <span className="font-bold">goto</span> [{valid.join(' | ')}]
+              <div className="text-xs text-[var(--text-secondary)]">
+                Usage: <span className="font-mono font-semibold text-[var(--text-primary)]">goto</span> [{valid.join(' | ')}]
               </div>
             )
           } else {
@@ -223,7 +221,11 @@ export function PortfolioTerminal() {
               }
             }, 140)
             rawText = `Scrolled to #${arg}`
-            outputNode = <div className="text-xs text-emerald-400">Navigating to #{arg}...</div>
+            outputNode = (
+              <div className="text-xs font-mono text-[var(--accent)]">
+                Scrolling to #{arg}...
+              </div>
+            )
           }
           break
         }
@@ -238,8 +240,11 @@ export function PortfolioTerminal() {
           if (!arg || !match) {
             rawText = 'Specify a project: open aeroguard | phoenixsec | netdeceive | neo | pantherpos'
             outputNode = (
-              <div className="text-xs text-amber-300">
-                Specify project: <span className="text-slate-200">open aeroguard | phoenixsec | netdeceive | neo | pantherpos</span>
+              <div className="text-xs text-[var(--text-secondary)]">
+                Specify project:{' '}
+                <span className="font-mono text-[var(--text-primary)]">
+                  open aeroguard | phoenixsec | netdeceive | neo | pantherpos
+                </span>
               </div>
             )
           } else {
@@ -248,7 +253,11 @@ export function PortfolioTerminal() {
               window.location.hash = `project/${match.slug}`
             }, 120)
             rawText = `Opening dossier: ${match.name}`
-            outputNode = <div className="text-xs text-emerald-400">Opening {match.name} dossier...</div>
+            outputNode = (
+              <div className="text-xs font-mono text-[var(--accent)]">
+                Opening {match.name} dossier...
+              </div>
+            )
           }
           break
         }
@@ -258,8 +267,9 @@ export function PortfolioTerminal() {
           const nextTheme = theme === 'dark' ? 'light' : 'dark'
           rawText = `Switched portfolio theme to ${nextTheme} mode`
           outputNode = (
-            <div className="text-xs text-emerald-400">
-              Theme switched &rarr; <span className="font-bold uppercase">{nextTheme}</span> mode
+            <div className="text-xs text-[var(--text-secondary)]">
+              Appearance switched to{' '}
+              <span className="font-mono font-semibold text-[var(--accent)] uppercase">{nextTheme}</span> mode.
             </div>
           )
           break
@@ -272,12 +282,25 @@ export function PortfolioTerminal() {
   Management Frame Burst: 42 deauth/sec -> WIPS countermeasure active
   PCAP Export: ./captures/rogue_ap_forensic.pcap`
           outputNode = (
-            <div className="space-y-1.5 text-xs">
-              <div className="text-sky-400 font-bold">[AeroGuard WIDS/WIPS] // Scapy + Isolation Forest Output</div>
-              <div className="text-slate-300">BSSID: <span className="text-slate-100">7C:8B:CA:19:4E:02</span> · Channel 36</div>
-              <div className="text-rose-400 font-semibold">! Isolation Forest RSSI Anomaly (-0.84): Evil Twin Signature Detected</div>
-              <div className="text-amber-300">! Deauth Flood (42 frames/s) -&gt; WIPS mitigation engaged</div>
-              <div className="text-emerald-400">✓ Forensic dump saved to captures/rogue_ap_forensic.pcap</div>
+            <div
+              className="p-3 rounded-xl border border-[var(--border)] space-y-1.5 text-xs font-mono"
+              style={{ background: 'var(--bg-elevated)' }}
+            >
+              <div className="text-[11px] font-semibold text-[var(--accent)]">
+                // AeroGuard WIDS · Scapy + Isolation Forest
+              </div>
+              <div className="text-[var(--text-secondary)]">
+                BSSID: <span className="text-[var(--text-primary)] font-semibold">7C:8B:CA:19:4E:02</span> · Channel 36
+              </div>
+              <div style={{ color: 'var(--color-error)' }}>
+                ! RSSI Anomaly (-0.84): Evil Twin SSID fingerprint detected
+              </div>
+              <div style={{ color: 'var(--color-warning)' }}>
+                ! Deauth Flood (42 frames/s) &rarr; WIPS containment active
+              </div>
+              <div style={{ color: 'var(--color-success)' }}>
+                ✓ Evidence exported to captures/rogue_ap_forensic.pcap
+              </div>
             </div>
           )
           break
@@ -289,11 +312,22 @@ export function PortfolioTerminal() {
   Action: Dynamic tarpit engaged | LLM shell emulation active
   MITRE ATT&CK Mapping: T1046 (Network Service Discovery), T1110 (Brute Force)`
           outputNode = (
-            <div className="space-y-1.5 text-xs">
-              <div className="text-rose-400 font-bold">[NetDeceive] // Adaptive Honeypot Telemetry</div>
-              <div className="text-slate-300">Inbound Probe: <span className="text-slate-100">nmap -sV</span> detected on Decoy Port 2222</div>
-              <div className="text-amber-300">! Reactive Engine: Tarpit delay active + LLM SSH shell emulation</div>
-              <div className="text-emerald-400">✓ Standardized log tagged: MITRE ATT&amp;CK T1046 · T1110</div>
+            <div
+              className="p-3 rounded-xl border border-[var(--border)] space-y-1.5 text-xs font-mono"
+              style={{ background: 'var(--bg-elevated)' }}
+            >
+              <div className="text-[11px] font-semibold text-[var(--accent)]">
+                // NetDeceive · Adaptive Honeypot Telemetry
+              </div>
+              <div className="text-[var(--text-secondary)]">
+                Inbound Probe: <span className="text-[var(--text-primary)] font-semibold">nmap -sV</span> on Decoy Port 2222
+              </div>
+              <div style={{ color: 'var(--color-warning)' }}>
+                ! Reactive Engine: Tarpit delay engaged + LLM SSH emulation
+              </div>
+              <div style={{ color: 'var(--color-success)' }}>
+                ✓ Session tagged: MITRE ATT&amp;CK T1046 · T1110
+              </div>
             </div>
           )
           break
@@ -302,11 +336,13 @@ export function PortfolioTerminal() {
         case 'about': {
           rawText = `${siteConfig.name} — BCA Cyber Security (2024–2027), Jain Deemed-To-Be University, Kochi.`
           outputNode = (
-            <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="text-slate-100 font-bold">{siteConfig.name}</div>
-              <div className="text-emerald-400">BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi</div>
-              <p className="leading-relaxed">
-                Blue Team / SOC intern at Elevance Skills &amp; Cyber Crime intern at Kerala Police. Building wireless intrusion prevention systems, adaptive honeypots, and DevSecOps security pipelines.
+            <div className="space-y-1.5 text-xs">
+              <div className="font-display font-bold text-sm text-[var(--text-primary)]">{siteConfig.name}</div>
+              <div className="font-mono text-[11px] text-[var(--accent)]">
+                BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi
+              </div>
+              <p className="text-[var(--text-secondary)] leading-relaxed font-sans">
+                {siteConfig.introduction}
               </p>
             </div>
           )
@@ -317,39 +353,47 @@ export function PortfolioTerminal() {
           rawText = projectsData.map((p) => `[${p.index}] ${p.name} — ${p.githubUrl || p.releaseUrl}`).join('\n')
           outputNode = (
             <div className="space-y-2 text-xs">
-              <div className="text-sky-400 font-semibold">// Selected Engineering Work ({projectsData.length})</div>
-              <div className="grid grid-cols-1 gap-2">
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)] font-semibold">
+                // Selected Engineering Work ({projectsData.length})
+              </div>
+              <div className="space-y-2">
                 {projectsData.map((p) => {
                   const url = p.githubUrl || p.releaseUrl
                   return (
-                    <div key={p.slug} className="p-2.5 rounded-lg border border-slate-800/90 bg-slate-900/60 space-y-1">
+                    <div
+                      key={p.slug}
+                      className="p-2.5 rounded-xl border border-[var(--border)] space-y-1"
+                      style={{ background: 'var(--bg-elevated)' }}
+                    >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-slate-100">
-                          <span className="text-sky-400 mr-1.5">[{p.index}]</span>
+                        <span className="font-display font-bold text-[var(--text-primary)]">
+                          <span className="font-mono text-[var(--accent)] mr-1.5">[{p.index}]</span>
                           {p.name}
                         </span>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 font-mono text-[11px]">
                           <button
                             type="button"
                             onClick={() => execRef.current(`open ${p.id}`)}
-                            className="text-emerald-400 hover:underline cursor-pointer text-[11px]"
+                            className="text-[var(--accent)] hover:underline cursor-pointer"
                           >
-                            inspect
+                            dossier
                           </button>
                           {url && (
                             <a
                               href={url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sky-400 hover:underline inline-flex items-center gap-0.5 text-[11px]"
+                              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center gap-0.5"
                             >
-                              <span>{p.isPrivateRepo ? 'releases' : 'repo'}</span>
+                              <span>{p.isPrivateRepo ? 'releases' : 'github'}</span>
                               <ArrowUpRight size={10} />
                             </a>
                           )}
                         </div>
                       </div>
-                      <p className="text-slate-400 text-[11px]">{p.shortDescription}</p>
+                      <p className="text-[var(--text-secondary)] text-[11px] font-sans leading-relaxed">
+                        {p.shortDescription}
+                      </p>
                     </div>
                   )
                 })}
@@ -362,11 +406,20 @@ export function PortfolioTerminal() {
         case 'skills': {
           rawText = skillCategories.map((c) => `${c.name}: ${c.skills.map((s) => s.name).join(', ')}`).join('\n')
           outputNode = (
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2.5 text-xs">
               {skillCategories.map((cat) => (
-                <div key={cat.id} className="space-y-0.5">
-                  <div className="text-emerald-400 font-semibold">[{cat.index}] {cat.name}</div>
-                  <div className="text-slate-300 pl-3">{cat.skills.map((s) => s.name).join(' · ')}</div>
+                <div key={cat.id} className="space-y-1">
+                  <div className="font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[var(--accent)] mr-1.5">// {cat.index}</span>
+                    {cat.name}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cat.skills.map((s) => (
+                      <span key={s.name} className="tech-badge text-[10px]">
+                        {s.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -379,13 +432,21 @@ export function PortfolioTerminal() {
           outputNode = (
             <div className="space-y-2 text-xs">
               {experiences.map((exp) => (
-                <div key={exp.id} className="p-2.5 rounded-lg border border-slate-800/90 bg-slate-900/60 space-y-1">
-                  <div className="font-bold text-slate-100">{exp.role}</div>
-                  <div className="text-emerald-400 text-[11px]">{exp.company} · {exp.period}</div>
-                  <div className="text-slate-400 text-[11px]">{exp.description}</div>
+                <div
+                  key={exp.id}
+                  className="p-2.5 rounded-xl border border-[var(--border)] space-y-1"
+                  style={{ background: 'var(--bg-elevated)' }}
+                >
+                  <div className="font-display font-bold text-[var(--text-primary)]">{exp.role}</div>
+                  <div className="font-mono text-[11px] text-[var(--accent)]">
+                    {exp.company} · {exp.period}
+                  </div>
+                  <div className="text-[var(--text-secondary)] text-[11px] font-sans leading-relaxed">
+                    {exp.description}
+                  </div>
                 </div>
               ))}
-              <div className="text-slate-400 text-[11px] pt-1">
+              <div className="text-[var(--text-tertiary)] text-[11px] font-mono pt-1">
                 Activities: {activities.map((a) => `${a.title} (${a.period})`).join(' · ')}
               </div>
             </div>
@@ -398,17 +459,22 @@ export function PortfolioTerminal() {
           rawText = labs.map((l) => `[${l.platform}] ${l.title}`).join('\n')
           outputNode = (
             <div className="space-y-1.5 text-xs">
-              <div className="text-sky-400 font-semibold">// Labs &amp; Writeups ({labs.length})</div>
-              {labs.map((l) => (
-                <div key={l.id} className="text-slate-300">
-                  <span className="text-emerald-400">[{l.platform}]</span> {l.title}
-                </div>
-              ))}
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)] font-semibold">
+                // Security Labs &amp; Writeups ({labs.length})
+              </div>
+              <div className="space-y-1">
+                {labs.map((l) => (
+                  <div key={l.id} className="text-[var(--text-secondary)]">
+                    <span className="font-mono text-[var(--accent)] mr-1.5">[{l.platform}]</span>
+                    <span className="text-[var(--text-primary)]">{l.title}</span>
+                  </div>
+                ))}
+              </div>
               <a
                 href="https://github.com/thefayid/Fayid-Writeups-"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sky-400 hover:underline pt-1"
+                className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] hover:underline pt-1"
               >
                 <span>Open Fayid-Writeups- on GitHub</span>
                 <ArrowUpRight size={11} />
@@ -423,11 +489,14 @@ export function PortfolioTerminal() {
           const certs = credentialsData.filter((c) => c.type === 'certification')
           rawText = certs.map((c) => `${c.title} (${c.issuer})`).join('\n')
           outputNode = (
-            <div className="space-y-1 text-xs">
-              <div className="text-sky-400 font-semibold">// Verified Coursework &amp; Certifications ({certs.length})</div>
+            <div className="space-y-1.5 text-xs">
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)] font-semibold">
+                // Coursework &amp; Certifications ({certs.length})
+              </div>
               {certs.map((c) => (
-                <div key={c.id} className="text-slate-200">
-                  <span className="text-emerald-400">✓</span> {c.title} <span className="text-slate-400">— {c.issuer}</span>
+                <div key={c.id} className="text-[var(--text-primary)]">
+                  <span className="font-mono mr-1.5" style={{ color: 'var(--color-success)' }}>✓</span>
+                  {c.title} <span className="text-[var(--text-tertiary)]">— {c.issuer}</span>
                 </div>
               ))}
             </div>
@@ -438,9 +507,19 @@ export function PortfolioTerminal() {
         case 'contact': {
           rawText = `${siteConfig.email} | ${siteConfig.phone}`
           outputNode = (
-            <div className="space-y-1 text-xs text-slate-300">
-              <div>Email: <a href={`mailto:${siteConfig.email}`} className="text-emerald-400 hover:underline">{siteConfig.email}</a></div>
-              <div>Phone: <a href={`tel:${siteConfig.phone}`} className="text-sky-400 hover:underline">{siteConfig.phone}</a></div>
+            <div className="space-y-1 text-xs text-[var(--text-secondary)] font-mono">
+              <div>
+                Email:{' '}
+                <a href={`mailto:${siteConfig.email}`} className="text-[var(--accent)] hover:underline">
+                  {siteConfig.email}
+                </a>
+              </div>
+              <div>
+                Phone:{' '}
+                <a href={`tel:${siteConfig.phone}`} className="text-[var(--text-primary)] hover:underline">
+                  {siteConfig.phone}
+                </a>
+              </div>
               <div>Location: {siteConfig.location}</div>
             </div>
           )
@@ -451,31 +530,45 @@ export function PortfolioTerminal() {
         case 'cv': {
           window.open(siteConfig.resumeUrl, '_blank')
           rawText = `Opening ${siteConfig.resumeUrl}`
-          outputNode = <div className="text-xs text-emerald-400">Opening official CV PDF in new tab...</div>
+          outputNode = (
+            <div className="text-xs font-mono text-[var(--accent)]">
+              Opening Rahman_Fayid_PM_CV.pdf in new tab...
+            </div>
+          )
           break
         }
 
         case 'github': {
           window.open('https://github.com/thefayid', '_blank')
           rawText = 'https://github.com/thefayid'
-          outputNode = <div className="text-xs text-emerald-400">Opening github.com/thefayid...</div>
+          outputNode = (
+            <div className="text-xs font-mono text-[var(--accent)]">Opening github.com/thefayid...</div>
+          )
           break
         }
 
         case 'linkedin': {
           window.open('https://www.linkedin.com/in/rahmanfayid/', '_blank')
           rawText = 'https://www.linkedin.com/in/rahmanfayid/'
-          outputNode = <div className="text-xs text-emerald-400">Opening linkedin.com/in/rahmanfayid...</div>
+          outputNode = (
+            <div className="text-xs font-mono text-[var(--accent)]">
+              Opening linkedin.com/in/rahmanfayid...
+            </div>
+          )
           break
         }
 
         case 'whoami': {
           rawText = `${siteConfig.name} — ${siteConfig.location}`
           outputNode = (
-            <div className="space-y-0.5 text-xs text-slate-300">
-              <div className="text-emerald-400 font-bold">{siteConfig.name}</div>
-              <div>BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi</div>
-              <div className="text-sky-400">SOC · Network Security · AppSec</div>
+            <div className="space-y-0.5 text-xs">
+              <div className="font-display font-bold text-sm text-[var(--text-primary)]">{siteConfig.name}</div>
+              <div className="text-[var(--text-secondary)]">
+                BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi
+              </div>
+              <div className="font-mono text-[11px] text-[var(--accent)]">
+                SOC Operations · Network Security · AppSec
+              </div>
             </div>
           )
           break
@@ -484,13 +577,13 @@ export function PortfolioTerminal() {
         case 'ls': {
           rawText = 'experience/ projects/ skills/ labs/ about.md Rahman_Fayid_PM_CV.pdf'
           outputNode = (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
               {['experience', 'projects', 'skills', 'labs', 'about', 'contact'].map((sec) => (
                 <button
                   key={sec}
                   type="button"
                   onClick={() => execRef.current(`goto ${sec}`)}
-                  className="text-left text-sky-400 hover:underline cursor-pointer"
+                  className="text-left text-[var(--accent)] hover:underline cursor-pointer"
                 >
                   {sec}/
                 </button>
@@ -498,7 +591,7 @@ export function PortfolioTerminal() {
               <button
                 type="button"
                 onClick={() => execRef.current('cv')}
-                className="text-left text-amber-300 hover:underline cursor-pointer"
+                className="text-left text-[var(--text-primary)] font-semibold hover:underline cursor-pointer"
               >
                 Rahman_Fayid_PM_CV.pdf
               </button>
@@ -508,18 +601,18 @@ export function PortfolioTerminal() {
         }
 
         default: {
-          rawText = `zsh: command not found: ${commandLower}`
+          rawText = `command not found: ${commandLower}`
           outputNode = (
-            <div className="text-xs text-rose-400">
-              Unknown command: <span className="font-bold text-slate-100">{commandLower}</span>. Type{' '}
+            <div className="text-xs font-mono text-[var(--text-secondary)]">
+              Unknown command: <span className="font-semibold text-[var(--text-primary)]">{commandLower}</span>. Type{' '}
               <button
                 type="button"
                 onClick={() => execRef.current('help')}
-                className="text-emerald-400 underline cursor-pointer"
+                className="text-[var(--accent)] underline cursor-pointer"
               >
                 help
               </button>{' '}
-              to see available commands.
+              for available commands.
             </div>
           )
         }
@@ -591,74 +684,80 @@ export function PortfolioTerminal() {
 
   return (
     <>
-      {/* ── Minimal Theme-Matched Floating Launcher Pill ── */}
+      {/* ── Minimal Site-Native Floating Launcher Pill ── */}
       {!isOpen && !isModalActive && (
         <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 select-none">
           <motion.button
             type="button"
             onClick={() => setIsOpen(true)}
-            whileHover={{ scale: 1.03, y: -1 }}
+            whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-strong)] transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-md hover:border-[var(--accent)]"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-strong)] transition-colors duration-200 cursor-pointer hover:border-[var(--accent)]"
             style={{
-              background: 'color-mix(in srgb, var(--bg-card) 92%, transparent)',
+              background: 'var(--bg-card)',
               color: 'var(--text-primary)',
+              boxShadow: 'var(--shadow-md)',
             }}
             aria-label="Open interactive command shell (Ctrl+K)"
             title="Open Command Shell (` or Ctrl+K)"
           >
             <TerminalIcon size={13} className="text-[var(--accent)]" />
             <span className="font-mono text-[11px] font-semibold">Shell</span>
-            <kbd className="hidden sm:inline-block font-mono text-[10px] text-[var(--text-tertiary)] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border)]">
+            <kbd
+              className="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded border border-[var(--border)]"
+              style={{ background: 'var(--bg-elevated)', color: 'var(--text-tertiary)' }}
+            >
               ⌘K
             </kbd>
           </motion.button>
         </div>
       )}
 
-      {/* ── Centered Raycast/Warp-Style Command Shell Overlay ── */}
+      {/* ── Theme-Native Architectural Command Drawer / Palette ── */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
-            {/* Dimmed Backdrop (click outside to dismiss) */}
+            {/* Soft Theme-Matched Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 bg-slate-950/55 backdrop-blur-xs"
+              className="absolute inset-0 backdrop-blur-sm"
+              style={{
+                background:
+                  theme === 'light' ? 'rgba(15, 23, 42, 0.24)' : 'rgba(8, 9, 11, 0.72)',
+              }}
             />
 
-            {/* Main Glass Shell Container */}
+            {/* Main Container matching .project-card-item & site CSS tokens */}
             <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              initial={{ opacity: 0, y: 12, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.97 }}
-              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className={`relative z-10 flex flex-col rounded-2xl border border-slate-700/75 shadow-2xl overflow-hidden text-slate-200 ${
+              exit={{ opacity: 0, y: 12, scale: 0.985 }}
+              transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+              className={`relative z-10 flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-strong)] overflow-hidden ${
                 isMaximized
-                  ? 'w-full h-full max-w-5xl max-h-[90vh]'
-                  : 'w-full max-w-[680px] h-[520px] max-h-[84vh]'
+                  ? 'w-full h-full max-w-4xl max-h-[88vh]'
+                  : 'w-full max-w-[660px] h-[500px] max-h-[84vh]'
               }`}
               style={{
-                background: 'linear-gradient(180deg, rgba(13, 18, 32, 0.98) 0%, rgba(9, 13, 24, 0.98) 100%)',
-                boxShadow: '0 28px 70px -12px rgba(2, 6, 23, 0.78), 0 0 0 1px rgba(59, 130, 246, 0.18)',
+                background: 'var(--bg-card)',
+                color: 'var(--text-primary)',
+                boxShadow: 'var(--shadow-lg)',
               }}
               role="dialog"
               aria-label="Interactive Portfolio Shell"
             >
-              {/* Top Accent Hairline */}
-              <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-blue-500/80 to-transparent shrink-0" />
-
-              {/* Clean Header & Inline Command Input (Raycast-style Top Search/Prompt) */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800/90 bg-slate-900/55 shrink-0">
-                <div className="flex items-center gap-2 shrink-0 text-sky-400">
-                  <Search size={15} />
-                  <span className="font-mono text-xs font-semibold text-emerald-400 hidden xs:inline">
-                    fayid@shell
-                  </span>
-                  <span className="font-mono text-xs text-slate-500 hidden xs:inline">$</span>
+              {/* Prompt Header matching Header.tsx aesthetic */}
+              <div
+                className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-[var(--border)] shrink-0"
+                style={{ background: 'var(--bg-card)' }}
+              >
+                <div className="flex items-center gap-1.5 shrink-0 font-mono text-xs">
+                  <span className="font-semibold text-[var(--text-primary)]">fayid</span>
+                  <span className="text-[var(--accent)] font-bold">://</span>
                 </div>
 
                 <input
@@ -670,21 +769,22 @@ export function PortfolioTerminal() {
                     setSelectedSuggestionIdx(0)
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Type a command or filter actions (e.g. aeroguard, goto labs, cv)..."
-                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px] text-slate-100 placeholder:text-slate-500"
+                  placeholder="Run command or jump to section (e.g. aeroguard, open phoenixsec, cv)..."
+                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px] placeholder:text-[var(--text-tertiary)]"
+                  style={{ color: 'var(--text-primary)' }}
                   autoComplete="off"
                   autoCapitalize="none"
                   spellCheck={false}
                 />
 
-                {/* Right Utility Controls */}
-                <div className="flex items-center gap-1 shrink-0">
+                {/* Minimal Utility Controls */}
+                <div className="flex items-center gap-1.5 shrink-0">
                   {entries.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setEntries([])}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
-                      title="Clear session output"
+                      className="p-1.5 rounded-full border border-transparent hover:border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                      title="Clear output"
                       aria-label="Clear output"
                     >
                       <Trash2 size={13} />
@@ -693,7 +793,8 @@ export function PortfolioTerminal() {
                   <button
                     type="button"
                     onClick={toggle}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                    style={{ background: 'var(--bg-elevated)' }}
                     title="Toggle Light / Dark theme"
                     aria-label="Toggle theme"
                   >
@@ -702,7 +803,8 @@ export function PortfolioTerminal() {
                   <button
                     type="button"
                     onClick={() => setIsMaximized((p) => !p)}
-                    className="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    className="hidden sm:inline-flex p-1.5 rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                    style={{ background: 'var(--bg-elevated)' }}
                     title={isMaximized ? 'Restore size' : 'Expand window'}
                     aria-label="Toggle expand"
                   >
@@ -711,20 +813,23 @@ export function PortfolioTerminal() {
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                    style={{ background: 'var(--bg-elevated)' }}
                     title="Close (Esc)"
                     aria-label="Close shell"
                   >
-                    <X size={14} />
+                    <X size={13} />
                   </button>
                 </div>
               </div>
 
-              {/* Live Typeahead Autocomplete Bar (Appears only while typing) */}
+              {/* Typeahead Autocomplete Strip */}
               {filteredSuggestions.length > 0 && (
-                <div className="border-b border-slate-800/90 bg-slate-900/95 px-2 py-1.5 space-y-0.5 shrink-0">
+                <div
+                  className="border-b border-[var(--border)] px-2.5 py-2 space-y-1 shrink-0"
+                  style={{ background: 'var(--bg-elevated)' }}
+                >
                   {filteredSuggestions.map((item, idx) => {
-                    const ItemIcon = item.icon
                     const active = idx === selectedSuggestionIdx
                     return (
                       <button
@@ -732,22 +837,26 @@ export function PortfolioTerminal() {
                         type="button"
                         onClick={() => executeCommand(item.cmd)}
                         onMouseEnter={() => setSelectedSuggestionIdx(idx)}
-                        className={`w-full px-3 py-1.5 rounded-lg flex items-center justify-between gap-3 text-left font-mono text-xs transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-blue-600/20 text-slate-100 border border-blue-500/35'
-                            : 'text-slate-300 border border-transparent hover:bg-slate-800/60'
-                        }`}
+                        className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between gap-3 text-left font-mono text-xs transition-colors cursor-pointer"
+                        style={{
+                          background: active ? 'var(--bg-card)' : 'transparent',
+                          border: active ? '1px solid var(--accent-border)' : '1px solid transparent',
+                        }}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <ItemIcon size={13} className={active ? 'text-sky-400' : 'text-slate-500'} />
-                          <span className="font-semibold truncate">{item.cmd}</span>
-                          <span className="text-[11px] text-slate-400 truncate hidden sm:inline">
+                          <span
+                            className="font-semibold truncate"
+                            style={{ color: active ? 'var(--accent)' : 'var(--text-primary)' }}
+                          >
+                            {item.cmd}
+                          </span>
+                          <span className="text-[11px] text-[var(--text-tertiary)] truncate hidden sm:inline">
                             {item.description}
                           </span>
                         </div>
-                        <span className="text-[10px] text-slate-500 shrink-0 flex items-center gap-1">
+                        <span className="text-[10px] text-[var(--text-tertiary)] shrink-0 flex items-center gap-1">
                           <span>{item.group}</span>
-                          {active && <CornerDownLeft size={10} className="text-sky-400" />}
+                          {active && <CornerDownLeft size={10} className="text-[var(--accent)]" />}
                         </span>
                       </button>
                     )
@@ -755,84 +864,74 @@ export function PortfolioTerminal() {
                 </div>
               )}
 
-              {/* Scrollable Workspace Body */}
+              {/* Body: Clean Editorial Index when empty OR Session Output */}
               <div
                 ref={terminalBodyRef}
-                className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 font-mono text-xs select-text"
+                className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-5 select-text"
                 onClick={() => inputRef.current?.focus()}
               >
-                {/* Organized Action Launcher Grid (Cleanly displayed when session is fresh or on demand) */}
                 {entries.length === 0 ? (
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                  <div className="space-y-5">
+                    <div className="pb-3 border-b border-[var(--border-subtle)] flex items-baseline justify-between gap-4">
                       <div>
-                        <div className="text-slate-100 font-semibold text-xs">
-                          Rahman Fayid PM <span className="text-slate-500 font-normal">· Command Console</span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
-                          Run security tool demos, jump to sections, or inspect repositories.
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] font-semibold block mb-1">
+                          // CLI Directory
+                        </span>
+                        <p className="text-xs text-[var(--text-secondary)]">
+                          Select a command below or type directly in the prompt above.
                         </p>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-                        Ready
-                      </span>
                     </div>
 
-                    {/* Grouped Launchers */}
-                    {(['Demos', 'Navigate', 'Inspect'] as const).map((group) => {
+                    {(['Simulations', 'Navigation', 'Directory'] as const).map((group) => {
                       const items = COMMAND_CATALOG.filter((c) => c.group === group).slice(0, 4)
                       return (
                         <div key={group} className="space-y-1.5">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-tertiary)] font-medium block">
                             {group}
                           </span>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {items.map((item) => {
-                              const Icon = item.icon
-                              return (
-                                <button
-                                  key={item.cmd}
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation()
-                                    execRef.current(item.cmd)
-                                  }}
-                                  className="p-2.5 rounded-xl border border-slate-800/90 bg-slate-900/55 hover:border-blue-500/45 hover:bg-slate-900 text-left transition-all cursor-pointer flex items-center gap-3 group"
-                                >
-                                  <div className="p-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-sky-400 group-hover:text-blue-400 shrink-0">
-                                    <Icon size={13} />
-                                  </div>
-                                  <div className="min-w-0 flex-1">
-                                    <div className="text-[11px] font-semibold text-slate-100 group-hover:text-sky-300 truncate">
-                                      {item.label}
-                                    </div>
-                                    <div className="text-[10px] text-slate-400 truncate">
-                                      $ {item.cmd}
-                                    </div>
-                                  </div>
-                                </button>
-                              )
-                            })}
+                          <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border)] overflow-hidden">
+                            {items.map((item) => (
+                              <button
+                                key={item.cmd}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  execRef.current(item.cmd)
+                                }}
+                                className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group hover:bg-[var(--bg-elevated)]"
+                                style={{ background: 'var(--bg-card)' }}
+                              >
+                                <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 min-w-0">
+                                  <span className="font-mono text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                                    {item.cmd}
+                                  </span>
+                                  <span className="text-[11px] sm:text-xs text-[var(--text-tertiary)] truncate">
+                                    {item.description}
+                                  </span>
+                                </div>
+                                <CornerDownLeft
+                                  size={12}
+                                  className="text-[var(--text-tertiary)] opacity-0 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-opacity shrink-0"
+                                />
+                              </button>
+                            ))}
                           </div>
                         </div>
                       )
                     })}
                   </div>
                 ) : (
-                  /* Command Execution Stream */
                   entries.map((entry) => (
                     <div key={entry.id} className="space-y-2">
                       <div className="flex items-center justify-between gap-2 group">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-emerald-400 font-bold">fayid@shell</span>
-                          <span className="text-slate-600">:</span>
-                          <span className="text-sky-400">~</span>
-                          <span className="text-slate-500">$</span>
-                          <span className="text-slate-100 font-semibold">{entry.command}</span>
+                        <div className="flex items-center gap-1.5 font-mono text-xs">
+                          <span className="text-[var(--accent)] font-bold">$</span>
+                          <span className="font-semibold text-[var(--text-primary)]">{entry.command}</span>
                         </div>
 
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] text-slate-600">{entry.timestamp}</span>
+                        <div className="flex items-center gap-2 font-mono">
+                          <span className="text-[10px] text-[var(--text-tertiary)]">{entry.timestamp}</span>
                           {entry.rawText && (
                             <button
                               type="button"
@@ -840,43 +939,66 @@ export function PortfolioTerminal() {
                                 e.stopPropagation()
                                 copyEntryText(entry)
                               }}
-                              className="opacity-0 group-hover:opacity-100 transition-opacity px-1.5 py-0.5 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer text-[10px] inline-flex items-center gap-1"
+                              className="opacity-0 group-hover:opacity-100 transition-opacity px-1.5 py-0.5 rounded text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer text-[10px] inline-flex items-center gap-1"
+                              style={{ background: 'var(--bg-elevated)' }}
                             >
-                              {copiedId === entry.id ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                              {copiedId === entry.id ? (
+                                <Check size={11} style={{ color: 'var(--color-success)' }} />
+                              ) : (
+                                <Copy size={11} />
+                              )}
                               <span>{copiedId === entry.id ? 'Copied' : 'Copy'}</span>
                             </button>
                           )}
                         </div>
                       </div>
 
-                      <div className="pl-3 border-l-2 border-slate-800 py-0.5">{entry.output}</div>
+                      <div className="pl-3.5 border-l-2 border-[var(--border)] py-0.5">{entry.output}</div>
                     </div>
                   ))
                 )}
               </div>
 
-              {/* Minimal Keyboard Footer */}
-              <div className="px-4 py-2 border-t border-slate-800/90 bg-slate-900/75 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-500 select-none shrink-0">
+              {/* Clean Minimal Keyboard Hints Footer */}
+              <div
+                className="px-4 sm:px-5 py-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[var(--text-tertiary)] select-none shrink-0"
+                style={{ background: 'var(--bg-elevated)' }}
+              >
                 <div className="flex items-center gap-3">
                   <span>
-                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Tab</kbd>{' '}
+                    <kbd
+                      className="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--text-secondary)]"
+                      style={{ background: 'var(--bg-card)' }}
+                    >
+                      Tab
+                    </kbd>{' '}
                     complete
                   </span>
                   <span>
-                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">↑↓</kbd>{' '}
+                    <kbd
+                      className="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--text-secondary)]"
+                      style={{ background: 'var(--bg-card)' }}
+                    >
+                      ↑↓
+                    </kbd>{' '}
                     navigate
                   </span>
                   <span>
-                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Esc</kbd>{' '}
+                    <kbd
+                      className="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--text-secondary)]"
+                      style={{ background: 'var(--bg-card)' }}
+                    >
+                      Esc
+                    </kbd>{' '}
                     close
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => execRef.current('help')}
-                    className="text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
+                    className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                   >
                     help
                   </button>
@@ -884,7 +1006,7 @@ export function PortfolioTerminal() {
                   <button
                     type="button"
                     onClick={() => execRef.current('cv')}
-                    className="text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
+                    className="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                   >
                     open cv
                   </button>
