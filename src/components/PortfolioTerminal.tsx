@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, type KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useCallback, useMemo, type KeyboardEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Terminal as TerminalIcon,
@@ -7,9 +7,17 @@ import {
   Minimize2,
   Copy,
   Check,
-  CornerDownLeft,
   Trash2,
   ArrowUpRight,
+  Search,
+  Shield,
+  Radar,
+  FolderGit2,
+  FileText,
+  Compass,
+  Sun,
+  Moon,
+  CornerDownLeft,
 } from 'lucide-react'
 import { siteConfig, experiences, activities } from '@data/portfolio'
 import { projectsData } from '@data/projects'
@@ -27,40 +35,33 @@ interface CommandEntry {
   rawText?: string
 }
 
-const SUPPORTED_COMMANDS = [
-  'help',
-  'about',
-  'projects',
-  'skills',
-  'experience',
-  'labs',
-  'certs',
-  'contact',
-  'resume',
-  'open aeroguard',
-  'open phoenixsec',
-  'open netdeceive',
-  'goto experience',
-  'goto projects',
-  'goto contact',
-  'aeroguard --scan',
-  'netdeceive --mitre',
-  'theme',
-  'github',
-  'linkedin',
-  'whoami',
-  'ls',
-  'clear',
-] as const
+interface CommandAction {
+  cmd: string
+  label: string
+  description: string
+  group: 'Demos' | 'Navigate' | 'Inspect' | 'System'
+  icon: typeof TerminalIcon
+}
 
-const QUICK_COMMANDS = [
-  'help',
-  'projects',
-  'experience',
-  'aeroguard --scan',
-  'netdeceive --mitre',
-  'theme',
-  'clear',
+const COMMAND_CATALOG: CommandAction[] = [
+  { cmd: 'aeroguard --scan', label: 'AeroGuard Scan', description: 'Run simulated 802.11 WIDS anomaly trace', group: 'Demos', icon: Shield },
+  { cmd: 'netdeceive --mitre', label: 'NetDeceive Trap', description: 'Inspect reactive tarpit & MITRE T1046 log', group: 'Demos', icon: Radar },
+  { cmd: 'open aeroguard', label: 'Inspect AeroGuard', description: 'Open AeroGuard WIDS/WIPS dossier', group: 'Navigate', icon: FolderGit2 },
+  { cmd: 'open phoenixsec', label: 'Inspect PhoenixSec', description: 'Open DevSecOps pipeline dossier', group: 'Navigate', icon: FolderGit2 },
+  { cmd: 'open netdeceive', label: 'Inspect NetDeceive', description: 'Open adaptive honeypot dossier', group: 'Navigate', icon: FolderGit2 },
+  { cmd: 'goto experience', label: 'Experience', description: 'Jump to SOC & Kerala Police internships', group: 'Navigate', icon: Compass },
+  { cmd: 'goto projects', label: 'Projects', description: 'Jump to selected security systems', group: 'Navigate', icon: Compass },
+  { cmd: 'goto labs', label: 'Labs & Writeups', description: 'Jump to TryHackMe & HTB labs', group: 'Navigate', icon: Compass },
+  { cmd: 'goto contact', label: 'Contact', description: 'Jump to direct email composer', group: 'Navigate', icon: Compass },
+  { cmd: 'projects', label: 'List Projects', description: 'Print all flagship repositories & stacks', group: 'Inspect', icon: FolderGit2 },
+  { cmd: 'experience', label: 'List Experience', description: 'Print internships and conference activities', group: 'Inspect', icon: Shield },
+  { cmd: 'skills', label: 'List Skills', description: 'Print categorized technical tooling', group: 'Inspect', icon: TerminalIcon },
+  { cmd: 'labs', label: 'List Labs', description: 'Print TryHackMe, HTB & CYLAB modules', group: 'Inspect', icon: Radar },
+  { cmd: 'certs', label: 'List Certifications', description: 'Print 6 completed courses & certifications', group: 'Inspect', icon: FileText },
+  { cmd: 'whoami', label: 'Operator Identity', description: 'Print profile, university & current focus', group: 'Inspect', icon: TerminalIcon },
+  { cmd: 'cv', label: 'Open Official CV', description: 'Launch Rahman_Fayid_PM_CV.pdf in new tab', group: 'System', icon: FileText },
+  { cmd: 'theme', label: 'Toggle Theme', description: 'Switch between light and dark mode', group: 'System', icon: Sun },
+  { cmd: 'help', label: 'All Commands', description: 'Show full command reference table', group: 'System', icon: TerminalIcon },
 ]
 
 export function PortfolioTerminal() {
@@ -71,13 +72,14 @@ export function PortfolioTerminal() {
   const [commandHistory, setCommandHistory] = useState<string[]>([])
   const [entries, setEntries] = useState<CommandEntry[]>([])
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [selectedSuggestionIdx, setSelectedSuggestionIdx] = useState(0)
 
   const { theme, toggle } = useThemeContext()
   const inputRef = useRef<HTMLInputElement>(null)
   const terminalBodyRef = useRef<HTMLDivElement>(null)
   const execRef = useRef<(cmd: string) => void>(() => {})
 
-  // Hide dock pill if modal overlay locked scroll
+  // Hide dock pill if another modal overlay locked scroll
   const [isModalActive, setIsModalActive] = useState(false)
   useEffect(() => {
     const checkModal = () => {
@@ -100,11 +102,11 @@ export function PortfolioTerminal() {
   useEffect(() => {
     if (isOpen) {
       scrollToBottom()
-      setTimeout(() => inputRef.current?.focus(), 90)
+      setTimeout(() => inputRef.current?.focus(), 80)
     }
   }, [isOpen, entries, scrollToBottom])
 
-  // Global hotkeys (` or Ctrl/Cmd+K) + custom header event listener
+  // Global hotkeys (` or Ctrl/Cmd+K) + custom header event
   useEffect(() => {
     const handleGlobalKey = (e: globalThis.KeyboardEvent) => {
       const activeEl = document.activeElement
@@ -137,6 +139,18 @@ export function PortfolioTerminal() {
     }
   }, [isOpen])
 
+  // Live filtered command suggestions while typing
+  const filteredSuggestions = useMemo(() => {
+    const q = inputVal.trim().toLowerCase()
+    if (!q) return []
+    return COMMAND_CATALOG.filter(
+      (item) =>
+        item.cmd.toLowerCase().includes(q) ||
+        item.label.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q)
+    ).slice(0, 5)
+  }, [inputVal])
+
   const executeCommand = useCallback(
     (cmdRaw: string) => {
       const trimmed = cmdRaw.trim()
@@ -151,6 +165,7 @@ export function PortfolioTerminal() {
       setCommandHistory((prev) => [...prev, trimmed])
       setHistoryIndex(-1)
       setInputVal('')
+      setSelectedSuggestionIdx(0)
 
       if (commandLower === 'clear') {
         setEntries([])
@@ -167,36 +182,22 @@ export function PortfolioTerminal() {
 
       switch (commandLower) {
         case 'help': {
-          rawText = `FAYID SHELL // Commands:
-  projects            List flagship systems & GitHub links
-  open <project>      Open dossier (aeroguard, phoenixsec, netdeceive, neo)
-  goto <section>      Jump to section (experience, projects, skills, labs, about, contact)
-  experience          View internships & engagements
-  skills              List technical capabilities
-  labs                View TryHackMe, HTB & CYLAB writeups
-  certs               Show certifications & coursework
-  aeroguard --scan    Run simulated 802.11 WIDS scan trace
-  netdeceive --mitre  Show reactive tarpit & MITRE T1046 log
-  theme               Toggle Light / Dark mode
-  resume / cv         Open official CV PDF
-  clear               Reset terminal output`
-
+          rawText = COMMAND_CATALOG.map((c) => `${c.cmd.padEnd(20)} ${c.description}`).join('\n')
           outputNode = (
-            <div className="space-y-2.5 text-xs">
-              <div className="text-sky-400 font-semibold">FAYID SHELL // Available Commands</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-slate-300">
-                <div><span className="text-emerald-400 font-bold">projects</span> — Flagship systems</div>
-                <div><span className="text-emerald-400 font-bold">open &lt;name&gt;</span> — Open project dossier</div>
-                <div><span className="text-emerald-400 font-bold">goto &lt;sec&gt;</span> — Scroll to section</div>
-                <div><span className="text-emerald-400 font-bold">experience</span> — SOC &amp; Police internships</div>
-                <div><span className="text-emerald-400 font-bold">skills</span> — Categorized stack</div>
-                <div><span className="text-emerald-400 font-bold">labs</span> — Writeups &amp; labs</div>
-                <div><span className="text-emerald-400 font-bold">certs</span> — 6 CV certifications</div>
-                <div><span className="text-emerald-400 font-bold">aeroguard --scan</span> — 802.11 WIDS demo</div>
-                <div><span className="text-emerald-400 font-bold">netdeceive --mitre</span> — Honeypot trace</div>
-                <div><span className="text-emerald-400 font-bold">theme</span> — Switch light/dark</div>
-                <div><span className="text-emerald-400 font-bold">resume</span> — Open CV PDF</div>
-                <div><span className="text-emerald-400 font-bold">clear</span> — Clear buffer</div>
+            <div className="space-y-2 text-xs">
+              <div className="text-sky-400 font-semibold">Command Reference</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-slate-300">
+                {COMMAND_CATALOG.filter((c) => c.cmd !== 'help').map((c) => (
+                  <button
+                    key={c.cmd}
+                    type="button"
+                    onClick={() => execRef.current(c.cmd)}
+                    className="text-left hover:text-sky-300 transition-colors cursor-pointer truncate"
+                  >
+                    <span className="text-emerald-400 font-semibold">{c.cmd}</span>
+                    <span className="text-slate-500"> — {c.label}</span>
+                  </button>
+                ))}
               </div>
             </div>
           )
@@ -217,7 +218,7 @@ export function PortfolioTerminal() {
             setTimeout(() => {
               const el = document.getElementById(arg)
               if (el) {
-                const top = arg === 'home' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 100)
+                const top = arg === 'home' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 90)
                 window.scrollTo({ top, behavior: 'smooth' })
               }
             }, 140)
@@ -258,7 +259,7 @@ export function PortfolioTerminal() {
           rawText = `Switched portfolio theme to ${nextTheme} mode`
           outputNode = (
             <div className="text-xs text-emerald-400">
-              Theme toggled &rarr; <span className="font-bold uppercase">{nextTheme}</span> mode
+              Theme switched &rarr; <span className="font-bold uppercase">{nextTheme}</span> mode
             </div>
           )
           break
@@ -266,9 +267,9 @@ export function PortfolioTerminal() {
 
         case 'aeroguard': {
           rawText = `[AeroGuard WIDS/WIPS] Scapy Monitor Active
-  BSSID 7C:8B:CA:19:4E:02 | SSID: Corp-WiFi | Channel: 36
+  BSSID 7C:8B:CA:19:4E:02 | Channel: 36
   Isolation Forest RSSI Score: -0.84 (Spoofed Rogue AP)
-  Management Frame Burst: 42 deauth/sec -> Targeted WIPS countermeasure active
+  Management Frame Burst: 42 deauth/sec -> WIPS countermeasure active
   PCAP Export: ./captures/rogue_ap_forensic.pcap`
           outputNode = (
             <div className="space-y-1.5 text-xs">
@@ -302,7 +303,7 @@ export function PortfolioTerminal() {
           rawText = `${siteConfig.name} — BCA Cyber Security (2024–2027), Jain Deemed-To-Be University, Kochi.`
           outputNode = (
             <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="text-slate-100 font-bold text-sm">{siteConfig.name}</div>
+              <div className="text-slate-100 font-bold">{siteConfig.name}</div>
               <div className="text-emerald-400">BCA Cyber Security (2024–2027) · Jain Deemed-To-Be University, Kochi</div>
               <p className="leading-relaxed">
                 Blue Team / SOC intern at Elevance Skills &amp; Cyber Crime intern at Kerala Police. Building wireless intrusion prevention systems, adaptive honeypots, and DevSecOps security pipelines.
@@ -315,19 +316,19 @@ export function PortfolioTerminal() {
         case 'projects': {
           rawText = projectsData.map((p) => `[${p.index}] ${p.name} — ${p.githubUrl || p.releaseUrl}`).join('\n')
           outputNode = (
-            <div className="space-y-2.5 text-xs">
+            <div className="space-y-2 text-xs">
               <div className="text-sky-400 font-semibold">// Selected Engineering Work ({projectsData.length})</div>
-              <div className="space-y-2">
+              <div className="grid grid-cols-1 gap-2">
                 {projectsData.map((p) => {
                   const url = p.githubUrl || p.releaseUrl
                   return (
-                    <div key={p.slug} className="p-2.5 rounded-lg border border-slate-800 bg-slate-900/70 space-y-1">
+                    <div key={p.slug} className="p-2.5 rounded-lg border border-slate-800/90 bg-slate-900/60 space-y-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-slate-100">
                           <span className="text-sky-400 mr-1.5">[{p.index}]</span>
                           {p.name}
                         </span>
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-3">
                           <button
                             type="button"
                             onClick={() => execRef.current(`open ${p.id}`)}
@@ -363,8 +364,8 @@ export function PortfolioTerminal() {
           outputNode = (
             <div className="space-y-2 text-xs">
               {skillCategories.map((cat) => (
-                <div key={cat.id} className="space-y-1">
-                  <div className="text-emerald-400 font-bold">[{cat.index}] {cat.name}</div>
+                <div key={cat.id} className="space-y-0.5">
+                  <div className="text-emerald-400 font-semibold">[{cat.index}] {cat.name}</div>
                   <div className="text-slate-300 pl-3">{cat.skills.map((s) => s.name).join(' · ')}</div>
                 </div>
               ))}
@@ -376,9 +377,9 @@ export function PortfolioTerminal() {
         case 'experience': {
           rawText = experiences.map((e) => `${e.role} @ ${e.company} (${e.period})`).join('\n')
           outputNode = (
-            <div className="space-y-2.5 text-xs">
+            <div className="space-y-2 text-xs">
               {experiences.map((exp) => (
-                <div key={exp.id} className="p-2.5 rounded-lg border border-slate-800 bg-slate-900/70 space-y-1">
+                <div key={exp.id} className="p-2.5 rounded-lg border border-slate-800/90 bg-slate-900/60 space-y-1">
                   <div className="font-bold text-slate-100">{exp.role}</div>
                   <div className="text-emerald-400 text-[11px]">{exp.company} · {exp.period}</div>
                   <div className="text-slate-400 text-[11px]">{exp.description}</div>
@@ -510,7 +511,7 @@ export function PortfolioTerminal() {
           rawText = `zsh: command not found: ${commandLower}`
           outputNode = (
             <div className="text-xs text-rose-400">
-              zsh: command not found: <span className="font-bold text-slate-100">{commandLower}</span>. Type{' '}
+              Unknown command: <span className="font-bold text-slate-100">{commandLower}</span>. Type{' '}
               <button
                 type="button"
                 onClick={() => execRef.current('help')}
@@ -518,7 +519,7 @@ export function PortfolioTerminal() {
               >
                 help
               </button>{' '}
-              for commands.
+              to see available commands.
             </div>
           )
         }
@@ -539,15 +540,30 @@ export function PortfolioTerminal() {
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
+      if (filteredSuggestions.length > 0 && !COMMAND_CATALOG.some((c) => c.cmd === inputVal.trim().toLowerCase())) {
+        const chosen = filteredSuggestions[selectedSuggestionIdx]
+        if (chosen) {
+          executeCommand(chosen.cmd)
+          return
+        }
+      }
       executeCommand(inputVal)
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
+      if (filteredSuggestions.length > 0) {
+        setSelectedSuggestionIdx((prev) => Math.max(0, prev - 1))
+        return
+      }
       if (commandHistory.length === 0) return
       const nextIndex = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1)
       setHistoryIndex(nextIndex)
       setInputVal(commandHistory[nextIndex] || '')
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
+      if (filteredSuggestions.length > 0) {
+        setSelectedSuggestionIdx((prev) => Math.min(filteredSuggestions.length - 1, prev + 1))
+        return
+      }
       if (historyIndex === -1) return
       const nextIndex = historyIndex + 1
       if (nextIndex >= commandHistory.length) {
@@ -559,10 +575,10 @@ export function PortfolioTerminal() {
       }
     } else if (e.key === 'Tab') {
       e.preventDefault()
-      const current = inputVal.toLowerCase().trim()
-      if (!current) return
-      const match = SUPPORTED_COMMANDS.find((c) => c.startsWith(current))
-      if (match) setInputVal(match)
+      const first = filteredSuggestions[selectedSuggestionIdx] || filteredSuggestions[0]
+      if (first) {
+        setInputVal(first.cmd)
+      }
     }
   }
 
@@ -575,232 +591,307 @@ export function PortfolioTerminal() {
 
   return (
     <>
-      {/* ── Floating Terminal Launcher Pill ── */}
+      {/* ── Minimal Theme-Matched Floating Launcher Pill ── */}
       {!isOpen && !isModalActive && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 select-none">
+        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 select-none">
           <motion.button
             type="button"
             onClick={() => setIsOpen(true)}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="group flex items-center gap-2 px-3.5 py-2 rounded-full border border-slate-700/70 bg-slate-950/92 text-slate-100 shadow-xl backdrop-blur-md transition-all duration-200 cursor-pointer hover:border-blue-500/60"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-strong)] transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-md hover:border-[var(--accent)]"
+            style={{
+              background: 'color-mix(in srgb, var(--bg-card) 92%, transparent)',
+              color: 'var(--text-primary)',
+            }}
             aria-label="Open interactive command shell (Ctrl+K)"
-            title="Open Shell (` or Ctrl+K)"
+            title="Open Command Shell (` or Ctrl+K)"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <TerminalIcon size={13} className="text-sky-400" />
-            <span className="font-mono text-xs font-semibold">fayid@shell</span>
-            <span className="hidden sm:inline-block font-mono text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">
+            <TerminalIcon size={13} className="text-[var(--accent)]" />
+            <span className="font-mono text-[11px] font-semibold">Shell</span>
+            <kbd className="hidden sm:inline-block font-mono text-[10px] text-[var(--text-tertiary)] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border)]">
               ⌘K
-            </span>
+            </kbd>
           </motion.button>
         </div>
       )}
 
-      {/* ── Sleek High-Contrast Dark Terminal / Command Shell Overlay ── */}
+      {/* ── Centered Raycast/Warp-Style Command Shell Overlay ── */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-            className={`fixed z-50 flex flex-col rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden backdrop-blur-2xl text-slate-200 ${
-              isMaximized
-                ? 'inset-3 sm:inset-6'
-                : 'bottom-4 sm:bottom-6 right-4 sm:right-6 left-4 sm:left-auto sm:w-[600px] md:w-[660px] h-[510px] max-h-[82vh]'
-            }`}
-            style={{
-              background: 'rgba(10, 15, 28, 0.96)',
-              boxShadow: '0 24px 60px -12px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.14)',
-            }}
-            role="dialog"
-            aria-label="Interactive Portfolio Shell"
-          >
-            {/* Titlebar */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-900/90 select-none shrink-0">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="w-3 h-3 rounded-full bg-rose-500/85 hover:bg-rose-500 cursor-pointer"
-                  aria-label="Close"
-                />
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="w-3 h-3 rounded-full bg-amber-500/85 hover:bg-amber-500 cursor-pointer"
-                  aria-label="Minimize"
-                />
-                <button
-                  type="button"
-                  onClick={() => setIsMaximized((p) => !p)}
-                  className="w-3 h-3 rounded-full bg-emerald-500/85 hover:bg-emerald-500 cursor-pointer"
-                  aria-label="Maximize"
-                />
-              </div>
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+            {/* Dimmed Backdrop (click outside to dismiss) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setIsOpen(false)}
+              className="absolute inset-0 bg-slate-950/55 backdrop-blur-xs"
+            />
 
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                <TerminalIcon size={12} className="text-sky-400" />
-                <span className="text-slate-100 font-semibold">fayid@portfolio</span>
-                <span className="hidden xs:inline">~ zsh</span>
-              </div>
-
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setEntries([])}
-                  className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer"
-                  title="Clear output"
-                >
-                  <Trash2 size={13} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsMaximized((p) => !p)}
-                  className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer"
-                  title="Toggle fullscreen"
-                >
-                  {isMaximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer"
-                  title="Close (Esc)"
-                >
-                  <X size={14} />
-                </button>
-              </div>
-            </div>
-
-            {/* Body */}
-            <div
-              ref={terminalBodyRef}
-              className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 font-mono text-xs select-text"
-              onClick={() => inputRef.current?.focus()}
+            {/* Main Glass Shell Container */}
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              className={`relative z-10 flex flex-col rounded-2xl border border-slate-700/75 shadow-2xl overflow-hidden text-slate-200 ${
+                isMaximized
+                  ? 'w-full h-full max-w-5xl max-h-[90vh]'
+                  : 'w-full max-w-[680px] h-[520px] max-h-[84vh]'
+              }`}
+              style={{
+                background: 'linear-gradient(180deg, rgba(13, 18, 32, 0.98) 0%, rgba(9, 13, 24, 0.98) 100%)',
+                boxShadow: '0 28px 70px -12px rgba(2, 6, 23, 0.78), 0 0 0 1px rgba(59, 130, 246, 0.18)',
+              }}
+              role="dialog"
+              aria-label="Interactive Portfolio Shell"
             >
-              {/* Rich Welcome Card — never looks empty */}
-              <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/75 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-100 font-bold">
-                    Rahman Fayid PM <span className="text-sky-400 font-normal">// Interactive Portfolio Shell</span>
+              {/* Top Accent Hairline */}
+              <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-blue-500/80 to-transparent shrink-0" />
+
+              {/* Clean Header & Inline Command Input (Raycast-style Top Search/Prompt) */}
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800/90 bg-slate-900/55 shrink-0">
+                <div className="flex items-center gap-2 shrink-0 text-sky-400">
+                  <Search size={15} />
+                  <span className="font-mono text-xs font-semibold text-emerald-400 hidden xs:inline">
+                    fayid@shell
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Tab autocomplete
-                  </span>
+                  <span className="font-mono text-xs text-slate-500 hidden xs:inline">$</span>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Type a command or click a quick action below to inspect projects, jump to sections, or run simulated security tool demos.
-                </p>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputVal}
+                  onChange={(e) => {
+                    setInputVal(e.target.value)
+                    setSelectedSuggestionIdx(0)
+                  }}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Type a command or filter actions (e.g. aeroguard, goto labs, cv)..."
+                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px] text-slate-100 placeholder:text-slate-500"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                />
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
-                  {[
-                    { label: 'Run AeroGuard Scan', cmd: 'aeroguard --scan' },
-                    { label: 'NetDeceive Trap', cmd: 'netdeceive --mitre' },
-                    { label: 'Open AeroGuard', cmd: 'open aeroguard' },
-                    { label: 'View Internships', cmd: 'experience' },
-                    { label: 'View 6 Certs', cmd: 'certs' },
-                    { label: 'Open Official CV', cmd: 'cv' },
-                  ].map((item) => (
+                {/* Right Utility Controls */}
+                <div className="flex items-center gap-1 shrink-0">
+                  {entries.length > 0 && (
                     <button
-                      key={item.cmd}
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        execRef.current(item.cmd)
-                      }}
-                      className="p-2 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-sky-500/50 hover:bg-slate-900 text-left transition-colors cursor-pointer group"
+                      onClick={() => setEntries([])}
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                      title="Clear session output"
+                      aria-label="Clear output"
                     >
-                      <div className="text-[11px] text-slate-200 font-semibold group-hover:text-sky-300 truncate">
-                        {item.label}
-                      </div>
-                      <div className="text-[10px] text-slate-500 truncate">$ {item.cmd}</div>
+                      <Trash2 size={13} />
                     </button>
-                  ))}
+                  )}
+                  <button
+                    type="button"
+                    onClick={toggle}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    title="Toggle Light / Dark theme"
+                    aria-label="Toggle theme"
+                  >
+                    {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsMaximized((p) => !p)}
+                    className="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    title={isMaximized ? 'Restore size' : 'Expand window'}
+                    aria-label="Toggle expand"
+                  >
+                    {isMaximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                    title="Close (Esc)"
+                    aria-label="Close shell"
+                  >
+                    <X size={14} />
+                  </button>
                 </div>
               </div>
 
-              {/* Command Entries */}
-              {entries.map((entry) => (
-                <div key={entry.id} className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 group">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-emerald-400 font-bold">fayid@shell</span>
-                      <span className="text-slate-500">:</span>
-                      <span className="text-sky-400">~</span>
-                      <span className="text-slate-500">$</span>
-                      <span className="text-slate-100 font-semibold">{entry.command}</span>
+              {/* Live Typeahead Autocomplete Bar (Appears only while typing) */}
+              {filteredSuggestions.length > 0 && (
+                <div className="border-b border-slate-800/90 bg-slate-900/95 px-2 py-1.5 space-y-0.5 shrink-0">
+                  {filteredSuggestions.map((item, idx) => {
+                    const ItemIcon = item.icon
+                    const active = idx === selectedSuggestionIdx
+                    return (
+                      <button
+                        key={item.cmd}
+                        type="button"
+                        onClick={() => executeCommand(item.cmd)}
+                        onMouseEnter={() => setSelectedSuggestionIdx(idx)}
+                        className={`w-full px-3 py-1.5 rounded-lg flex items-center justify-between gap-3 text-left font-mono text-xs transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-blue-600/20 text-slate-100 border border-blue-500/35'
+                            : 'text-slate-300 border border-transparent hover:bg-slate-800/60'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <ItemIcon size={13} className={active ? 'text-sky-400' : 'text-slate-500'} />
+                          <span className="font-semibold truncate">{item.cmd}</span>
+                          <span className="text-[11px] text-slate-400 truncate hidden sm:inline">
+                            {item.description}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-slate-500 shrink-0 flex items-center gap-1">
+                          <span>{item.group}</span>
+                          {active && <CornerDownLeft size={10} className="text-sky-400" />}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+
+              {/* Scrollable Workspace Body */}
+              <div
+                ref={terminalBodyRef}
+                className="flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 font-mono text-xs select-text"
+                onClick={() => inputRef.current?.focus()}
+              >
+                {/* Organized Action Launcher Grid (Cleanly displayed when session is fresh or on demand) */}
+                {entries.length === 0 ? (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                      <div>
+                        <div className="text-slate-100 font-semibold text-xs">
+                          Rahman Fayid PM <span className="text-slate-500 font-normal">· Command Console</span>
+                        </div>
+                        <p className="text-[11px] text-slate-400 mt-0.5">
+                          Run security tool demos, jump to sections, or inspect repositories.
+                        </p>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                        Ready
+                      </span>
                     </div>
 
-                    {entry.rawText && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          copyEntryText(entry)
-                        }}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity px-1.5 py-0.5 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer text-[10px] inline-flex items-center gap-1"
-                      >
-                        {copiedId === entry.id ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
-                        <span>{copiedId === entry.id ? 'Copied' : 'Copy'}</span>
-                      </button>
-                    )}
+                    {/* Grouped Launchers */}
+                    {(['Demos', 'Navigate', 'Inspect'] as const).map((group) => {
+                      const items = COMMAND_CATALOG.filter((c) => c.group === group).slice(0, 4)
+                      return (
+                        <div key={group} className="space-y-1.5">
+                          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block">
+                            {group}
+                          </span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {items.map((item) => {
+                              const Icon = item.icon
+                              return (
+                                <button
+                                  key={item.cmd}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    execRef.current(item.cmd)
+                                  }}
+                                  className="p-2.5 rounded-xl border border-slate-800/90 bg-slate-900/55 hover:border-blue-500/45 hover:bg-slate-900 text-left transition-all cursor-pointer flex items-center gap-3 group"
+                                >
+                                  <div className="p-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-sky-400 group-hover:text-blue-400 shrink-0">
+                                    <Icon size={13} />
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-[11px] font-semibold text-slate-100 group-hover:text-sky-300 truncate">
+                                      {item.label}
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 truncate">
+                                      $ {item.cmd}
+                                    </div>
+                                  </div>
+                                </button>
+                              )
+                            })}
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
+                ) : (
+                  /* Command Execution Stream */
+                  entries.map((entry) => (
+                    <div key={entry.id} className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 group">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-emerald-400 font-bold">fayid@shell</span>
+                          <span className="text-slate-600">:</span>
+                          <span className="text-sky-400">~</span>
+                          <span className="text-slate-500">$</span>
+                          <span className="text-slate-100 font-semibold">{entry.command}</span>
+                        </div>
 
-                  <div className="pl-3 border-l-2 border-slate-800 py-0.5">{entry.output}</div>
-                </div>
-              ))}
-            </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] text-slate-600">{entry.timestamp}</span>
+                          {entry.rawText && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                copyEntryText(entry)
+                              }}
+                              className="opacity-0 group-hover:opacity-100 transition-opacity px-1.5 py-0.5 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800 cursor-pointer text-[10px] inline-flex items-center gap-1"
+                            >
+                              {copiedId === entry.id ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                              <span>{copiedId === entry.id ? 'Copied' : 'Copy'}</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
 
-            {/* Quick Bar */}
-            <div className="px-4 py-2 border-t border-slate-800/80 bg-slate-900/70 flex items-center gap-1.5 overflow-x-auto select-none no-scrollbar">
-              <span className="text-[10px] font-mono text-slate-500 uppercase shrink-0 mr-1">Quick:</span>
-              {QUICK_COMMANDS.map((cmd) => (
-                <button
-                  key={cmd}
-                  type="button"
-                  onClick={() => executeCommand(cmd)}
-                  className="px-2 py-0.5 rounded text-[11px] font-mono text-slate-300 border border-slate-800 bg-slate-950/50 hover:border-sky-500/50 hover:text-sky-300 transition-colors shrink-0 cursor-pointer"
-                >
-                  {cmd}
-                </button>
-              ))}
-            </div>
-
-            {/* Clean Input Prompt (Zero default focus ring) */}
-            <div className="px-4 py-3 border-t border-slate-800 bg-slate-950/90 flex items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 font-mono text-xs shrink-0 select-none">
-                <span className="text-emerald-400 font-bold">fayid@shell</span>
-                <span className="text-slate-500">:</span>
-                <span className="text-sky-400">~</span>
-                <span className="text-slate-500">$</span>
+                      <div className="pl-3 border-l-2 border-slate-800 py-0.5">{entry.output}</div>
+                    </div>
+                  ))
+                )}
               </div>
 
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputVal}
-                onChange={(e) => setInputVal(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="try 'open aeroguard', 'goto experience', or 'help'..."
-                className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs text-slate-100 placeholder:text-slate-500"
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-              />
+              {/* Minimal Keyboard Footer */}
+              <div className="px-4 py-2 border-t border-slate-800/90 bg-slate-900/75 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-500 select-none shrink-0">
+                <div className="flex items-center gap-3">
+                  <span>
+                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Tab</kbd>{' '}
+                    complete
+                  </span>
+                  <span>
+                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">↑↓</kbd>{' '}
+                    navigate
+                  </span>
+                  <span>
+                    <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Esc</kbd>{' '}
+                    close
+                  </span>
+                </div>
 
-              <button
-                type="button"
-                onClick={() => executeCommand(inputVal)}
-                className="p-1 rounded text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
-                aria-label="Execute command"
-              >
-                <CornerDownLeft size={13} />
-              </button>
-            </div>
-          </motion.div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => execRef.current('help')}
+                    className="text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
+                  >
+                    help
+                  </button>
+                  <span>·</span>
+                  <button
+                    type="button"
+                    onClick={() => execRef.current('cv')}
+                    className="text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
+                  >
+                    open cv
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </>
