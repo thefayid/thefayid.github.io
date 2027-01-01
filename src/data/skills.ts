@@ -32,8 +32,8 @@ export const skillCategories: SkillCategory[] = [
         name: 'SOC & Threat Detection',
         categoryId: 'security',
         context:
-          'Writing SIEM correlation rules, triage playbooks, and Sigma/YARA signatures to surface brute-force, credential stuffing, and DNS tunnelling.',
-        applications: ['Correlation rules', 'APT response', 'Sigma & YARA'],
+          'Writing SIEM correlation rules, triage playbooks, and Sigma signatures to surface brute-force, credential stuffing, and DNS tunnelling.',
+        applications: ['Correlation rules', 'APT response', 'Sigma rules'],
         relatedSkillIds: ['elasticsearch', 'security-onion', 'wazuh', 'wireshark'],
       },
       {
@@ -179,17 +179,17 @@ export const skillCategories: SkillCategory[] = [
     id: 'development',
     name: 'Programming & Scripting',
     index: '04',
-    tagline: 'Security engineering across Python, TypeScript, SQL, C & Java',
+    tagline: 'Scripting & systems development across Python, TypeScript, SQL, C & Java',
     accentColor: '#8B5CF6',
     icon: 'Code2',
     skills: [
       {
         id: 'python',
-        name: 'Python (Scapy, Flask, Scikit-Learn)',
+        name: 'Python Scripting',
         categoryId: 'development',
         context:
-          'Core language powering AeroGuard WIDS/WIPS, PhoenixSec SAST taint checks, NetDeceive honeypot APIs, and NEO voice automation.',
-        applications: ['Packet engines', 'Flask APIs', 'ML anomaly detection'],
+          'Core scripting language used for security automation utilities, packet inspection tooling, and task automation.',
+        applications: ['Security scripts', 'Automation utilities', 'API integration'],
         relatedSkillIds: ['wireless-security', 'docker', 'typescript'],
       },
       {
@@ -221,11 +221,11 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         id: 'git',
-        name: 'Git & Automated PR Workflows',
+        name: 'Git',
         categoryId: 'development',
         context:
-          'Distributed version control, branch isolation, and automated Pull Request remediation pipelines.',
-        applications: ['Version control', 'PR automation', 'Release tagging'],
+          'Distributed version control, branching workflows, and repository management.',
+        applications: ['Version control', 'Branching', 'Code collaboration'],
         relatedSkillIds: ['docker', 'typescript', 'python'],
       },
     ],
@@ -234,7 +234,7 @@ export const skillCategories: SkillCategory[] = [
     id: 'tools',
     name: 'SOC & Security Tools',
     index: '05',
-    tagline: 'SIEM dashboards, deception feeds, YARA/Sigma rules & pentest suites',
+    tagline: 'SIEM dashboards, correlation rules & pentest suites',
     accentColor: '#F59E0B',
     icon: 'Wrench',
     skills: [
@@ -254,15 +254,15 @@ export const skillCategories: SkillCategory[] = [
         context:
           'Network security monitoring, host intrusion alerts, and unified Blue Team telemetry correlation across simulated APT stages.',
         applications: ['NSM telemetry', 'HIDS alerting', 'APT triage'],
-        relatedSkillIds: ['elasticsearch', 'misp-sigma-yara', 'threat-detection'],
+        relatedSkillIds: ['elasticsearch', 'sigma', 'threat-detection'],
       },
       {
-        id: 'misp-sigma-yara',
-        name: 'MISP, Sigma & YARA',
+        id: 'sigma',
+        name: 'Sigma Rules',
         categoryId: 'tools',
         context:
-          'Threat intelligence indicator sharing (MISP), vendor-agnostic SIEM rules (Sigma), and malware pattern matching (YARA).',
-        applications: ['IOC correlation', 'Sigma rules', 'YARA signatures'],
+          'Vendor-agnostic SIEM detection rules for surfacing anomalous log events and brute-force attempts.',
+        applications: ['Detection rules', 'Log correlation', 'SIEM alerts'],
         relatedSkillIds: ['security-onion', 'elasticsearch', 'threat-detection'],
       },
       {

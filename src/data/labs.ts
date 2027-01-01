@@ -170,7 +170,7 @@ export const securityLabsData: SecurityLabItem[] = [
     skillsLearned: [
       'SIEM correlation rule authoring',
       'KQL (Kibana Query Language)',
-      'Sigma & YARA rule matching',
+      'Sigma rule matching',
       'Alert triage & escalation',
     ],
     technologies: ['ELK Stack', 'Security Onion', 'Wazuh', 'Sigma'],

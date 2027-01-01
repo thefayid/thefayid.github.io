@@ -99,7 +99,7 @@ export const aboutBio = {
   platforms: ['Hack The Box', 'TryHackMe'],
   passions: ['SOC Operations', 'Wireless Defense', 'DevSecOps', 'Python & TypeScript'],
   coreAreas: [
-    { label: 'SOC & Threat Detection', desc: 'ELK Stack, Security Onion, Wazuh, Sigma & YARA rules' },
+    { label: 'SOC & Threat Detection', desc: 'ELK Stack, Security Onion, Wazuh & Sigma rules' },
     { label: 'Wireless Defense (WIDS/WIPS)', desc: 'Scapy 802.11 inspection & Isolation Forest RSSI profiling' },
     { label: 'DevSecOps & AppSec', desc: 'Taint propagation, LSP scanning & automated PR remediation' },
     { label: 'Deception & Honeypots', desc: 'Scanner tarpitting & MITRE ATT&CK event standardization' },
