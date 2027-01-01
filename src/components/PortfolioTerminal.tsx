@@ -43,6 +43,7 @@ const COMMAND_CATALOG: CommandAction[] = [
   { cmd: 'open phoenixsec', label: 'PhoenixSec Dossier', description: 'Open DevSecOps pipeline case study', group: 'Navigation' },
   { cmd: 'open netdeceive', label: 'NetDeceive Dossier', description: 'Open adaptive honeypot case study', group: 'Navigation' },
   { cmd: 'goto experience', label: 'Experience', description: 'Jump to SOC & Kerala Police internships', group: 'Navigation' },
+  { cmd: 'goto tracks', label: 'Networking & SOC', description: 'Jump to Networking & SOC folder archive', group: 'Navigation' },
   { cmd: 'goto projects', label: 'Projects', description: 'Jump to selected security systems', group: 'Navigation' },
   { cmd: 'goto labs', label: 'Labs & Writeups', description: 'Jump to TryHackMe & HTB writeups', group: 'Navigation' },
   { cmd: 'goto contact', label: 'Contact', description: 'Jump to direct message & email composer', group: 'Navigation' },
@@ -70,7 +71,7 @@ export function PortfolioTerminal() {
   const { theme, toggle } = useThemeContext()
   const inputRef = useRef<HTMLInputElement>(null)
   const terminalBodyRef = useRef<HTMLDivElement>(null)
-  const execRef = useRef<(cmd: string) => void>(() => {})
+  const execRef = useRef<(cmd: string) => void>(() => { })
 
   // Hide dock pill if another modal overlay locked scroll
   const [isModalActive, setIsModalActive] = useState(false)
@@ -203,7 +204,7 @@ export function PortfolioTerminal() {
         }
 
         case 'goto': {
-          const valid = ['home', 'experience', 'projects', 'skills', 'labs', 'about', 'contact']
+          const valid = ['home', 'experience', 'tracks', 'projects', 'skills', 'labs', 'about', 'contact']
           if (!arg || !valid.includes(arg)) {
             rawText = `Usage: goto <section> (${valid.join(', ')})`
             outputNode = (
@@ -737,11 +738,10 @@ export function PortfolioTerminal() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.985 }}
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-              className={`relative z-10 flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-strong)] overflow-hidden ${
-                isMaximized
-                  ? 'w-full h-full max-w-4xl max-h-[88vh]'
-                  : 'w-full max-w-[660px] h-[500px] max-h-[84vh]'
-              }`}
+              className={`relative z-10 flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-strong)] overflow-hidden ${isMaximized
+                ? 'w-full h-full max-w-4xl max-h-[88vh]'
+                : 'w-full max-w-[660px] h-[500px] max-h-[84vh]'
+                }`}
               style={{
                 background: 'var(--bg-card)',
                 color: 'var(--text-primary)',
@@ -770,7 +770,7 @@ export function PortfolioTerminal() {
                   }}
                   onKeyDown={handleKeyDown}
                   placeholder="Run command or jump to section (e.g. aeroguard, open phoenixsec, cv)..."
-                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px] placeholder:text-[var(--text-tertiary)]"
+                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px]"
                   style={{ color: 'var(--text-primary)' }}
                   autoComplete="off"
                   autoCapitalize="none"
@@ -902,11 +902,11 @@ export function PortfolioTerminal() {
                                 className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group hover:bg-[var(--bg-elevated)]"
                                 style={{ background: 'var(--bg-card)' }}
                               >
-                                <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 min-w-0">
+                                <div className="flex items-baseline gap-3 min-w-0">
                                   <span className="font-mono text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors shrink-0">
                                     {item.cmd}
                                   </span>
-                                  <span className="text-[11px] sm:text-xs text-[var(--text-tertiary)] truncate">
+                                  <span className="text-xs text-[var(--text-tertiary)] truncate">
                                     {item.description}
                                   </span>
                                 </div>

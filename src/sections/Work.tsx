@@ -142,7 +142,7 @@ export function Work() {
           <Reveal className="section-header-spacing flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <motion.div variants={fadeUp}>
-                <SectionLabel className="mb-2">02 // Selected Projects</SectionLabel>
+                <SectionLabel className="mb-2">03 // Selected Projects</SectionLabel>
               </motion.div>
               <motion.h2
                 variants={fadeUp}

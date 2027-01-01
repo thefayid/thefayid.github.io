@@ -20,7 +20,7 @@ export function About() {
             whileInView="show"
             viewport={{ once: true }}
           >
-            <SectionLabel className="mb-2">05 // Background &amp; Focus</SectionLabel>
+            <SectionLabel className="mb-2">06 // Background &amp; Focus</SectionLabel>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
               About Me
             </h2>

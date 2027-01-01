@@ -37,7 +37,7 @@ export function Skills() {
             viewport={{ once: true }}
             className="max-w-2xl"
           >
-            <SectionLabel className="mb-2">03 // Technical Stack</SectionLabel>
+            <SectionLabel className="mb-2">04 // Technical Stack</SectionLabel>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
               Skills &amp; Tooling
             </h2>

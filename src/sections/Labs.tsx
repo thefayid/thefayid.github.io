@@ -52,7 +52,7 @@ export function Labs() {
             viewport={{ once: true }}
             className="max-w-2xl"
           >
-            <SectionLabel className="mb-2">04 // Practical Security &amp; Writeups</SectionLabel>
+            <SectionLabel className="mb-2">05 // Practical Security &amp; Writeups</SectionLabel>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
               Cybersecurity Labs
             </h2>
