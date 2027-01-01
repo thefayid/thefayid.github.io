@@ -12,6 +12,7 @@ import {
   Copy,
   Check,
   FolderPlus,
+  Image as ImageIcon,
 } from 'lucide-react'
 import { trackColumns, getAllTrackItems, type TrackItem, type TrackKey } from '@data/tracks'
 import { SectionLabel } from '@components/ui'
@@ -222,6 +223,7 @@ export function PracticeTracks() {
     'soc:siem-dashboards': true,
   })
   const [activeItem, setActiveItem] = useState<TrackItem | null>(null)
+  const [activeImageIdx, setActiveImageIdx] = useState(0)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const toggleFolder = (trackKey: TrackKey, folderId: string) => {
@@ -426,7 +428,10 @@ export function PracticeTracks() {
                                         <button
                                           key={item.id}
                                           type="button"
-                                          onClick={() => setActiveItem(item)}
+                                          onClick={() => {
+                                            setActiveImageIdx(0)
+                                            setActiveItem(item)
+                                          }}
                                           className="w-full px-3 py-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group/item"
                                           style={{ background: 'var(--bg-elevated)' }}
                                         >
@@ -439,10 +444,18 @@ export function PracticeTracks() {
                                               {item.summary}
                                             </p>
                                           </div>
-                                          <ArrowUpRight
-                                            size={12}
-                                            className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)] shrink-0"
-                                          />
+                                          <div className="flex items-center gap-2 shrink-0">
+                                            {item.images && item.images.length > 0 && (
+                                              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-tertiary)]">
+                                                <ImageIcon size={11} className="text-[var(--accent)]" />
+                                                <span>{item.images.length}</span>
+                                              </span>
+                                            )}
+                                            <ArrowUpRight
+                                              size={12}
+                                              className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)]"
+                                            />
+                                          </div>
                                         </button>
                                       ))
                                     ) : (
@@ -573,8 +586,63 @@ export function PracticeTracks() {
               </div>
 
               {/* Modal Body */}
-              <div className="p-4 sm:p-6 overflow-y-auto flex-1 select-text">
+              <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 select-text">
+                {/* Concise Markdown Writeup */}
                 <MarkdownViewer content={activeItem.content} />
+
+                {/* Screenshot Gallery (when screenshots are attached) */}
+                {activeItem.images && activeItem.images.length > 0 && (
+                  <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
+                    <div
+                      className="rounded-xl border border-[var(--border)] overflow-hidden"
+                      style={{ background: 'var(--bg-elevated)' }}
+                    >
+                      <img
+                        src={activeItem.images[activeImageIdx]?.src || activeItem.images[0]?.src}
+                        alt={
+                          activeItem.images[activeImageIdx]?.caption ||
+                          `${activeItem.title} screenshot`
+                        }
+                        className="w-full aspect-video object-contain"
+                        loading="lazy"
+                      />
+                      {activeItem.images[activeImageIdx]?.caption && (
+                        <div className="px-3 py-2 border-t border-[var(--border-subtle)] font-mono text-[10.5px] text-[var(--text-secondary)]">
+                          {activeItem.images[activeImageIdx]?.caption}
+                        </div>
+                      )}
+                    </div>
+
+                    {activeItem.images.length > 1 && (
+                      <div className="grid grid-cols-3 gap-2">
+                        {activeItem.images.map((img, idx) => {
+                          const isSelected = idx === activeImageIdx
+                          return (
+                            <button
+                              key={img.src}
+                              type="button"
+                              onClick={() => setActiveImageIdx(idx)}
+                              className={`rounded-lg border overflow-hidden cursor-pointer transition-all ${
+                                isSelected
+                                  ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+                                  : 'border-[var(--border)] opacity-75 hover:opacity-100'
+                              }`}
+                              style={{ background: 'var(--bg-elevated)' }}
+                              aria-label={img.caption || `View screenshot ${idx + 1}`}
+                            >
+                              <img
+                                src={img.src}
+                                alt={img.caption || `Thumbnail ${idx + 1}`}
+                                className="w-full aspect-video object-cover"
+                                loading="lazy"
+                              />
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Modal Footer */}

@@ -1,5 +1,10 @@
 export type TrackKey = 'networking' | 'soc'
 
+export interface TrackImage {
+  src: string
+  caption?: string
+}
+
 export interface TrackItem {
   id: string
   track: TrackKey
@@ -8,6 +13,7 @@ export interface TrackItem {
   summary: string
   tags: string[]
   date?: string
+  images?: TrackImage[]
   content: string
   externalUrl?: string
   filePath?: string
@@ -126,6 +132,7 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
   let tags: string[] = []
   let date: string | undefined
   let externalUrl: string | undefined
+  let images: TrackImage[] = []
 
   const bodyLines: string[] = []
 
@@ -138,7 +145,7 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
       continue
     }
 
-    const metaComment = trimmed.match(/^<!--\s*(tags|date|url)\s*:\s*(.+?)\s*-->$/i)
+    const metaComment = trimmed.match(/^<!--\s*(tags|date|url|images)\s*:\s*(.+?)\s*-->$/i)
     if (metaComment) {
       const key = metaComment[1]?.toLowerCase()
       const value = metaComment[2]?.trim()
@@ -148,6 +155,17 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
         date = value
       } else if (key === 'url' && value) {
         externalUrl = value
+      } else if (key === 'images' && value) {
+        images = value
+          .split(',')
+          .map((entry) => {
+            const [rawSrc, rawCaption] = entry.split('|').map((s) => s.trim())
+            if (!rawSrc) return null
+            const img: TrackImage = { src: rawSrc }
+            if (rawCaption) img.caption = rawCaption
+            return img
+          })
+          .filter((img): img is TrackImage => img !== null)
       }
       continue
     }
@@ -181,6 +199,7 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
 
   if (date) item.date = date
   if (externalUrl) item.externalUrl = externalUrl
+  if (images.length > 0) item.images = images
 
   return item
 }

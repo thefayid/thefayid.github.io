@@ -58,11 +58,39 @@ const COMMAND_CATALOG: CommandAction[] = [
   { cmd: 'help', label: 'Command Reference', description: 'Display full list of supported commands', group: 'Directory' },
 ]
 
+const KNOWN_COMMANDS = new Set([
+  'help',
+  'goto',
+  'open',
+  'theme',
+  'aeroguard',
+  'netdeceive',
+  'about',
+  'projects',
+  'skills',
+  'experience',
+  'labs',
+  'certs',
+  'credentials',
+  'contact',
+  'resume',
+  'cv',
+  'github',
+  'linkedin',
+  'whoami',
+  'ls',
+  'clear',
+  'exit',
+  'quit',
+])
+
 export function PortfolioTerminal() {
   const [isOpen, setIsOpen] = useState(false)
   const [isMaximized, setIsMaximized] = useState(false)
   const [inputVal, setInputVal] = useState('')
   const [historyIndex, setHistoryIndex] = useState<number>(-1)
+  const [isBrowsingHistory, setIsBrowsingHistory] = useState(false)
+  const [hasNavigatedSuggestions, setHasNavigatedSuggestions] = useState(false)
   const [commandHistory, setCommandHistory] = useState<string[]>([])
   const [entries, setEntries] = useState<CommandEntry[]>([])
   const [copiedId, setCopiedId] = useState<string | null>(null)
@@ -71,7 +99,7 @@ export function PortfolioTerminal() {
   const { theme, toggle } = useThemeContext()
   const inputRef = useRef<HTMLInputElement>(null)
   const terminalBodyRef = useRef<HTMLDivElement>(null)
-  const execRef = useRef<(cmd: string) => void>(() => { })
+  const execRef = useRef<(cmd: string) => void>(() => {})
 
   // Hide dock pill if another modal overlay locked scroll
   const [isModalActive, setIsModalActive] = useState(false)
@@ -94,10 +122,10 @@ export function PortfolioTerminal() {
   }, [])
 
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom()
-      setTimeout(() => inputRef.current?.focus(), 80)
-    }
+    if (!isOpen) return
+    scrollToBottom()
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 80)
+    return () => window.clearTimeout(timer)
   }, [isOpen, entries, scrollToBottom])
 
   // Global hotkeys (` or Ctrl/Cmd+K) + custom header event
@@ -119,22 +147,25 @@ export function PortfolioTerminal() {
         e.preventDefault()
         setIsOpen((prev) => !prev)
       } else if (e.key === 'Escape' && isOpen) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
         setIsOpen(false)
       }
     }
 
     const handleCustomToggle = () => setIsOpen((prev) => !prev)
 
-    window.addEventListener('keydown', handleGlobalKey)
+    window.addEventListener('keydown', handleGlobalKey, true)
     window.addEventListener('toggle-portfolio-terminal', handleCustomToggle)
     return () => {
-      window.removeEventListener('keydown', handleGlobalKey)
+      window.removeEventListener('keydown', handleGlobalKey, true)
       window.removeEventListener('toggle-portfolio-terminal', handleCustomToggle)
     }
   }, [isOpen])
 
   // Live filtered command suggestions while typing
   const filteredSuggestions = useMemo(() => {
+    if (isBrowsingHistory) return []
     const q = inputVal.trim().toLowerCase()
     if (!q) return []
     return COMMAND_CATALOG.filter(
@@ -142,8 +173,16 @@ export function PortfolioTerminal() {
         item.cmd.toLowerCase().includes(q) ||
         item.label.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q)
-    ).slice(0, 5)
-  }, [inputVal])
+    )
+      .sort((a, b) => {
+        const aCmd = a.cmd.toLowerCase()
+        const bCmd = b.cmd.toLowerCase()
+        const aScore = aCmd.startsWith(q) ? 0 : aCmd.includes(q) ? 1 : 2
+        const bScore = bCmd.startsWith(q) ? 0 : bCmd.includes(q) ? 1 : 2
+        return aScore - bScore
+      })
+      .slice(0, 5)
+  }, [inputVal, isBrowsingHistory])
 
   const executeCommand = useCallback(
     (cmdRaw: string) => {
@@ -158,6 +197,8 @@ export function PortfolioTerminal() {
 
       setCommandHistory((prev) => [...prev, trimmed])
       setHistoryIndex(-1)
+      setIsBrowsingHistory(false)
+      setHasNavigatedSuggestions(false)
       setInputVal('')
       setSelectedSuggestionIdx(0)
 
@@ -217,7 +258,7 @@ export function PortfolioTerminal() {
             setTimeout(() => {
               const el = document.getElementById(arg)
               if (el) {
-                const top = arg === 'home' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 90)
+                const top = arg === 'home' ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90)
                 window.scrollTo({ top, behavior: 'smooth' })
               }
             }, 140)
@@ -251,7 +292,13 @@ export function PortfolioTerminal() {
           } else {
             setIsOpen(false)
             setTimeout(() => {
-              window.location.hash = `project/${match.slug}`
+              const newUrl = `${window.location.pathname}?project=${match.slug}`
+              try {
+                window.history.pushState({ project: match.slug }, '', newUrl)
+                window.dispatchEvent(new PopStateEvent('popstate'))
+              } catch {
+                window.location.hash = `project/${match.slug}`
+              }
             }, 120)
             rawText = `Opening dossier: ${match.name}`
             outputNode = (
@@ -529,7 +576,7 @@ export function PortfolioTerminal() {
 
         case 'resume':
         case 'cv': {
-          window.open(siteConfig.resumeUrl, '_blank')
+          window.open(siteConfig.resumeUrl, '_blank', 'noopener,noreferrer')
           rawText = `Opening ${siteConfig.resumeUrl}`
           outputNode = (
             <div className="text-xs font-mono text-[var(--accent)]">
@@ -540,7 +587,7 @@ export function PortfolioTerminal() {
         }
 
         case 'github': {
-          window.open('https://github.com/thefayid', '_blank')
+          window.open('https://github.com/thefayid', '_blank', 'noopener,noreferrer')
           rawText = 'https://github.com/thefayid'
           outputNode = (
             <div className="text-xs font-mono text-[var(--accent)]">Opening github.com/thefayid...</div>
@@ -549,7 +596,7 @@ export function PortfolioTerminal() {
         }
 
         case 'linkedin': {
-          window.open('https://www.linkedin.com/in/rahmanfayid/', '_blank')
+          window.open('https://www.linkedin.com/in/rahmanfayid/', '_blank', 'noopener,noreferrer')
           rawText = 'https://www.linkedin.com/in/rahmanfayid/'
           outputNode = (
             <div className="text-xs font-mono text-[var(--accent)]">
@@ -576,10 +623,10 @@ export function PortfolioTerminal() {
         }
 
         case 'ls': {
-          rawText = 'experience/ projects/ skills/ labs/ about.md Rahman_Fayid_PM_CV.pdf'
+          rawText = 'experience/ tracks/ projects/ skills/ labs/ about.md contact/ Rahman_Fayid_PM_CV.pdf'
           outputNode = (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
-              {['experience', 'projects', 'skills', 'labs', 'about', 'contact'].map((sec) => (
+              {['experience', 'tracks', 'projects', 'skills', 'labs', 'about', 'contact'].map((sec) => (
                 <button
                   key={sec}
                   type="button"
@@ -634,7 +681,12 @@ export function PortfolioTerminal() {
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
-      if (filteredSuggestions.length > 0 && !COMMAND_CATALOG.some((c) => c.cmd === inputVal.trim().toLowerCase())) {
+      const trimmedLower = inputVal.trim().toLowerCase()
+      const firstWord = trimmedLower.split(/\s+/)[0] || ''
+      const shouldRunSuggestion =
+        filteredSuggestions.length > 0 &&
+        (hasNavigatedSuggestions || !KNOWN_COMMANDS.has(firstWord))
+      if (shouldRunSuggestion) {
         const chosen = filteredSuggestions[selectedSuggestionIdx]
         if (chosen) {
           executeCommand(chosen.cmd)
@@ -644,17 +696,21 @@ export function PortfolioTerminal() {
       executeCommand(inputVal)
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      if (filteredSuggestions.length > 0) {
+      if (filteredSuggestions.length > 0 && !isBrowsingHistory) {
+        setHasNavigatedSuggestions(true)
         setSelectedSuggestionIdx((prev) => Math.max(0, prev - 1))
         return
       }
       if (commandHistory.length === 0) return
       const nextIndex = historyIndex === -1 ? commandHistory.length - 1 : Math.max(0, historyIndex - 1)
+      setIsBrowsingHistory(true)
+      setHasNavigatedSuggestions(false)
       setHistoryIndex(nextIndex)
       setInputVal(commandHistory[nextIndex] || '')
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
-      if (filteredSuggestions.length > 0) {
+      if (filteredSuggestions.length > 0 && !isBrowsingHistory) {
+        setHasNavigatedSuggestions(true)
         setSelectedSuggestionIdx((prev) => Math.min(filteredSuggestions.length - 1, prev + 1))
         return
       }
@@ -662,8 +718,10 @@ export function PortfolioTerminal() {
       const nextIndex = historyIndex + 1
       if (nextIndex >= commandHistory.length) {
         setHistoryIndex(-1)
+        setIsBrowsingHistory(false)
         setInputVal('')
       } else {
+        setIsBrowsingHistory(true)
         setHistoryIndex(nextIndex)
         setInputVal(commandHistory[nextIndex] || '')
       }
@@ -671,6 +729,7 @@ export function PortfolioTerminal() {
       e.preventDefault()
       const first = filteredSuggestions[selectedSuggestionIdx] || filteredSuggestions[0]
       if (first) {
+        setHasNavigatedSuggestions(false)
         setInputVal(first.cmd)
       }
     }
@@ -678,9 +737,13 @@ export function PortfolioTerminal() {
 
   const copyEntryText = (entry: CommandEntry) => {
     if (!entry.rawText) return
-    navigator.clipboard.writeText(entry.rawText)
-    setCopiedId(entry.id)
-    setTimeout(() => setCopiedId(null), 2000)
+    navigator.clipboard.writeText(entry.rawText).then(
+      () => {
+        setCopiedId(entry.id)
+        setTimeout(() => setCopiedId(null), 2000)
+      },
+      () => {}
+    )
   }
 
   return (
@@ -738,16 +801,18 @@ export function PortfolioTerminal() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.985 }}
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-              className={`relative z-10 flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-strong)] overflow-hidden ${isMaximized
-                ? 'w-full h-full max-w-4xl max-h-[88vh]'
-                : 'w-full max-w-[660px] h-[500px] max-h-[84vh]'
-                }`}
+              className={`relative z-10 flex flex-col rounded-[var(--radius-xl)] border border-[var(--border-strong)] overflow-hidden ${
+                isMaximized
+                  ? 'w-full h-full max-w-4xl max-h-[88vh]'
+                  : 'w-full max-w-[660px] h-[500px] max-h-[84vh]'
+              }`}
               style={{
                 background: 'var(--bg-card)',
                 color: 'var(--text-primary)',
                 boxShadow: 'var(--shadow-lg)',
               }}
               role="dialog"
+              aria-modal="true"
               aria-label="Interactive Portfolio Shell"
             >
               {/* Prompt Header matching Header.tsx aesthetic */}
@@ -766,11 +831,14 @@ export function PortfolioTerminal() {
                   value={inputVal}
                   onChange={(e) => {
                     setInputVal(e.target.value)
+                    setIsBrowsingHistory(false)
+                    setHasNavigatedSuggestions(false)
+                    setHistoryIndex(-1)
                     setSelectedSuggestionIdx(0)
                   }}
                   onKeyDown={handleKeyDown}
                   placeholder="Run command or jump to section (e.g. aeroguard, open phoenixsec, cv)..."
-                  className="flex-1 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px]"
+                  className="flex-1 min-w-0 bg-transparent border-0 outline-none focus:outline-none focus:ring-0 font-mono text-xs sm:text-[13px] placeholder:text-[var(--text-tertiary)]"
                   style={{ color: 'var(--text-primary)' }}
                   autoComplete="off"
                   autoCapitalize="none"
@@ -902,11 +970,11 @@ export function PortfolioTerminal() {
                                 className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group hover:bg-[var(--bg-elevated)]"
                                 style={{ background: 'var(--bg-card)' }}
                               >
-                                <div className="flex items-baseline gap-3 min-w-0">
+                                <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 min-w-0">
                                   <span className="font-mono text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors shrink-0">
                                     {item.cmd}
                                   </span>
-                                  <span className="text-xs text-[var(--text-tertiary)] truncate">
+                                  <span className="text-[11px] sm:text-xs text-[var(--text-tertiary)] truncate">
                                     {item.description}
                                   </span>
                                 </div>
