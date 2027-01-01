@@ -8,7 +8,6 @@ export interface TrackImage {
 export interface TrackItem {
   id: string
   track: TrackKey
-  folderId: string
   title: string
   summary: string
   tags: string[]
@@ -19,86 +18,31 @@ export interface TrackItem {
   filePath?: string
 }
 
-export interface TrackFolder {
-  id: string
-  track: TrackKey
-  name: string
-  description: string
-  uploadPath: string
-}
-
 export interface TrackColumnMeta {
   key: TrackKey
   index: string
   title: string
   subtitle: string
-  folders: TrackFolder[]
 }
 
 export const trackColumns: readonly TrackColumnMeta[] = [
   {
     key: 'networking',
-    index: 'TRACK 01',
+    index: '01',
     title: 'Networking',
-    subtitle: 'Packet Tracer topologies, protocol exercises, and small networking utilities.',
-    folders: [
-      {
-        id: 'topologies',
-        track: 'networking',
-        name: 'Topologies & Packet Tracer',
-        description: 'VLANs, OSPF/RIP routing, NAT, and multi-subnet lab setups',
-        uploadPath: 'src/content/tracks/networking/topologies/',
-      },
-      {
-        id: 'mini-projects',
-        track: 'networking',
-        name: 'Networking Mini Projects',
-        description: 'Small packet tools, ARP/DNS utilities, and traffic analyzers',
-        uploadPath: 'src/content/tracks/networking/mini-projects/',
-      },
-      {
-        id: 'learning-notes',
-        track: 'networking',
-        name: 'Learning Notes & Cheat Sheets',
-        description: 'Subnetting practice, TCP/IP state breakdowns, and protocol notes',
-        uploadPath: 'src/content/tracks/networking/learning-notes/',
-      },
-    ],
+    subtitle: 'Packet Tracer labs, topologies & hands-on configurations.',
   },
   {
     key: 'soc',
-    index: 'TRACK 02',
-    title: 'SOC Operations',
-    subtitle: 'SIEM investigations, triage playbooks, detection logic, and Blue Team notes.',
-    folders: [
-      {
-        id: 'siem-dashboards',
-        track: 'soc',
-        name: 'SIEM & Log Analysis',
-        description: 'ELK, Security Onion, and Wazuh log queries & alert investigations',
-        uploadPath: 'src/content/tracks/soc/siem-dashboards/',
-      },
-      {
-        id: 'playbooks',
-        track: 'soc',
-        name: 'Triage & Incident Playbooks',
-        description: 'Alert handling steps, MITRE ATT&CK mappings, and IOC checks',
-        uploadPath: 'src/content/tracks/soc/playbooks/',
-      },
-      {
-        id: 'learning-notes',
-        track: 'soc',
-        name: 'SOC Learning Notes',
-        description: 'Windows Event IDs, Linux auth logs, and detection fundamentals',
-        uploadPath: 'src/content/tracks/soc/learning-notes/',
-      },
-    ],
+    index: '02',
+    title: 'SOC',
+    subtitle: 'Log investigations, alert triage & Blue Team exercises.',
   },
 ] as const
 
 /**
- * Optional manual items: add entries here OR drop `.md` files directly into
- * `src/content/tracks/<track>/<folder>/*.md` and push to GitHub.
+ * Optional manual items: add entries here OR drop `.md` files into
+ * `src/content/tracks/networking/` or `src/content/tracks/soc/` and push to GitHub.
  */
 const manualTrackItems: TrackItem[] = []
 
@@ -117,13 +61,12 @@ function formatFilenameTitle(filename: string): string {
 }
 
 function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
-  const match = path.match(/\/src\/content\/tracks\/(networking|soc)\/([^/]+)\/([^/]+)\.md$/i)
+  const match = path.match(/\/src\/content\/tracks\/(networking|soc)\/(?:.+\/)?([^/]+)\.md$/i)
   if (!match) return null
 
   const track = match[1]?.toLowerCase() as TrackKey | undefined
-  const folderId = match[2]?.toLowerCase()
-  const filename = match[3]
-  if (!track || !folderId || !filename) return null
+  const filename = match[2]
+  if (!track || !filename) return null
 
   const normalized = raw.replace(/\r\n/g, '\n').trim()
   const lines = normalized.split('\n')
@@ -157,7 +100,7 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
         externalUrl = value
       } else if (key === 'images' && value) {
         images = value
-          .split(',')
+          .split(/,\s*(?=\.?\/|https?:)/)
           .map((entry) => {
             const [rawSrc, rawCaption] = entry.split('|').map((s) => s.trim())
             if (!rawSrc) return null
@@ -178,7 +121,7 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
     bodyLines.find((l) => {
       const t = l.trim()
       return t.length > 0 && !t.startsWith('#') && !t.startsWith('```') && !t.startsWith('<!--')
-    }) || 'Click to open full writeup and technical notes.'
+    }) || 'Click to open notes and screenshots.'
 
   const cleanSummary = summaryLine
     .replace(/^[-*]\s+/, '')
@@ -187,9 +130,8 @@ function parseMarkdownTrackItem(path: string, raw: string): TrackItem | null {
     .slice(0, 140)
 
   const item: TrackItem = {
-    id: `${track}-${folderId}-${filename}`,
+    id: `${track}-${filename}`,
     track,
-    folderId,
     title,
     summary: cleanSummary,
     tags,

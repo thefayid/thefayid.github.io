@@ -1,7 +1,7 @@
 # Configure a Wireless Router & Client (Packet Tracer)
 <!-- date: Jan 2027 · Cisco NetAcad -->
 <!-- tags: Cisco Packet Tracer, DHCP, WPA2-PSK, Home WLAN, HTTP Verification -->
-<!-- images: ./tracks/networking/wireless-router-lab/office-pc-browser.jpg | Office PC verifying wired HTTP reachability to skillsforall.srv, ./tracks/networking/wireless-router-lab/laptop-wpa2.jpg | Laptop wireless adapter connecting to Home SSID over WPA2-PSK, ./tracks/networking/wireless-router-lab/smart-home-tv.jpg | Physical smart-home topology with cable modem, wireless router & client devices -->
+<!-- images: ./tracks/networking/wireless-router-lab/office-pc-browser.jpg | Office PC verifying wired HTTP reachability to skillsforall.srv, ./tracks/networking/wireless-router-lab/laptop-wpa2.jpg | Laptop wireless adapter connecting to Home SSID over WPA2-PSK, ./tracks/networking/wireless-router-lab/smart-home-tv.jpg | Physical smart-home topology with cable modem & wireless router -->
 
 Practical Packet Tracer lab from Module 2 (**Networking Basics**) of the **Cisco Networking Academy — Junior Cybersecurity Analyst** track (`Configure a Wireless Router and Client.pka`).
 

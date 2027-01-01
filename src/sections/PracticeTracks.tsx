@@ -3,15 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Network,
   Shield,
-  Folder,
-  FolderOpen,
-  ChevronDown,
   FileText,
   ArrowUpRight,
   X,
   Copy,
   Check,
-  FolderPlus,
   Image as ImageIcon,
 } from 'lucide-react'
 import { trackColumns, getAllTrackItems, type TrackItem, type TrackKey } from '@data/tracks'
@@ -158,7 +154,7 @@ function MarkdownViewer({ content }: { content: string }) {
   }, [content])
 
   return (
-    <div className="space-y-3.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+    <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
       {blocks.map((block, idx) => {
         if (block.type === 'heading') {
           const Tag = block.level === 1 ? 'h3' : block.level === 2 ? 'h4' : 'h5'
@@ -217,21 +213,10 @@ function MarkdownViewer({ content }: { content: string }) {
 export function PracticeTracks() {
   const allItems = useMemo(() => getAllTrackItems(), [])
 
-  // Expand the first folder in each column by default so menus are immediately discoverable
-  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({
-    'networking:topologies': true,
-    'soc:siem-dashboards': true,
-  })
   const [activeItem, setActiveItem] = useState<TrackItem | null>(null)
   const [activeImageIdx, setActiveImageIdx] = useState(0)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
-  const toggleFolder = (trackKey: TrackKey, folderId: string) => {
-    const key = `${trackKey}:${folderId}`
-    setOpenFolders((prev) => ({ ...prev, [key]: !prev[key] }))
-  }
-
-  // Lock body scroll & bind Escape when viewer modal is open
   useEffect(() => {
     if (!activeItem) {
       document.body.style.overflow = ''
@@ -255,16 +240,6 @@ export function PracticeTracks() {
     setTimeout(() => setCopiedId(null), 2000)
   }
 
-  const activeFolderMeta = useMemo(() => {
-    if (!activeItem) return null
-    const col = trackColumns.find((c) => c.key === activeItem.track)
-    const folder = col?.folders.find((f) => f.id === activeItem.folderId)
-    return {
-      trackTitle: col?.title ?? activeItem.track,
-      folderName: folder?.name ?? activeItem.folderId,
-    }
-  }, [activeItem])
-
   return (
     <>
       <section
@@ -274,7 +249,7 @@ export function PracticeTracks() {
       >
         <div className="container-site">
           {/* ── Section Header ── */}
-          <div className="section-header-spacing flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="section-header-spacing">
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -282,33 +257,16 @@ export function PracticeTracks() {
               viewport={{ once: true }}
               className="max-w-2xl"
             >
-              <SectionLabel className="mb-2">02 // Hands-On Tracks &amp; Study Folders</SectionLabel>
+              <SectionLabel className="mb-2">02 // Networking &amp; SOC Practice</SectionLabel>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
-                Networking &amp; SOC Workspace
+                Networking &amp; SOC Logs
               </h2>
-              <p className="type-body-sm text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
-                Organized folder menus for ongoing networking topologies, mini-projects, SIEM exercises, and learning notes.
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] font-mono text-[11px] text-[var(--text-secondary)] self-start md:self-auto"
-              style={{ background: 'var(--bg-card)' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-              <span>{trackColumns.reduce((acc, c) => acc + c.folders.length, 0)} Folders</span>
-              <span className="text-[var(--border-strong)]">·</span>
-              <span className="text-[var(--text-primary)] font-semibold">{allItems.length} Entries</span>
             </motion.div>
           </div>
 
-          {/* ── Two-Column Layout: Networking (Left) | SOC Operations (Right) ── */}
+          {/* ── Clean Two-Column Layout: Networking (Left) | SOC (Right) ── */}
           <motion.div
-            className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch"
             variants={staggerContainer(0.08)}
             initial="hidden"
             whileInView="show"
@@ -322,165 +280,83 @@ export function PracticeTracks() {
                 <motion.div
                   key={column.key}
                   variants={fadeUp}
-                  className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col justify-between"
+                  className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col"
                   style={{
                     background: 'var(--bg-card)',
                     boxShadow: 'var(--shadow-sm)',
                   }}
                 >
-                  <div>
-                    {/* Column Header */}
-                    <div className="flex items-start justify-between gap-3 pb-3.5 mb-3.5 border-b border-[var(--border-subtle)]">
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <div
-                          className="p-2 rounded-xl border border-[var(--border)] text-[var(--accent)] shrink-0 mt-0.5"
-                          style={{ background: 'var(--bg-elevated)' }}
-                        >
-                          <ColumnIcon size={16} />
-                        </div>
-                        <div className="min-w-0">
-                          <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--accent)] font-semibold block">
-                            // {column.index}
-                          </span>
-                          <h3 className="font-display font-bold text-base sm:text-lg text-[var(--text-primary)] leading-snug">
-                            {column.title}
-                          </h3>
-                          <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">
-                            {column.subtitle}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span
-                        className="font-mono text-[10.5px] px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--text-tertiary)] shrink-0"
+                  {/* Column Header */}
+                  <div className="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[var(--border-subtle)]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--accent)] shrink-0"
                         style={{ background: 'var(--bg-elevated)' }}
                       >
-                        {columnItems.length} {columnItems.length === 1 ? 'item' : 'items'}
-                      </span>
-                    </div>
-
-                    {/* Interactive Folder Menus */}
-                    <div className="space-y-2.5">
-                      {column.folders.map((folder) => {
-                        const folderKey = `${column.key}:${folder.id}`
-                        const isOpen = Boolean(openFolders[folderKey])
-                        const folderItems = columnItems.filter((item) => item.folderId === folder.id)
-
-                        return (
-                          <div
-                            key={folder.id}
-                            className="rounded-[var(--radius-lg)] border border-[var(--border)] overflow-hidden transition-colors duration-200 hover:border-[var(--border-strong)]"
-                            style={{ background: 'var(--bg-elevated)' }}
-                          >
-                            {/* Folder Menu Trigger */}
-                            <button
-                              type="button"
-                              onClick={() => toggleFolder(column.key, folder.id)}
-                              aria-expanded={isOpen}
-                              className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                {isOpen ? (
-                                  <FolderOpen size={15} className="text-[var(--accent)] shrink-0" />
-                                ) : (
-                                  <Folder size={15} className="text-[var(--text-secondary)] shrink-0" />
-                                )}
-                                <div className="min-w-0">
-                                  <div className="font-display font-semibold text-xs sm:text-[13px] text-[var(--text-primary)] truncate">
-                                    {folder.name}
-                                  </div>
-                                  <div className="text-[11px] text-[var(--text-tertiary)] truncate">
-                                    {folder.description}
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2 shrink-0">
-                                <span
-                                  className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--text-tertiary)]"
-                                  style={{ background: 'var(--bg-card)' }}
-                                >
-                                  {folderItems.length}
-                                </span>
-                                <ChevronDown
-                                  size={14}
-                                  className={`text-[var(--text-tertiary)] transition-transform duration-200 ${
-                                    isOpen ? 'rotate-180 text-[var(--accent)]' : ''
-                                  }`}
-                                />
-                              </div>
-                            </button>
-
-                            {/* Expanded Folder Contents */}
-                            <AnimatePresence initial={false}>
-                              {isOpen && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: 'auto', opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-                                  className="overflow-hidden border-t border-[var(--border-subtle)]"
-                                  style={{ background: 'var(--bg-card)' }}
-                                >
-                                  <div className="p-2.5 space-y-1.5">
-                                    {folderItems.length > 0 ? (
-                                      folderItems.map((item) => (
-                                        <button
-                                          key={item.id}
-                                          type="button"
-                                          onClick={() => {
-                                            setActiveImageIdx(0)
-                                            setActiveItem(item)
-                                          }}
-                                          className="w-full px-3 py-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group/item"
-                                          style={{ background: 'var(--bg-elevated)' }}
-                                        >
-                                          <div className="min-w-0">
-                                            <div className="flex items-center gap-1.5 font-display font-semibold text-xs text-[var(--text-primary)] group-hover/item:text-[var(--accent)] transition-colors">
-                                              <FileText size={12} className="text-[var(--accent)] shrink-0" />
-                                              <span className="truncate">{item.title}</span>
-                                            </div>
-                                            <p className="text-[11px] text-[var(--text-tertiary)] truncate mt-0.5">
-                                              {item.summary}
-                                            </p>
-                                          </div>
-                                          <div className="flex items-center gap-2 shrink-0">
-                                            {item.images && item.images.length > 0 && (
-                                              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-tertiary)]">
-                                                <ImageIcon size={11} className="text-[var(--accent)]" />
-                                                <span>{item.images.length}</span>
-                                              </span>
-                                            )}
-                                            <ArrowUpRight
-                                              size={12}
-                                              className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)]"
-                                            />
-                                          </div>
-                                        </button>
-                                      ))
-                                    ) : (
-                                      <div
-                                        className="px-3 py-2.5 rounded-[var(--radius-md)] border border-dashed border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                                        style={{ background: 'var(--bg-elevated)' }}
-                                      >
-                                        <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-                                          <FolderPlus size={13} className="text-[var(--accent)] shrink-0" />
-                                          <span>Empty folder — ready for upcoming uploads</span>
-                                        </div>
-                                        <code className="font-mono text-[10px] text-[var(--text-tertiary)] truncate">
-                                          {folder.uploadPath}
-                                        </code>
-                                      </div>
-                                    )}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        )
-                      })}
+                        <ColumnIcon size={15} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-bold text-base text-[var(--text-primary)] leading-snug">
+                          {column.title}
+                        </h3>
+                        <p className="text-xs text-[var(--text-tertiary)] truncate">
+                          {column.subtitle}
+                        </p>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Items List */}
+                  {columnItems.length > 0 ? (
+                    <div className="space-y-2.5">
+                      {columnItems.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveImageIdx(0)
+                            setActiveItem(item)
+                          }}
+                          className="w-full p-3 rounded-[var(--radius-lg)] border border-[var(--border)] hover:border-[var(--accent-border)] flex items-center justify-between gap-3 text-left transition-colors cursor-pointer group/item"
+                          style={{ background: 'var(--bg-elevated)' }}
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 font-display font-semibold text-xs sm:text-[13px] text-[var(--text-primary)] group-hover/item:text-[var(--accent)] transition-colors">
+                              <FileText size={13} className="text-[var(--accent)] shrink-0" />
+                              <span className="truncate">{item.title}</span>
+                            </div>
+                            <p className="text-[11.5px] text-[var(--text-secondary)] truncate mt-1">
+                              {item.summary}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            {item.images && item.images.length > 0 && (
+                              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--text-tertiary)]">
+                                <ImageIcon size={11} className="text-[var(--accent)]" />
+                                <span>{item.images.length}</span>
+                              </span>
+                            )}
+                            <ArrowUpRight
+                              size={13}
+                              className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)]"
+                            />
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      className="flex-1 min-h-[76px] px-4 py-5 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] flex items-center justify-center text-center"
+                      style={{ background: 'var(--bg-elevated)' }}
+                    >
+                      <span className="text-xs text-[var(--text-tertiary)]">
+                        {column.key === 'soc'
+                          ? 'SOC labs & triage writeups will be added here.'
+                          : 'Networking labs will be added here.'}
+                      </span>
+                    </div>
+                  )}
                 </motion.div>
               )
             })}
@@ -491,7 +367,7 @@ export function PracticeTracks() {
         </div>
       </section>
 
-      {/* ── Interactive Note / Lab Viewer Modal ── */}
+      {/* ── Interactive Note & Screenshot Modal ── */}
       <AnimatePresence>
         {activeItem && (
           <div className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6">
@@ -523,7 +399,7 @@ export function PracticeTracks() {
               <div className="px-4 sm:px-6 py-4 border-b border-[var(--border)] flex items-start justify-between gap-4 shrink-0">
                 <div className="min-w-0">
                   <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] font-semibold mb-1 truncate">
-                    // {activeFolderMeta?.trackTitle} / {activeFolderMeta?.folderName}
+                    // {activeItem.track === 'networking' ? 'Networking' : 'SOC'}
                   </div>
                   <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)] leading-snug">
                     {activeItem.title}
@@ -587,10 +463,8 @@ export function PracticeTracks() {
 
               {/* Modal Body */}
               <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 select-text">
-                {/* Concise Markdown Writeup */}
                 <MarkdownViewer content={activeItem.content} />
 
-                {/* Screenshot Gallery (when screenshots are attached) */}
                 {activeItem.images && activeItem.images.length > 0 && (
                   <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
                     <div
