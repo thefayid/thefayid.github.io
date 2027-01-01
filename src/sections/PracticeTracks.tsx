@@ -375,17 +375,17 @@ export function PracticeTracks() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: 0.14 }}
               onClick={() => setActiveItem(null)}
-              className="absolute inset-0 backdrop-blur-sm"
-              style={{ background: 'var(--overlay)' }}
+              className="absolute inset-0"
+              style={{ background: 'rgba(15, 23, 42, 0.55)' }}
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 14, scale: 0.985 }}
-              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
               role="dialog"
               aria-modal="true"
               aria-label={activeItem.title}
@@ -471,15 +471,19 @@ export function PracticeTracks() {
                       className="rounded-xl border border-[var(--border)] overflow-hidden"
                       style={{ background: 'var(--bg-elevated)' }}
                     >
-                      <img
-                        src={activeItem.images[activeImageIdx]?.src || activeItem.images[0]?.src}
-                        alt={
-                          activeItem.images[activeImageIdx]?.caption ||
-                          `${activeItem.title} screenshot`
-                        }
-                        className="w-full aspect-video object-contain"
-                        loading="lazy"
-                      />
+                      {activeItem.images.map((img, idx) => (
+                        <img
+                          key={img.src}
+                          src={img.src}
+                          alt={img.caption || `${activeItem.title} screenshot ${idx + 1}`}
+                          decoding="async"
+                          className={
+                            idx === activeImageIdx
+                              ? 'block w-full aspect-video object-contain'
+                              : 'hidden'
+                          }
+                        />
+                      ))}
                       {activeItem.images[activeImageIdx]?.caption && (
                         <div className="px-3 py-2 border-t border-[var(--border-subtle)] font-mono text-[10.5px] text-[var(--text-secondary)]">
                           {activeItem.images[activeImageIdx]?.caption}
@@ -496,10 +500,10 @@ export function PracticeTracks() {
                               key={img.src}
                               type="button"
                               onClick={() => setActiveImageIdx(idx)}
-                              className={`rounded-lg border overflow-hidden cursor-pointer transition-all ${
+                              className={`rounded-lg border overflow-hidden cursor-pointer transition-opacity ${
                                 isSelected
-                                  ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
-                                  : 'border-[var(--border)] opacity-75 hover:opacity-100'
+                                  ? 'border-[var(--accent)] ring-1 ring-[var(--accent)] opacity-100'
+                                  : 'border-[var(--border)] opacity-70 hover:opacity-100'
                               }`}
                               style={{ background: 'var(--bg-elevated)' }}
                               aria-label={img.caption || `View screenshot ${idx + 1}`}
@@ -507,8 +511,8 @@ export function PracticeTracks() {
                               <img
                                 src={img.src}
                                 alt={img.caption || `Thumbnail ${idx + 1}`}
+                                decoding="async"
                                 className="w-full aspect-video object-cover"
-                                loading="lazy"
                               />
                             </button>
                           )

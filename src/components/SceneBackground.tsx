@@ -56,14 +56,13 @@ export function SceneBackground() {
       {/* ── Layer 2: Perspective grid ───────────────────────────────── */}
       <GridLines isDark={isDark} />
 
-      {/* ── Layer 3: Film grain / noise ─────────────────────────────── */}
+      {/* ── Layer 3: Subtle Film Grain ─────────────────────────────── */}
       <div
         className="noise-texture"
         style={{
           position: 'absolute',
           inset: 0,
-          opacity: isDark ? 0.028 : 0.018,
-          mixBlendMode: 'overlay',
+          opacity: isDark ? 0.022 : 0.014,
           transition: 'opacity 400ms',
         }}
       />

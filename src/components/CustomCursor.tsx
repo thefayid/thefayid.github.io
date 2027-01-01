@@ -52,97 +52,123 @@ export function CustomCursor() {
 
     // Activate custom cursor class on html
     document.documentElement.classList.add('custom-cursor-active')
+    let activeMode: CursorMode = 'default'
+    let visibleFlag = false
 
-    // Animation Loop via requestAnimationFrame
-    const animate = () => {
-      if (dotRef.current && ringRef.current) {
-        // Dot follows with tight responsiveness (0.9 lerp)
-        dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.9
-        dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.9
-
-        // Trailing ring follows with luxurious inertia (0.18 lerp)
-        ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.18
-        ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.18
-
-        // Lerp scale
-        currentScale.current += (targetScale.current - currentScale.current) * 0.22
-
-        // Apply GPU-accelerated transforms
-        dotRef.current.style.transform = `translate3d(${dotPos.current.x}px, ${dotPos.current.y}px, 0) translate(-50%, -50%)`
-        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) translate(-50%, -50%) scale(${currentScale.current})`
+    const scheduleTick = () => {
+      if (!rafId.current) {
+        rafId.current = requestAnimationFrame(animate)
       }
-
-      rafId.current = requestAnimationFrame(animate)
     }
 
-    // Start RAF loop
-    rafId.current = requestAnimationFrame(animate)
+    // Demand-driven Animation Loop (stops cleanly once settled)
+    const animate = () => {
+      rafId.current = 0
+      if (!dotRef.current || !ringRef.current) return
 
-    // Mouse Move Handler
+      dotPos.current.x += (mousePos.current.x - dotPos.current.x) * 0.9
+      dotPos.current.y += (mousePos.current.y - dotPos.current.y) * 0.9
+      ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.2
+      ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.2
+      currentScale.current += (targetScale.current - currentScale.current) * 0.25
+
+      dotRef.current.style.transform = `translate3d(${dotPos.current.x}px, ${dotPos.current.y}px, 0) translate(-50%, -50%)`
+      ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) translate(-50%, -50%) scale(${currentScale.current})`
+
+      const settled =
+        Math.abs(mousePos.current.x - ringPos.current.x) < 0.2 &&
+        Math.abs(mousePos.current.y - ringPos.current.y) < 0.2 &&
+        Math.abs(targetScale.current - currentScale.current) < 0.005
+
+      if (!settled) {
+        rafId.current = requestAnimationFrame(animate)
+      }
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY }
-      if (!isVisible) setIsVisible(true)
+      if (!visibleFlag) {
+        visibleFlag = true
+        setIsVisible(true)
+      }
+      scheduleTick()
     }
 
-    // Mouse Enter / Leave Window
-    const handleMouseLeave = () => setIsVisible(false)
-    const handleMouseEnter = () => setIsVisible(true)
+    const handleMouseLeave = () => {
+      visibleFlag = false
+      setIsVisible(false)
+    }
+    const handleMouseEnter = () => {
+      visibleFlag = true
+      setIsVisible(true)
+    }
 
-    // Mouse Down / Up (Click feedback)
     const handleMouseDown = () => {
       setIsPressed(true)
       targetScale.current = 0.8
+      scheduleTick()
     }
     const handleMouseUp = () => {
       setIsPressed(false)
-      targetScale.current = cursorMode === 'pointer' ? 1.45 : cursorMode === 'view' ? 2.1 : 1
+      targetScale.current = activeMode === 'pointer' ? 1.45 : activeMode === 'view' ? 2.1 : 1
+      scheduleTick()
     }
 
-    // Interactive Target Detection via Event Delegation
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
       if (!target) return
 
-      // 1. Text input / contenteditable (Hide custom cursor to preserve native text caret)
       if (
         target.tagName === 'INPUT' ||
         target.tagName === 'TEXTAREA' ||
         target.isContentEditable ||
         target.closest('input, textarea, [contenteditable="true"]')
       ) {
-        setCursorMode('text')
+        if (activeMode !== 'text') {
+          activeMode = 'text'
+          setCursorMode('text')
+          setCursorLabel('')
+        }
         targetScale.current = 0.5
-        setCursorLabel('')
+        scheduleTick()
         return
       }
 
-      // 2. Project card / dossier inspection triggers
       const viewTarget = target.closest('[data-cursor="view"], .project-card, [data-project-visual]')
       if (viewTarget) {
-        setCursorMode('view')
+        if (activeMode !== 'view') {
+          activeMode = 'view'
+          setCursorMode('view')
+          setCursorLabel('VIEW')
+        }
         targetScale.current = 2.1
-        setCursorLabel('VIEW')
+        scheduleTick()
         return
       }
 
-      // 3. Interactive controls (links, buttons, nav items, tabs, sliders, chips)
       const interactiveTarget = target.closest(
         'a, button, [role="button"], [data-cursor="pointer"], .cursor-pointer, input[type="submit"], input[type="button"], select, summary'
       )
       if (interactiveTarget) {
-        setCursorMode('pointer')
+        if (activeMode !== 'pointer') {
+          activeMode = 'pointer'
+          setCursorMode('pointer')
+          setCursorLabel('')
+        }
         targetScale.current = 1.45
-        setCursorLabel('')
+        scheduleTick()
         return
       }
 
-      // 4. Default state
-      setCursorMode('default')
+      if (activeMode !== 'default') {
+        activeMode = 'default'
+        setCursorMode('default')
+        setCursorLabel('')
+      }
       targetScale.current = 1
-      setCursorLabel('')
+      scheduleTick()
     }
 
-    // Attach listeners
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
     document.documentElement.addEventListener('mouseleave', handleMouseLeave)
     document.documentElement.addEventListener('mouseenter', handleMouseEnter)
@@ -150,9 +176,8 @@ export function CustomCursor() {
     window.addEventListener('mouseup', handleMouseUp)
     window.addEventListener('mouseover', handleMouseOver, { passive: true })
 
-    // Cleanup
     return () => {
-      cancelAnimationFrame(rafId.current)
+      if (rafId.current) cancelAnimationFrame(rafId.current)
       document.documentElement.classList.remove('custom-cursor-active')
       window.removeEventListener('mousemove', handleMouseMove)
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
@@ -161,7 +186,7 @@ export function CustomCursor() {
       window.removeEventListener('mouseup', handleMouseUp)
       window.removeEventListener('mouseover', handleMouseOver)
     }
-  }, [isTouch, prefersReduced, isVisible, cursorMode])
+  }, [isTouch, prefersReduced])
 
   // Don't render if touch device or prefers reduced motion
   if (isTouch || prefersReduced) {

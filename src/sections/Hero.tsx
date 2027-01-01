@@ -66,36 +66,62 @@ export function Hero() {
     const spotlight = spotlightRef.current
     if (!section || !spotlight) return
 
-    let raf: number
-    let tx = -999, ty = -999
-    let cx = -999, cy = -999
+    let raf: number | null = null
+    let tx = -999
+    let ty = -999
+    let cx = -999
+    let cy = -999
+
+    const stopLoop = () => {
+      if (raf !== null) {
+        cancelAnimationFrame(raf)
+        raf = null
+      }
+    }
+
+    const tick = () => {
+      cx += (tx - cx) * 0.08
+      cy += (ty - cy) * 0.08
+      spotlight.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`
+
+      if (Math.abs(tx - cx) < 0.5 && Math.abs(ty - cy) < 0.5) {
+        stopLoop()
+        return
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    const startLoop = () => {
+      if (raf === null) {
+        raf = requestAnimationFrame(tick)
+      }
+    }
 
     const onMouseMove = (e: MouseEvent) => {
       const rect = section.getBoundingClientRect()
       tx = e.clientX - rect.left
       ty = e.clientY - rect.top
+      if (cx === -999) {
+        cx = tx
+        cy = ty
+      }
+      startLoop()
     }
 
     const onMouseLeave = () => {
       tx = -999
       ty = -999
-    }
-
-    const tick = () => {
-      cx += (tx - cx) * 0.05
-      cy += (ty - cy) * 0.05
-      spotlight.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`
-      raf = requestAnimationFrame(tick)
+      stopLoop()
+      spotlight.style.transform = 'translate3d(-999px, -999px, 0)'
     }
 
     section.addEventListener('mousemove', onMouseMove, { passive: true })
     section.addEventListener('mouseleave', onMouseLeave, { passive: true })
-    raf = requestAnimationFrame(tick)
 
     return () => {
       section.removeEventListener('mousemove', onMouseMove)
       section.removeEventListener('mouseleave', onMouseLeave)
-      cancelAnimationFrame(raf)
+      stopLoop()
     }
   }, [])
 

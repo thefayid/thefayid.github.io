@@ -2,69 +2,59 @@ import { useEffect, useRef } from 'react'
 
 /**
  * Orb definition — each orb is a soft radial light blob drifting slowly.
- * All math is kept as simple circular paths so the browser only does
- * trig + composite — no layout, no paint.
  */
 interface Orb {
-  x: number       // current x (0–1 of canvas width)
-  y: number       // current y (0–1 of canvas height)
-  r: number       // radius in px
+  ox: number; oy: number
+  ax: number; ay: number
+  fx: number; fy: number
+  px: number; py: number
+  r: number
   opacity: number
-  // Lissajous-style drift params
-  ax: number; ay: number   // amplitude (0–1 fraction of canvas)
-  fx: number; fy: number   // frequency (radians/ms)
-  px: number; py: number   // phase offset
-  ox: number; oy: number   // origin (centre of drift path)
   color: { r: number; g: number; b: number }
 }
 
 const TAU = Math.PI * 2
+const FRAME_INTERVAL_MS = 50 // ~20fps is visually identical for 20-34s orb drift cycles
 
 function makeOrbs(w: number, h: number, isDark: boolean): Orb[] {
-  // Dark: electric blue family. Light: soft indigo/lavender.
   const palette = isDark
     ? [
-        { r: 59,  g: 130, b: 246 },  // blue-400
-        { r: 99,  g: 102, b: 241 },  // indigo-500
-        { r: 14,  g: 165, b: 233 },  // sky-500
+        { r: 59, g: 130, b: 246 },
+        { r: 99, g: 102, b: 241 },
+        { r: 14, g: 165, b: 233 },
       ]
     : [
-        { r: 99,  g: 102, b: 241 },  // indigo
-        { r: 148, g: 163, b: 184 },  // slate-400
-        { r: 125, g: 211, b: 252 },  // sky-300
+        { r: 99, g: 102, b: 241 },
+        { r: 148, g: 163, b: 184 },
+        { r: 125, g: 211, b: 252 },
       ]
 
+  const minDim = Math.min(w, h)
   return [
-    // Large ambient orb — upper right
     {
       ox: 0.75, oy: 0.18,
       ax: 0.08, ay: 0.06,
       fx: TAU / 28000, fy: TAU / 22000,
       px: 0, py: Math.PI * 0.6,
-      x: 0, y: 0,
-      r: Math.min(w, h) * 0.55,
+      r: minDim * 0.55,
       opacity: isDark ? 0.045 : 0.035,
       color: palette[0]!,
     },
-    // Mid orb — left side
     {
       ox: 0.18, oy: 0.55,
       ax: 0.07, ay: 0.08,
       fx: TAU / 34000, fy: TAU / 26000,
       px: Math.PI * 0.4, py: 0,
-      x: 0, y: 0,
-      r: Math.min(w, h) * 0.38,
-      opacity: isDark ? 0.030 : 0.022,
+      r: minDim * 0.38,
+      opacity: isDark ? 0.03 : 0.022,
       color: palette[1]!,
     },
-    // Small accent — lower center
     {
       ox: 0.55, oy: 0.82,
       ax: 0.09, ay: 0.05,
       fx: TAU / 20000, fy: TAU / 31000,
       px: Math.PI, py: Math.PI * 0.3,
-      x: 0, y: 0,
-      r: Math.min(w, h) * 0.26,
+      r: minDim * 0.26,
       opacity: isDark ? 0.028 : 0.018,
       color: palette[2]!,
     },
@@ -76,8 +66,8 @@ export function useAmbientCanvas(
   isDark: boolean,
   disabled: boolean,
 ) {
-  const rafRef   = useRef<number | null>(null)
-  const orbsRef  = useRef<Orb[]>([])
+  const rafRef = useRef<number | null>(null)
+  const orbsRef = useRef<Orb[]>([])
   const startRef = useRef<number>(0)
 
   useEffect(() => {
@@ -87,30 +77,31 @@ export function useAmbientCanvas(
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    // ── Sizing ──────────────────────────────────────────────────────────────
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio, 1.5) // cap DPR for perf
-      canvas.width  = canvas.offsetWidth  * dpr
-      canvas.height = canvas.offsetHeight * dpr
-      ctx.scale(dpr, dpr)
-      orbsRef.current = makeOrbs(canvas.offsetWidth, canvas.offsetHeight, isDark)
+    // Cache layout metrics outside requestAnimationFrame to prevent forced reflows
+    let cachedW = canvas.clientWidth || window.innerWidth
+    let cachedH = canvas.clientHeight || window.innerHeight
+    let scrollProgress = 0
+    let lastDrawTime = 0
+
+    const updateScroll = () => {
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      scrollProgress = Math.min(1, Math.max(0, window.scrollY / docH))
     }
 
-    const ro = new ResizeObserver(resize)
-    ro.observe(canvas)
-    resize()
+    const resize = () => {
+      cachedW = canvas.clientWidth || window.innerWidth
+      cachedH = canvas.clientHeight || window.innerHeight
+      // Soft radial gradients need zero retina pixel density; 0.5 scale cuts fill work ~9x
+      const scale = 0.5
+      canvas.width = Math.max(1, Math.floor(cachedW * scale))
+      canvas.height = Math.max(1, Math.floor(cachedH * scale))
+      ctx.setTransform(scale, 0, 0, scale, 0, 0)
+      orbsRef.current = makeOrbs(cachedW, cachedH, isDark)
+    }
 
-    // ── Draw loop ────────────────────────────────────────────────────────────
-    const draw = (now: number) => {
-      if (!startRef.current) startRef.current = now
-      const t = now - startRef.current
-
-      const W = canvas.offsetWidth
-      const H = canvas.offsetHeight
-
-      // Calculate scroll progress (0..1) for subtle background atmospheric changes
-      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const scrollProgress = Math.min(1, Math.max(0, window.scrollY / docH))
+    const renderFrame = (t: number) => {
+      const W = cachedW
+      const H = cachedH
       const scrollShiftY = (scrollProgress - 0.5) * 0.12 * H
 
       ctx.clearRect(0, 0, W, H)
@@ -119,20 +110,16 @@ export function useAmbientCanvas(
         const orb = orbsRef.current[i]
         if (!orb) continue
 
-        // Lissajous position + subtle continuous scroll atmosphere shift
         const cx = (orb.ox + Math.sin(orb.fx * t + orb.px) * orb.ax) * W
         const cy = (orb.oy + Math.cos(orb.fy * t + orb.py) * orb.ay) * H + scrollShiftY
 
-        // Dynamic atmospheric hue modulation based on section depth
         let { r, g, b } = orb.color
         if (isDark) {
           if (scrollProgress > 0.3 && scrollProgress <= 0.65) {
-            // Mid-sections (Skills & Projects): deeper contrast cyan/sapphire
             r = Math.round(r * 0.8 + 6 * 0.2)
             g = Math.round(g * 0.85 + 182 * 0.15)
             b = Math.round(b * 0.9 + 212 * 0.1)
           } else if (scrollProgress > 0.65) {
-            // Lower sections (Experience & Contact): subtle indigo defense hue
             r = Math.round(r * 0.85 + 99 * 0.15)
             g = Math.round(g * 0.85 + 102 * 0.15)
             b = Math.round(b * 0.9 + 241 * 0.1)
@@ -140,46 +127,44 @@ export function useAmbientCanvas(
         }
 
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r)
-        grad.addColorStop(0,   `rgba(${r},${g},${b},${orb.opacity})`)
+        grad.addColorStop(0, `rgba(${r},${g},${b},${orb.opacity})`)
         grad.addColorStop(0.4, `rgba(${r},${g},${b},${orb.opacity * 0.4})`)
-        grad.addColorStop(1,   `rgba(${r},${g},${b},0)`)
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`)
 
         ctx.beginPath()
         ctx.arc(cx, cy, orb.r, 0, TAU)
         ctx.fillStyle = grad
         ctx.fill()
       }
-
-      rafRef.current = requestAnimationFrame(draw)
     }
 
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+    window.addEventListener('scroll', updateScroll, { passive: true })
+    resize()
+    updateScroll()
+
+    const draw = (now: number) => {
+      rafRef.current = requestAnimationFrame(draw)
+
+      // Skip background canvas repaints while tab is hidden or a modal overlay is open
+      if (document.hidden || document.body.style.overflow === 'hidden') return
+      if (now - lastDrawTime < FRAME_INTERVAL_MS) return
+
+      lastDrawTime = now
+      if (!startRef.current) startRef.current = now
+      renderFrame(now - startRef.current)
+    }
+
+    renderFrame(0)
     if (!disabled) {
       rafRef.current = requestAnimationFrame(draw)
-    } else {
-      // Static single frame for reduced-motion
-      const W = canvas.offsetWidth
-      const H = canvas.offsetHeight
-      ctx.clearRect(0, 0, W, H)
-      for (const orb of orbsRef.current) {
-        const cx = orb.ox * W
-        const cy = orb.oy * H
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r)
-        const { r, g, b } = orb.color
-        grad.addColorStop(0,   `rgba(${r},${g},${b},${orb.opacity})`)
-        grad.addColorStop(0.4, `rgba(${r},${g},${b},${orb.opacity * 0.3})`)
-        grad.addColorStop(1,   `rgba(${r},${g},${b},0)`)
-        ctx.beginPath()
-        ctx.arc(cx, cy, orb.r, 0, TAU)
-        ctx.fillStyle = grad
-        ctx.fill()
-      }
     }
 
     return () => {
       ro.disconnect()
+      window.removeEventListener('scroll', updateScroll)
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
     }
-  // Re-run when theme or motion preference changes
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDark, disabled])
+  }, [canvasRef, isDark, disabled])
 }

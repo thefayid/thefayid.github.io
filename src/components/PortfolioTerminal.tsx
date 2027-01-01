@@ -786,12 +786,12 @@ export function PortfolioTerminal() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: 0.14 }}
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 backdrop-blur-sm"
+              className="absolute inset-0"
               style={{
                 background:
-                  theme === 'light' ? 'rgba(15, 23, 42, 0.24)' : 'rgba(8, 9, 11, 0.72)',
+                  theme === 'light' ? 'rgba(15, 23, 42, 0.45)' : 'rgba(8, 9, 11, 0.78)',
               }}
             />
 
