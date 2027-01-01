@@ -35,9 +35,9 @@ export function EditorialPortrait({
   const isBackSide = Math.abs(Math.round(flipAngle / 180)) % 2 !== 0
 
   const sizeClasses = {
-    sm: 'max-w-[205px]',
-    md: 'max-w-[230px] sm:max-w-[248px]',
-    lg: 'max-w-[275px]',
+    sm: 'max-w-[180px]',
+    md: 'max-w-[205px] sm:max-w-[215px]',
+    lg: 'max-w-[240px]',
   }[size]
 
   const handleFlip = useCallback(() => {
@@ -97,7 +97,7 @@ export function EditorialPortrait({
       {/* ── Minimal Matte Strap & Metallic Clasp (Smoothly fades out at top) ── */}
       <div className="relative flex flex-col items-center z-20 pointer-events-none -mb-2.5">
         <div
-          className="w-4 h-12 rounded-t-full"
+          className="w-3.5 h-8 rounded-t-full"
           style={{
             background: 'linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.55) 45%, #0F172A 100%)',
           }}

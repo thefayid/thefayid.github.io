@@ -44,7 +44,7 @@ export function Labs() {
     >
       <div className="container-site">
         {/* ── Section Header ── */}
-        <div className="section-header-spacing flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="section-header-spacing flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -52,11 +52,11 @@ export function Labs() {
             viewport={{ once: true }}
             className="max-w-2xl"
           >
-            <SectionLabel className="mb-2.5">04 // Practical Security &amp; Writeups</SectionLabel>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-[var(--text-primary)] leading-[1.2]">
+            <SectionLabel className="mb-2">04 // Practical Security &amp; Writeups</SectionLabel>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
               Cybersecurity Labs
             </h2>
-            <p className="type-body text-base sm:text-lg text-[var(--text-secondary)] mt-3 leading-relaxed">
+            <p className="type-body-sm text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
               Packet forensics, SIEM rules, Linux privilege escalation, and documented TryHackMe walkthroughs on GitHub.
             </p>
           </motion.div>
@@ -69,18 +69,18 @@ export function Labs() {
             href="https://github.com/thefayid/Fayid-Writeups-"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-outline btn-md inline-flex items-center gap-2 font-mono text-xs self-start lg:self-auto"
+            className="btn btn-outline btn-sm inline-flex items-center gap-2 font-mono text-xs self-start lg:self-auto"
           >
-            <BookOpen size={14} className="text-[var(--accent)]" />
+            <BookOpen size={13} className="text-[var(--accent)]" />
             <span>View All Writeups on GitHub</span>
-            <ArrowUpRight size={13} />
+            <ArrowUpRight size={12} />
           </motion.a>
         </div>
 
         {/* ── Clean 3-Platform Labs Grid ── */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          variants={staggerContainer(0.08)}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+          variants={staggerContainer(0.06)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-5% 0px' }}
@@ -96,7 +96,7 @@ export function Labs() {
               <motion.div
                 key={meta.id}
                 variants={fadeUp}
-                className="p-6 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col justify-between transition-colors duration-300 hover:border-[var(--border-strong)]"
+                className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] flex flex-col justify-between transition-colors duration-300 hover:border-[var(--border-strong)]"
                 style={{
                   background: 'var(--bg-card)',
                   boxShadow: 'var(--shadow-sm)',
@@ -104,42 +104,42 @@ export function Labs() {
               >
                 <div>
                   {/* Header */}
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[var(--border-subtle)]">
-                    <div className="flex items-center gap-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[var(--border-subtle)]">
+                    <div className="flex items-center gap-2">
                       <div
-                        className="p-2 rounded-lg border border-[var(--border-subtle)]"
+                        className="p-1.5 rounded-lg border border-[var(--border-subtle)]"
                         style={{
                           background: 'var(--bg-elevated)',
                           color: meta.accentColor,
                         }}
                       >
-                        <PlatformIcon size={16} />
+                        <PlatformIcon size={15} />
                       </div>
                       <div>
-                        <span className="font-mono text-[10px] uppercase text-[var(--text-tertiary)] block">
+                        <span className="font-mono text-[9.5px] uppercase text-[var(--text-tertiary)] block">
                           // {meta.shortCode}
                         </span>
-                        <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
+                        <h3 className="font-display font-bold text-sm sm:text-base text-[var(--text-primary)]">
                           {meta.name}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
+                    <span className="font-mono text-[10.5px] text-[var(--text-tertiary)]">
                       {platformKey === 'TryHackMe' ? `${publishedTryHackMeWriteups.length} Writeups` : `${labs.length} Labs`}
                     </span>
                   </div>
 
                   {/* Direct Published TryHackMe Writeups OR Lab Entries */}
                   {platformKey === 'TryHackMe' ? (
-                    <div className="space-y-2.5 mb-5">
+                    <div className="space-y-2 mb-4">
                       {publishedTryHackMeWriteups.map((w) => (
                         <a
                           key={w.name}
                           href={w.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/item p-2.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] flex items-center justify-between gap-2 transition-colors"
+                          className="group/item p-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] flex items-center justify-between gap-2 transition-colors"
                           style={{ background: 'var(--bg-elevated)' }}
                         >
                           <div className="min-w-0">
@@ -147,16 +147,16 @@ export function Labs() {
                               <FileText size={11} className="text-[var(--accent)] shrink-0" />
                               <span className="truncate">{w.name}.md</span>
                             </div>
-                            <p className="font-mono text-[10px] text-[var(--text-tertiary)] truncate mt-0.5">
+                            <p className="font-mono text-[9.5px] text-[var(--text-tertiary)] truncate mt-0.5">
                               {w.topic}
                             </p>
                           </div>
-                          <ArrowUpRight size={12} className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)] shrink-0" />
+                          <ArrowUpRight size={11} className="text-[var(--text-tertiary)] group-hover/item:text-[var(--accent)] shrink-0" />
                         </a>
                       ))}
                     </div>
                   ) : (
-                    <div className="space-y-3 mb-5">
+                    <div className="space-y-2 mb-4">
                       {labs.map((lab) => {
                         const Wrapper = lab.writeupUrl ? 'a' : 'div'
                         const linkProps = lab.writeupUrl
@@ -166,20 +166,20 @@ export function Labs() {
                           <Wrapper
                             key={lab.id}
                             {...linkProps}
-                            className={`block p-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] ${
+                            className={`block p-2.5 rounded-[var(--radius-md)] border border-[var(--border-subtle)] ${
                               lab.writeupUrl ? 'hover:border-[var(--accent-border)] transition-colors group/lab' : ''
                             }`}
                             style={{ background: 'var(--bg-elevated)' }}
                           >
-                            <div className="flex items-center justify-between gap-2 mb-1">
+                            <div className="flex items-center justify-between gap-2 mb-0.5">
                               <span className="font-display font-semibold text-xs text-[var(--text-primary)] group-hover/lab:text-[var(--accent)] transition-colors">
                                 {lab.title}
                               </span>
                               {lab.writeupUrl && (
-                                <ArrowUpRight size={11} className="text-[var(--text-tertiary)] group-hover/lab:text-[var(--accent)] shrink-0" />
+                                <ArrowUpRight size={10} className="text-[var(--text-tertiary)] group-hover/lab:text-[var(--accent)] shrink-0" />
                               )}
                             </div>
-                            <p className="font-mono text-[10px] text-[var(--text-tertiary)]">
+                            <p className="font-mono text-[9.5px] text-[var(--text-tertiary)]">
                               {lab.technologies.slice(0, 4).join(' · ')}
                             </p>
                           </Wrapper>
@@ -189,8 +189,8 @@ export function Labs() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
-                  <span className="text-[var(--text-tertiary)] text-[11px] truncate mr-2">
+                <div className="pt-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-[var(--text-tertiary)] text-[10.5px] truncate mr-2">
                     {meta.focus}
                   </span>
                   <a
@@ -200,7 +200,7 @@ export function Labs() {
                     className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline shrink-0"
                   >
                     <span>Notes</span>
-                    <ArrowUpRight size={11} />
+                    <ArrowUpRight size={10} />
                   </a>
                 </div>
               </motion.div>

@@ -169,50 +169,50 @@ export function Contact() {
         </motion.div>
 
         {/* ── Main Two-Column Contact Grid ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column (6 Cols): Headline, Email, Phone, CV, Socials */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-6 space-y-4"
           >
-            <div className="space-y-4">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-[var(--text-primary)] leading-[1.2]">
+            <div className="space-y-2.5">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
                 Let&apos;s connect on{' '}
                 <span className="text-[var(--accent)]">
                   security &amp; systems roles.
                 </span>
               </h2>
 
-              <p className="type-body text-base sm:text-lg text-[var(--text-secondary)] mt-4 leading-relaxed max-w-xl">
-                Open to SOC / Blue Team internships, junior cybersecurity engineering roles, and networking discussions. Reach me directly by email, phone, or LinkedIn.
+              <p className="type-body-sm text-sm text-[var(--text-secondary)] leading-relaxed max-w-lg">
+                Open to SOC / Blue Team internships, junior cybersecurity engineering roles, and networking discussions.
               </p>
             </div>
 
             {/* Direct Contact Cards (Email + Phone) */}
-            <div className="space-y-3.5">
+            <div className="space-y-2.5">
               {/* Direct Email Card */}
               <div
-                className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
+                className="p-3.5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
                 style={{ background: 'var(--bg-card)' }}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className="p-3 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
+                      className="p-2.5 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
                       style={{ background: 'var(--bg-elevated)' }}
                     >
-                      <Mail size={19} />
+                      <Mail size={16} />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                      <span className="text-[9.5px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
                         Direct Email
                       </span>
                       <a
                         href={`mailto:${siteConfig.email}`}
-                        className="font-mono text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
+                        className="font-mono text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
                       >
                         {siteConfig.email}
                       </a>
@@ -223,18 +223,18 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="btn btn-outline btn-sm inline-flex items-center gap-2 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
+                      className="btn btn-outline btn-sm inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
                       aria-label="Copy email address"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check size={13} className="text-emerald-500" />
+                          <Check size={12} className="text-emerald-500" />
                           <span className="text-emerald-500 font-bold">Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy size={13} />
-                          <span>Copy Email</span>
+                          <Copy size={12} />
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
@@ -244,24 +244,24 @@ export function Contact() {
 
               {/* Direct Phone Card */}
               <div
-                className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
+                className="p-3.5 rounded-[var(--radius-xl)] border border-[var(--border)] transition-all duration-300 hover:border-[var(--border-strong)]"
                 style={{ background: 'var(--bg-card)' }}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className="p-3 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
+                      className="p-2.5 rounded-lg border border-[var(--border-subtle)] text-[var(--accent)] shrink-0"
                       style={{ background: 'var(--bg-elevated)' }}
                     >
-                      <Phone size={19} />
+                      <Phone size={16} />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
+                      <span className="text-[9.5px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
                         Phone / WhatsApp
                       </span>
                       <a
                         href={`tel:${siteConfig.phone}`}
-                        className="font-mono text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
+                        className="font-mono text-xs sm:text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors truncate block"
                       >
                         {siteConfig.phone}
                       </a>
@@ -272,18 +272,18 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyPhone}
-                      className="btn btn-outline btn-sm inline-flex items-center gap-2 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
+                      className="btn btn-outline btn-sm inline-flex items-center gap-1.5 cursor-pointer font-mono text-xs w-full sm:w-auto justify-center"
                       aria-label="Copy phone number"
                     >
                       {copiedPhone ? (
                         <>
-                          <Check size={13} className="text-emerald-500" />
+                          <Check size={12} className="text-emerald-500" />
                           <span className="text-emerald-500 font-bold">Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy size={13} />
-                          <span>Copy Phone</span>
+                          <Copy size={12} />
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
@@ -293,37 +293,37 @@ export function Contact() {
             </div>
 
             {/* Resume Button */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Magnetic strength={0.2}>
                 <a
                   href={siteConfig.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-primary btn-md inline-flex items-center gap-2 font-mono text-xs"
+                  className="btn btn-primary btn-sm inline-flex items-center gap-2 font-mono text-xs"
                   style={{
                     background: 'var(--accent)',
                     color: '#ffffff',
                     boxShadow: 'var(--glow-accent)',
                   }}
                 >
-                  <FileText size={15} />
+                  <FileText size={13} />
                   <span>Open Official CV</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight size={12} />
                 </a>
               </Magnetic>
 
-              <span className="text-xs font-mono text-[var(--text-tertiary)]">
+              <span className="text-[11px] font-mono text-[var(--text-tertiary)]">
                 [ PDF · Updated 2026 ]
               </span>
             </div>
 
             {/* Social Links Row */}
-            <div className="pt-4 border-t border-[var(--border)] space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-tertiary)] block">
+            <div className="pt-3 border-t border-[var(--border)] space-y-2.5">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] block">
                 // Profiles
               </span>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {socialLinks.map((link) => {
                   const Icon = socialIconMap[link.label as keyof typeof socialIconMap] || ArrowUpRight
 
@@ -333,21 +333,21 @@ export function Contact() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-3.5 rounded-[var(--radius-lg)] border border-[var(--border)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] transition-all flex items-center justify-between group cursor-pointer block"
+                        className="p-2.5 rounded-[var(--radius-lg)] border border-[var(--border)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)] transition-all flex items-center justify-between group cursor-pointer block"
                         style={{ background: 'var(--bg-card)' }}
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Icon size={16} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
+                        <div className="flex items-center gap-2">
+                          <Icon size={14} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
                           <div>
                             <span className="font-display font-bold text-xs text-[var(--text-primary)] block">
                               {link.label}
                             </span>
-                            <span className="font-mono text-[10px] text-[var(--text-tertiary)] block">
+                            <span className="font-mono text-[9.5px] text-[var(--text-tertiary)] block">
                               {link.handle}
                             </span>
                           </div>
                         </div>
-                        <ArrowUpRight size={12} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight size={11} className="text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     </Magnetic>
                   )
@@ -357,7 +357,7 @@ export function Contact() {
 
             {/* Location & Timezone */}
             <div
-              className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] font-mono text-xs text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-3"
+              className="p-3 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] font-mono text-[11px] text-[var(--text-secondary)] flex flex-wrap items-center justify-between gap-2"
               style={{ background: 'var(--bg-elevated)' }}
             >
               <div className="flex items-center gap-2">
@@ -392,7 +392,7 @@ export function Contact() {
             className="lg:col-span-6"
           >
             <div
-              className="p-6 sm:p-8 rounded-[var(--radius-2xl)] border border-[var(--border)] shadow-2xl relative overflow-hidden"
+              className="p-4 sm:p-5 rounded-[var(--radius-xl)] border border-[var(--border)] shadow-xl relative overflow-hidden"
               style={{ background: 'var(--bg-card)' }}
             >
               <div

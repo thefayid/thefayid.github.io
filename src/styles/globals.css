@@ -226,31 +226,31 @@ html.light {
 /* ── Fluid Display Scale ── */
 .type-display-xl {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
   font-weight: 800;
-  line-height: 1.14;
-  letter-spacing: -0.018em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .type-display-lg {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-size: clamp(1.85rem, 3.8vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.14;
   letter-spacing: -0.015em;
 }
 
 .type-display-md {
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3.5vw, 3.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
 }
 
 .type-display-sm {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -0.005em;
@@ -258,29 +258,29 @@ html.light {
 
 .type-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.35;
   letter-spacing: -0.005em;
 }
 
 .type-body-lg {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.72;
+  line-height: 1.65;
   letter-spacing: 0;
 }
 
 .type-body {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 400;
-  line-height: 1.68;
+  line-height: 1.62;
 }
 
 .type-body-sm {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.56;
 }
 
 /* Monospace label — small caps feel */
@@ -424,18 +424,18 @@ a {
 
 /* Sizes */
 .btn-sm {
-  padding: 0.5rem 1.125rem;
+  padding: 0.4rem 0.9rem;
   font-size: 0.75rem;
 }
 
 .btn-md {
-  padding: 0.65rem 1.5rem;
+  padding: 0.55rem 1.2rem;
   font-size: 0.8125rem;
 }
 
 .btn-lg {
-  padding: 0.85rem 2rem;
-  font-size: 0.9375rem;
+  padding: 0.68rem 1.45rem;
+  font-size: 0.875rem;
 }
 
 /* Variants */
@@ -516,16 +516,16 @@ a {
 ───────────────────────────────────────────── */
 .container-site {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 .container-narrow {
   width: 100%;
-  max-width: 760px;
+  max-width: 720px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
 .section-spacing {
@@ -538,16 +538,16 @@ a {
 .section-wrapper {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(4.5rem, 8vh, 6.5rem);
-  padding-bottom: clamp(4.5rem, 8vh, 6.5rem);
-  scroll-margin-top: 5rem;
+  padding-top: clamp(2.25rem, 4vh, 3rem);
+  padding-bottom: clamp(2.25rem, 4vh, 3rem);
+  scroll-margin-top: 4.25rem;
 }
 
 .section-divider {
   width: 100%;
   height: 1px;
   background: var(--border);
-  margin-top: clamp(3rem, 5vh, 4.5rem);
+  margin-top: clamp(2rem, 3.5vh, 2.75rem);
   position: relative;
 }
 
@@ -556,7 +556,7 @@ a {
   position: absolute;
   left: 0;
   top: -1px;
-  width: 56px;
+  width: 44px;
   height: 3px;
   background: var(--accent);
   border-radius: var(--radius-full);
@@ -564,28 +564,37 @@ a {
 }
 
 .section-header-spacing {
-  margin-bottom: clamp(2.25rem, 4vh, 3.25rem);
+  margin-bottom: clamp(1.25rem, 2.5vh, 1.75rem);
 }
 
 /* ─────────────────────────────────────────────
    FEATURED PROJECT SHOWCASE ARCHITECTURE
 ───────────────────────────────────────────── */
 .projects-showcase-list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(3.5rem, 7vh, 5.5rem);
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
   width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .projects-showcase-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-card-item {
   position: relative;
   width: 100%;
-  border-radius: var(--radius-2xl);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   transition:
     border-color var(--duration-base) var(--ease-out-expo),
     box-shadow var(--duration-base) var(--ease-out-expo);

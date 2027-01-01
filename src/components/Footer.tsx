@@ -23,7 +23,7 @@ export function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden border-t border-[var(--border)] pt-24 pb-16"
+      className="relative overflow-hidden border-t border-[var(--border)] pt-12 pb-8"
       style={{ background: 'var(--bg-primary)' }}
     >
       {/* Background ambient gradient accent line */}
@@ -35,7 +35,7 @@ export function Footer() {
       <div className="container-site">
         {/* Main Footer Upper Section */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]"
+          className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--border-subtle)]"
           variants={staggerContainer(0.08)}
           initial="hidden"
           whileInView="show"

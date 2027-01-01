@@ -112,11 +112,11 @@ export function Hero() {
       ref={sectionRef}
       id="home"
       data-section="home"
-      className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden select-none"
+      className="relative min-h-[min(86svh,680px)] w-full flex flex-col justify-between overflow-hidden select-none"
       style={{
         background: 'transparent',
-        paddingTop: 'clamp(5.5rem, 10vh, 7.5rem)',
-        paddingBottom: 'clamp(2.5rem, 5vh, 4rem)',
+        paddingTop: 'clamp(4.75rem, 8vh, 5.75rem)',
+        paddingBottom: 'clamp(1.5rem, 3vh, 2.25rem)',
       }}
     >
       {/* ── Ambient Radial Lighting Layer ── */}
@@ -144,12 +144,12 @@ export function Hero() {
 
       {/* ── Main Container ── */}
       <div className="container-site relative z-10 w-full flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left / Primary Column */}
           <div className="lg:col-span-8 flex flex-col justify-center">
             {/* Quiet Grounded Eyebrow */}
             <motion.div
-              className="flex items-center gap-2.5 mb-5 sm:mb-6 text-xs font-mono uppercase tracking-[0.14em] text-[var(--text-tertiary)]"
+              className="flex items-center gap-2 mb-3.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--text-tertiary)]"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.1 }}
@@ -165,8 +165,8 @@ export function Hero() {
               ref={headlineRef}
               className="font-display font-extrabold text-[var(--text-primary)]"
               style={{
-                fontSize: 'clamp(2.25rem, 5.2vw, 4.75rem)',
-                lineHeight: 1.14,
+                fontSize: 'clamp(1.85rem, 3.8vw, 3.35rem)',
+                lineHeight: 1.12,
                 letterSpacing: '-0.02em',
               }}
               aria-label="Defensive security. Engineered from the packet up."
@@ -231,7 +231,7 @@ export function Hero() {
 
             {/* Direct Credential-Backed Summary */}
             <motion.p
-              className="type-body text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-relaxed max-w-2xl mt-6 sm:mt-7"
+              className="type-body text-sm sm:text-base text-[var(--text-secondary)] font-normal leading-relaxed max-w-xl mt-4 sm:mt-5"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: EASE_OUT_EXPO, delay: 0.55 }}
@@ -241,7 +241,7 @@ export function Hero() {
 
             {/* Primary Actions */}
             <motion.div
-              className="flex flex-wrap items-center gap-4 mt-8 sm:mt-9"
+              className="flex flex-wrap items-center gap-3 mt-6 sm:mt-7"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: EASE_OUT_EXPO, delay: 0.7 }}
@@ -250,16 +250,16 @@ export function Hero() {
                 <button
                   type="button"
                   onClick={() => scrollTo('projects')}
-                  className="btn btn-primary btn-lg inline-flex items-center gap-2 group cursor-pointer"
+                  className="btn btn-primary btn-md inline-flex items-center gap-2 group cursor-pointer"
                   style={{
                     background: 'var(--accent)',
                     color: '#ffffff',
                   }}
                 >
-                  <FolderGit2 size={16} />
+                  <FolderGit2 size={15} />
                   <span>Explore Projects</span>
                   <ArrowUpRight
-                    size={15}
+                    size={14}
                     className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </button>
@@ -269,9 +269,9 @@ export function Hero() {
                 <button
                   type="button"
                   onClick={() => scrollTo('contact')}
-                  className="btn btn-outline btn-lg inline-flex items-center gap-2 cursor-pointer"
+                  className="btn btn-outline btn-md inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <Mail size={16} />
+                  <Mail size={15} />
                   <span>Get in Touch</span>
                 </button>
               </Magnetic>
@@ -289,7 +289,7 @@ export function Hero() {
       </div>
 
       {/* ── Bottom Strip: Social Links & Scroll Cue ── */}
-      <div className="container-site relative z-10 pt-8 sm:pt-10 border-t border-[var(--border-subtle)]">
+      <div className="container-site relative z-10 pt-5 sm:pt-6 border-t border-[var(--border-subtle)]">
         <motion.div
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
           initial={{ opacity: 0 }}

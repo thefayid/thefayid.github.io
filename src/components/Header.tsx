@@ -69,7 +69,7 @@ export function Header() {
       <motion.header
         className={cn(
           'fixed top-0 left-0 right-0 z-[60] transition-all duration-300',
-          scrolled ? 'header-blur py-3.5' : 'bg-transparent py-5 md:py-6',
+          scrolled ? 'header-blur py-2.5' : 'bg-transparent py-3.5 md:py-4',
         )}
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ export function Header() {
             className="group flex items-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[var(--radius-xs)] py-1"
           >
             <span
-              className="font-display font-extrabold text-xl md:text-2xl tracking-[-0.03em] transition-colors duration-200"
+              className="font-display font-extrabold text-lg md:text-xl tracking-[-0.03em] transition-colors duration-200"
               style={{ color: 'var(--text-primary)' }}
             >
               FAYID

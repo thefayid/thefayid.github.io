@@ -18,7 +18,7 @@ export function AeroGuardVisual() {
 
   return (
     <div
-      className="relative w-full h-[250px] sm:h-[280px] md:h-[305px] rounded-[var(--radius-xl)] overflow-hidden p-4 sm:p-5 flex flex-col justify-between border border-slate-700/60 shadow-xl transition-all duration-500"
+      className="relative w-full h-[185px] sm:h-[200px] rounded-[var(--radius-lg)] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-700/60 shadow-lg transition-all duration-500"
       style={{
         background: attackActive
           ? 'linear-gradient(145deg, #160B18 0%, #0F172A 100%)'
@@ -160,7 +160,7 @@ export function PhoenixSecVisual() {
 
   return (
     <div
-      className="relative w-full h-[250px] sm:h-[280px] md:h-[305px] rounded-[var(--radius-xl)] overflow-hidden p-4 sm:p-5 flex flex-col justify-between border border-slate-700/60 shadow-xl transition-all duration-500"
+      className="relative w-full h-[185px] sm:h-[200px] rounded-[var(--radius-lg)] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-700/60 shadow-lg transition-all duration-500"
       style={{
         background: 'linear-gradient(145deg, #090D1A 0%, #0F172A 100%)',
       }}
@@ -244,7 +244,7 @@ export function NetDeceiveVisual() {
 
   return (
     <div
-      className="relative w-full h-[250px] sm:h-[280px] md:h-[305px] rounded-[var(--radius-xl)] overflow-hidden p-4 sm:p-5 flex flex-col justify-between border border-slate-700/60 shadow-xl transition-all duration-500"
+      className="relative w-full h-[185px] sm:h-[200px] rounded-[var(--radius-lg)] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-700/60 shadow-lg transition-all duration-500"
       style={{
         background: probeDetected
           ? 'linear-gradient(145deg, #180A14 0%, #0F172A 100%)'
@@ -328,7 +328,7 @@ export function NetDeceiveVisual() {
 export function NEOVisual() {
   return (
     <div
-      className="relative w-full h-[250px] sm:h-[280px] md:h-[305px] rounded-[var(--radius-xl)] overflow-hidden p-4 sm:p-5 flex flex-col justify-between border border-slate-700/60 shadow-xl transition-all duration-500"
+      className="relative w-full h-[185px] sm:h-[200px] rounded-[var(--radius-lg)] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-700/60 shadow-lg transition-all duration-500"
       style={{
         background: 'linear-gradient(145deg, #090D1A 0%, #0F172A 100%)',
       }}
@@ -378,7 +378,7 @@ export function NEOVisual() {
 export function PantherPOSVisual() {
   return (
     <div
-      className="relative w-full h-[250px] sm:h-[280px] md:h-[305px] rounded-[var(--radius-xl)] overflow-hidden p-4 sm:p-5 flex flex-col justify-between border border-slate-700/60 shadow-xl transition-all duration-500"
+      className="relative w-full h-[185px] sm:h-[200px] rounded-[var(--radius-lg)] overflow-hidden p-3.5 sm:p-4 flex flex-col justify-between border border-slate-700/60 shadow-lg transition-all duration-500"
       style={{
         background: 'linear-gradient(145deg, #090D1A 0%, #0F172A 100%)',
       }}
